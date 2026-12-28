@@ -1,0 +1,44 @@
+{
+  "name": "nexus-infinity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXUS INFINITY — a living universe and interactive cinematic portfolio for Piyush Verma.",
+  "engines": {
+    "node": "22.x",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run build"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.3.0",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "clsx": "2.1.1",
+    "gsap": "3.12.5",
+    "next": "15.5.29",
+    "postprocessing": "6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.171.0",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.171.0",
+    "autoprefixer": "10.4.20",
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.29",
+    "playwright-core": "^1.50.0",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.2"
+  }
+}
