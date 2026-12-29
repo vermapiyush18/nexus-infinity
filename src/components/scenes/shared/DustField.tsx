@@ -75,7 +75,7 @@ export function DustField({
   count = 600,
   spread = 30,
   shape = 'sphere',
-  color = '#7fd9ff',
+  color = '#A6E8FF',
   colorB,
   size = 7,
   opacity = 0.75,

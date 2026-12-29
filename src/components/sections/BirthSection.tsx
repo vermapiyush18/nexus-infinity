@@ -32,7 +32,7 @@ export function BirthSection() {
 
         <div className="v2-meta-row" aria-label="Chapter themes">
           {BEATS.map((beat, index) => (
-            <span key={beat} className="v2-meta-chip" style={index < stage ? { color: 'var(--cyan)', borderColor: 'rgba(86,232,255,0.35)' } : undefined}>
+            <span key={beat} className="v2-meta-chip" style={index < stage ? { color: 'var(--cyan)', borderColor: 'rgba(67, 217, 255,0.35)' } : undefined}>
               <i aria-hidden="true" />
               {beat}
             </span>

@@ -1,27 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="NEXUS INFINITY — Meridian Seal, Creator Reveal edition">
-  <title>NEXUS INFINITY — Meridian Seal (final reveal)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="NEXUS INFINITY ceremonial insignia — Creator Reveal edition">
+  <title>NEXUS INFINITY — ceremonial insignia</title>
   <defs>
-    <linearGradient id="gold" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6E6C8"/><stop offset="0.45" stop-color="#D5B27A"/><stop offset="1" stop-color="#A96C4C"/></linearGradient>
-    <linearGradient id="ice" x1="32" y1="30" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2F4F8"/><stop offset="0.55" stop-color="#D5B27A"/><stop offset="1" stop-color="#56E8FF"/></linearGradient>
-    <radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#101B31"/><stop offset="0.68" stop-color="#080D19"/><stop offset="1" stop-color="#03040A"/></radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#56E8FF" stop-opacity="0.28"/><stop offset="1" stop-color="#56E8FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="nf-cyan" x1="10" y1="18" x2="118" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="0.4" stop-color="#A6E8FF"/>
+      <stop offset="1" stop-color="#43D9FF"/>
+    </linearGradient>
+    <linearGradient id="nf-gold" x1="30" y1="8" x2="98" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF1D6"/>
+      <stop offset="0.45" stop-color="#D9B77A"/>
+      <stop offset="1" stop-color="#9E7C49"/>
+    </linearGradient>
+    <linearGradient id="nf-steel" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="0.5" stop-color="#B8C7D8"/>
+      <stop offset="1" stop-color="#5A7898"/>
+    </linearGradient>
+    <radialGradient id="nf-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#D9B77A" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#43D9FF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#43D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nf-coreglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF1D6" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#D9B77A" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#D9B77A" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+
+  <!-- ceremonial halo -->
   <g fill="none" stroke-linecap="round">
-    <circle cx="64" cy="64" r="61" stroke="url(#gold)" stroke-opacity="0.38" stroke-width="0.7" stroke-dasharray="1.5 5.5"/>
-    <circle cx="64" cy="64" r="57.5" stroke="#56E8FF" stroke-opacity="0.22" stroke-width="0.6"/>
-    <path d="M64 1.5 A62.5 62.5 0 0 1 119 33" stroke="url(#gold)" stroke-width="1.5"/>
-    <circle cx="123.4" cy="36" r="2.2" fill="#56E8FF"/>
-    <circle cx="4.6" cy="92" r="1.7" fill="#D5B27A"/>
+    <circle cx="64" cy="64" r="61.5" stroke="url(#nf-gold)" stroke-width="0.8" stroke-opacity="0.55" stroke-dasharray="1.4 5.2"/>
+    <circle cx="64" cy="64" r="57" stroke="#43D9FF" stroke-width="0.6" stroke-opacity="0.28"/>
+    <path d="M64 1.5 A62.5 62.5 0 0 1 119 33" stroke="url(#nf-gold)" stroke-width="1.7"/>
+    <path d="M9 95 A62.5 62.5 0 0 0 64 126.5" stroke="url(#nf-steel)" stroke-width="1.1" stroke-opacity="0.7"/>
+    <path d="M64 1.5 V7 M122 86 V94 M6 42 V50" stroke="url(#nf-gold)" stroke-width="1.4"/>
   </g>
-  <circle cx="64" cy="64" r="46" fill="url(#glow)"/>
-  <path d="M64 4 L101 25 L115 64 L101 103 L64 124 L27 103 L13 64 L27 25 Z" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M64 13 L94 30 L106 64 L94 98 L64 115 L34 98 L22 64 L34 30 Z" fill="none" stroke="#56E8FF" stroke-opacity="0.3" stroke-width="1"/>
-  <circle cx="64" cy="64" r="34" fill="none" stroke="#56E8FF" stroke-opacity="0.16" stroke-width="0.7"/>
-  <path d="M64 8 V18 M64 110 V120 M8 64 H18 M110 64 H120" stroke="#D5B27A" stroke-width="1" stroke-linecap="round" opacity="0.72"/>
-  <path d="M43 94 V35 H65 C81 35 90 42 90 51 C90 60 81 66 65 66 H43" fill="none" stroke="url(#ice)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M43 66 L64 97 L94 35" fill="none" stroke="url(#gold)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
-  <g fill="#D5B27A"><circle cx="64" cy="22" r="1.8"/><circle cx="64" cy="106" r="1.8"/></g>
-  <g fill="#56E8FF"><circle cx="25" cy="64" r="1.8"/><circle cx="103" cy="64" r="1.8"/></g>
-  <path d="M112 14 L114 20 L120 22 L114 24 L112 30 L110 24 L104 22 L110 20 Z" fill="#F2F4F8" opacity="0.9"/>
-  <path d="M14 98 L15.4 102 L19.5 103.5 L15.4 105 L14 109 L12.6 105 L8.5 103.5 L12.6 102 Z" fill="#56E8FF" opacity="0.85"/>
+  <circle cx="64" cy="64" r="56" fill="url(#nf-glow)"/>
+
+  <!-- twin gateways -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 64 L48 30 L20 24 L7 64 L20 104 L48 98 Z" stroke="url(#nf-cyan)" stroke-width="6.2"/>
+    <path d="M64 64 L80 30 L108 24 L121 64 L108 104 L80 98 Z" stroke="url(#nf-cyan)" stroke-width="6.2"/>
+    <path d="M43 45 L54 51 L54 77 L43 83 L32 77 L32 51 Z" stroke="url(#nf-steel)" stroke-width="1.8" stroke-opacity="0.95"/>
+    <path d="M85 45 L96 51 L96 77 L85 83 L74 77 L74 51 Z" stroke="url(#nf-steel)" stroke-width="1.8" stroke-opacity="0.95"/>
+    <path d="M43 55 V73 M85 55 V73" stroke="#43D9FF" stroke-width="2.3"/>
+  </g>
+
+  <!-- core -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 12 V42 M64 86 V116" stroke="url(#nf-gold)" stroke-width="2.3"/>
+    <path d="M64 7 L67 12 L64 17 L61 12 Z M64 111 L67 116 L64 121 L61 116 Z" fill="#F4E4C4" stroke="none"/>
+    <circle cx="64" cy="64" r="24" fill="url(#nf-coreglow)" stroke="none"/>
+    <path d="M64 44 L78 64 L64 84 L50 64 Z" fill="#071426" stroke="url(#nf-gold)" stroke-width="2.8"/>
+    <path d="M64 54 L71.5 64 L64 74 L56.5 64 Z" fill="url(#nf-gold)" stroke="none"/>
+  </g>
+  <circle cx="64" cy="64" r="3" fill="#F4F8FF"/>
+
+  <!-- witness nodes & glints -->
+  <circle cx="20" cy="30" r="2.2" fill="#43D9FF"/>
+  <circle cx="108" cy="30" r="2.2" fill="#43D9FF"/>
+  <circle cx="20" cy="98" r="1.7" fill="#D9B77A"/>
+  <circle cx="108" cy="98" r="1.7" fill="#D9B77A"/>
+  <path d="M112 8 L114 14 L120 16 L114 18 L112 24 L110 18 L104 16 L110 14 Z" fill="#F4F8FF" opacity="0.92"/>
+  <path d="M15 106 L16.4 110 L20.5 111.5 L16.4 113 L15 117 L13.6 113 L9.5 111.5 L13.6 110 Z" fill="#D9B77A" opacity="0.9"/>
+  <path d="M119 101 L120 103.6 L122.6 104.6 L120 105.6 L119 108.2 L118 105.6 L115.4 104.6 L118 103.6 Z" fill="#A6E8FF" opacity="0.85"/>
 </svg>

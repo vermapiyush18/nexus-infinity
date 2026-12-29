@@ -149,7 +149,7 @@ function PortalGate({
       {/* ring housing */}
       <mesh>
         <torusGeometry args={[GATE_RADIUS + 0.18, 0.17, 14, 96]} />
-        <meshStandardMaterial color="#131c2e" metalness={0.95} roughness={0.28} emissive={colorA} emissiveIntensity={0.22} envMapIntensity={1.1} />
+        <meshStandardMaterial color="#0B1E38" metalness={0.95} roughness={0.28} emissive={colorA} emissiveIntensity={0.22} envMapIntensity={1.1} />
       </mesh>
       <mesh ref={ringRef}>
         <torusGeometry args={[GATE_RADIUS + 0.46, 0.032, 8, 96]} />
@@ -161,7 +161,7 @@ function PortalGate({
         return (
           <mesh key={i} position={[Math.cos(a) * (GATE_RADIUS + 0.18), Math.sin(a) * (GATE_RADIUS + 0.18), 0]} rotation={[0, 0, a]}>
             <boxGeometry args={[0.62, 0.42, 0.5]} />
-            <meshStandardMaterial color="#1c2740" metalness={0.95} roughness={0.3} envMapIntensity={1.1} />
+            <meshStandardMaterial color="#0B1E38" metalness={0.95} roughness={0.3} envMapIntensity={1.1} />
           </mesh>
         );
       })}
@@ -221,26 +221,26 @@ export function DomainHubScene() {
 
   return (
     <>
-      <color attach="background" args={['#04040f']} />
-      <fog attach="fog" args={['#04040f', 30, 82]} />
-      <ambientLight intensity={0.5} color="#3f4d90" />
-      <pointLight position={[0, 14, 16]} intensity={900} distance={80} decay={2} color="#8fb4ff" />
-      <pointLight position={[-20, 4, 6]} intensity={450} distance={60} decay={2} color="#7655d9" />
-      <pointLight position={[20, 10, 4]} intensity={450} distance={60} decay={2} color="#56e8ff" />
+      <color attach="background" args={['#030711']} />
+      <fog attach="fog" args={['#030711', 30, 82]} />
+      <ambientLight intensity={0.5} color="#43D9FF" />
+      <pointLight position={[0, 14, 16]} intensity={900} distance={80} decay={2} color="#F4F8FF" />
+      <pointLight position={[-20, 4, 6]} intensity={450} distance={60} decay={2} color="#A6E8FF" />
+      <pointLight position={[20, 10, 4]} intensity={450} distance={60} decay={2} color="#43D9FF" />
 
       {/* The Nexus hub — a slow gyroscopic arch behind the gates */}
       <group position={[0, 6.2, -9]}>
         <group ref={hubRef}>
           <mesh>
             <torusGeometry args={[15.5, 0.12, 8, 160]} />
-            <meshStandardMaterial color="#18223c" metalness={0.95} roughness={0.3} emissive="#33407a" emissiveIntensity={0.5} envMapIntensity={1.1} />
+            <meshStandardMaterial color="#0B1E38" metalness={0.95} roughness={0.3} emissive="#1E5F86" emissiveIntensity={0.5} envMapIntensity={1.1} />
           </mesh>
         </group>
-        <TickRing radius={13.4} count={110} length={0.4} width={0.045} color="#8f9bff" opacity={0.35} longEvery={10} longFactor={2.2} rotation={[0, 0, 0]} />
-        <EnergyRing inner={17} outer={17.2} color="#7655d9" colorB="#dfe8ff" opacity={0.42} speed={0.06} arcs={2} base={0.1} />
-        <EnergyRing inner={18.2} outer={18.3} color="#56e8ff" colorB="#ffffff" opacity={0.3} speed={-0.04} arcs={3} base={0.08} />
-        <Glow scale={[36, 36]} color="#3c2a9a" opacity={0.42} />
-        <Glow scale={[18, 18]} color="#2f6fff" opacity={0.3} />
+        <TickRing radius={13.4} count={110} length={0.4} width={0.045} color="#F4F8FF" opacity={0.35} longEvery={10} longFactor={2.2} rotation={[0, 0, 0]} />
+        <EnergyRing inner={17} outer={17.2} color="#A6E8FF" colorB="#F4F8FF" opacity={0.42} speed={0.06} arcs={2} base={0.1} />
+        <EnergyRing inner={18.2} outer={18.3} color="#43D9FF" colorB="#F4F8FF" opacity={0.3} speed={-0.04} arcs={3} base={0.08} />
+        <Glow scale={[36, 36]} color="#43D9FF" opacity={0.42} />
+        <Glow scale={[18, 18]} color="#A6E8FF" opacity={0.3} />
       </group>
 
       {/* Seven gates on an arc */}
@@ -262,16 +262,16 @@ export function DomainHubScene() {
       {/* Floor reflection plane */}
       <mesh position={[0, -3.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[160, 160]} />
-        <meshStandardMaterial color="#05060f" metalness={0.92} roughness={0.34} envMapIntensity={0.6} />
+        <meshStandardMaterial color="#030711" metalness={0.92} roughness={0.34} envMapIntensity={0.6} />
       </mesh>
-      <Glow position={[0, -3.2, -2]} scale={[90, 26]} color="#2b2f8a" opacity={0.32} />
+      <Glow position={[0, -3.2, -2]} scale={[90, 26]} color="#43D9FF" opacity={0.32} />
 
       <DustField
         count={Math.round(600 * cfg.density)}
         spread={[44, 22, 34]}
         shape="box"
-        color="#5c57d6"
-        colorB="#7fe6ff"
+        color="#A6E8FF"
+        colorB="#A6E8FF"
         size={5.2}
         opacity={0.55}
         speed={0.45}

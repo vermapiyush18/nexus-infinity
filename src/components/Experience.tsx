@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import clsx from 'clsx';
 import { CHAPTERS } from '@/data/story';
 import { useScrollDirector } from '@/hooks/useScrollDirector';
+import { useExperience } from '@/lib/store';
 import { Hud } from './hud/Hud';
 import { WarpVeil } from './hud/WarpVeil';
 import { WorldMap } from './hud/WorldMap';
@@ -21,6 +22,7 @@ import { VaultSection } from './sections/VaultSection';
 import { ForgeSection } from './sections/ForgeSection';
 import { FutureSection } from './sections/FutureSection';
 import { TruthSection } from './sections/TruthSection';
+import { CreatorRevealSection } from './sections/CreatorRevealSection';
 import { PortalSection } from './sections/PortalSection';
 
 const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), {
@@ -30,6 +32,7 @@ const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), {
 
 function ChapterContent({ id }: { id: string }) {
   switch (id) {
+    case 'prologue':
     case 'first-contact':
       return <PrologueSection />;
     case 'birth':
@@ -46,8 +49,10 @@ function ChapterContent({ id }: { id: string }) {
       return <ForgeSection />;
     case 'future':
       return <FutureSection />;
-    case 'reveal':
+    case 'truth':
       return <TruthSection />;
+    case 'reveal':
+      return <CreatorRevealSection />;
     case 'connection':
       return <PortalSection />;
     default:
@@ -59,7 +64,7 @@ function ChapterContent({ id }: { id: string }) {
  * Chapters with dense control panels pin their copy to the top on phones so
  * the floating caption and bottom controls never cover interactive content.
  */
-const MOBILE_TOP_ALIGN = new Set(['birth', 'intelligence', 'vault', 'forge', 'future']);
+const MOBILE_TOP_ALIGN = new Set(['birth', 'intelligence', 'vault', 'forge', 'future', 'truth']);
 
 /**
  * The immersive experience shell:
@@ -69,6 +74,7 @@ const MOBILE_TOP_ALIGN = new Set(['birth', 'intelligence', 'vault', 'forge', 'fu
  */
 export default function Experience() {
   useScrollDirector();
+  const bootActive = useExperience((s) => s.bootActive);
 
   const sections = useMemo(
     () =>
@@ -83,7 +89,7 @@ export default function Experience() {
   );
 
   return (
-    <div className="experience-root">
+    <div className={clsx('experience-root', bootActive && 'is-booting')}>
       <div className="vignette-overlay" aria-hidden="true" />
 
       <CanvasBoundary>

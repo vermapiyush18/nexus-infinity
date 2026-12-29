@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import clsx from 'clsx';
 import { Insignia } from '@/components/identity/Insignia';
+import { useExperience } from '@/lib/store';
 import {
   LOADER_STAGES,
   LOADER_TASK_COUNT,
@@ -32,18 +33,39 @@ const INITIAL: LoaderSnapshot = {
 };
 
 /**
- * NEXUS INFINITY 2.0 loading theatre.
+ * NEXUS INFINITY 3.0 loading HUD.
  *
- * Five stages (Unknown → Signal → Awakening → Intelligence Core → Entry), with
- * progress computed entirely from real tasks in `lib/loader.ts`. Skipping is
- * always available, failures degrade gracefully, and the Entry threshold lets
- * the visitor choose sound or silence.
+ * A minimal, translucent interface over the live 3D boot sequence rendered by
+ * `BootScene` inside the persistent WebGL canvas. Five stages (UNKNOWN →
+ * SIGNAL → CORE → ASSEMBLY → ARRIVAL) advance entirely from real tasks in
+ * `lib/loader.ts`. Skip intro is available from the first frame; failures
+ * degrade gracefully with retry and a calm-edition escape hatch.
  */
 export function NexusLoader({ onEnter, onSkip, onOpenEditorial, leaving = false }: NexusLoaderProps) {
   const [snapshot, setSnapshot] = useState<LoaderSnapshot>(INITIAL);
   const [runId, setRunId] = useState(0);
   const [chosen, setChosen] = useState(false);
   const liveRef = useRef<HTMLDivElement>(null);
+
+  // Tell the persistent canvas that the cinematic boot is on screen.
+  useEffect(() => {
+    useExperience.getState().setBoot({ bootActive: true, bootLeaving: false, bootStage: 0, bootProgress: 0, bootReady: false });
+    return () => {
+      // Only clear boot state if the parent has not already advanced the flow
+      // (onEnter flips bootLeaving then unmounts us; onSkip clears bootActive).
+      const st = useExperience.getState();
+      if (!st.bootLeaving || st.bootActive) st.setBoot({ bootActive: false, bootLeaving: false });
+    };
+  }, []);
+
+  // Mirror real loader readiness into the shared store for BootScene.
+  useEffect(() => {
+    useExperience.getState().setBoot({
+      bootStage: snapshot.stageIndex,
+      bootProgress: snapshot.progress,
+      bootReady: snapshot.ready,
+    });
+  }, [snapshot.stageIndex, snapshot.progress, snapshot.ready]);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,7 +83,7 @@ export function NexusLoader({ onEnter, onSkip, onOpenEditorial, leaving = false 
         failures: [
           ...prev.failures,
           {
-            stage: 'entry',
+            stage: 'arrival',
             task: 'Loader routine',
             message: error instanceof Error ? error.message : 'Unexpected loader failure',
           },
@@ -110,172 +132,152 @@ export function NexusLoader({ onEnter, onSkip, onOpenEditorial, leaving = false 
       data-stage={stage.id}
       data-ready={snapshot.ready ? 'true' : 'false'}
     >
-      <div className="nx-loader-backdrop" aria-hidden="true">
-        <div className="nx-loader-stars" />
-        <div className="nx-loader-aurora" />
-      </div>
+      {/* Soft edge vignette only — the live 3D boot remains visible behind. */}
+      <div className="nx-loader-scrim" aria-hidden="true" />
 
-      {/* Skip is present from the very first frame */}
+      {/* Skip intro is present from the very first frame */}
       <button type="button" className="nx-loader-skip" onClick={onSkip} disabled={leaving}>
-        Skip loading
+        Skip intro
         <IconArrowRight size={12} />
       </button>
 
-      <div className="nx-loader-frame">
-        <header className="nx-loader-head">
-          <div className="nx-loader-brand">
-            <Insignia size={34} variant="primary" title="NEXUS INFINITY Meridian Seal" />
-            <div className="nx-loader-brand-text">
-              <strong>NEXUS INFINITY</strong>
-              <span>THE LONG MERIDIAN</span>
-            </div>
-          </div>
-          <span className="nx-loader-version">2.0</span>
-        </header>
-
-        <div className="nx-loader-body">
-          {/* ---------- left: orbital theatre ---------- */}
-          <div className="nx-loader-orbit" aria-hidden="true">
-            <div className="nx-orbit-ring r1" />
-            <div className="nx-orbit-ring r2" />
-            <div className="nx-orbit-ring r3" />
-            <div className="nx-orbit-axis" />
-            <div className="nx-orbit-core">
-              <Insignia size={110} variant={snapshot.ready ? 'final' : 'animated'} />
-            </div>
-            <div className="nx-orbit-readout">
-              <span>{String(stage.index).padStart(2, '0')} / 05</span>
-              <span>{pct}%</span>
-            </div>
-          </div>
-
-          {/* ---------- right: stage + tasks ---------- */}
-          <div className="nx-loader-panel">
-            <p className="nx-loader-kicker">
-              STAGE {stage.index} OF 5 · {stage.id.toUpperCase()}
-            </p>
-            <h1 className="nx-loader-title">{stage.name}</h1>
-            <p className="nx-loader-caption">{stage.caption}</p>
-
-            <div
-              className="nx-loader-progress"
-              role="progressbar"
-              aria-label="Loading progress"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={pct}
-              aria-valuetext={`${pct}% — ${snapshot.taskLabel}`}
-            >
-              <div className="nx-loader-progress-fill" style={{ '--p': `${pct}%` } as CSSProperties} />
-            </div>
-
-            <div className="nx-loader-status" aria-live="polite" aria-atomic="true">
-              <span className="nx-loader-task">
-                {snapshot.ready ? 'All real tasks settled' : snapshot.taskLabel}
-              </span>
-              <span className="nx-loader-count">
-                {snapshot.done} / {snapshot.total} tasks
-              </span>
-            </div>
-
-            <ol className="nx-loader-stages" aria-label="Loading stages">
-              {LOADER_STAGES.map((s, i) => {
-                const done = snapshot.ready || i < snapshot.stageIndex;
-                const active = !snapshot.ready && i === snapshot.stageIndex;
-                return (
-                  <li
-                    key={s.id}
-                    className={clsx('nx-stage', done && 'is-done', active && 'is-active')}
-                    aria-current={active ? 'step' : undefined}
-                  >
-                    <span className="nx-stage-index">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="nx-stage-name">{s.name}</span>
-                    <span className="nx-stage-dot" aria-hidden="true" />
-                  </li>
-                );
-              })}
-            </ol>
-
-            {/* ---------- entry threshold ---------- */}
-            {snapshot.ready ? (
-              <div className="nx-loader-entry" data-testid="loader-entry">
-                {degraded ? (
-                  <div className={clsx('nx-loader-warning', hasFatal && 'is-fatal')} role="status">
-                    <strong>
-                      {hasFatal ? 'Several resources could not be prepared.' : 'Some optional resources were skipped.'}
-                    </strong>
-                    <ul>
-                      {failures.slice(0, 4).map((f) => (
-                        <li key={`${f.task}-${f.message}`}>
-                          {f.task}: {f.message}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="nx-loader-warning-actions">
-                      <button type="button" className="btn btn-ghost" onClick={retry}>
-                        Retry loading
-                      </button>
-                      <button type="button" className="btn btn-ghost" onClick={onOpenEditorial}>
-                        Open calm edition
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-
-                <div className="nx-loader-enter-actions">
-                  <button
-                    type="button"
-                    id="loader-enter-silent"
-                    className="btn btn-primary nx-loader-enter-btn"
-                    onClick={() => enter(false)}
-                    disabled={chosen || leaving}
-                  >
-                    Enter the Meridian
-                    <IconArrowRight size={14} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost nx-loader-enter-btn"
-                    onClick={() => enter(true)}
-                    disabled={chosen || leaving}
-                  >
-                    Enter with sound
-                  </button>
-                </div>
-
-                <div className="nx-loader-entry-foot">
-                  <button type="button" className="nx-loader-text-btn" onClick={onOpenEditorial}>
-                    <IconMotion size={13} />
-                    Open calm editorial edition
-                  </button>
-                  <span className="nx-loader-session-note">
-                    {snapshot.returning
-                      ? 'Welcome back — cached resources were reused.'
-                      : 'Progress reflects real asset decoding. Sound starts only when selected.'}
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="nx-loader-wait" aria-hidden="true">
-                <span className="nx-loader-pulse" />
-                <span>
-                  {snapshot.returning
-                    ? 'Returning visit — cached assets are reused without cinematic dwell.'
-                    : 'Real resources only. No artificial delay is added to this sequence.'}
-                </span>
-              </div>
-            )}
+      <header className="nx-loader-head">
+        <div className="nx-loader-brand">
+          <Insignia size={34} variant="primary" title="NEXUS INFINITY — The Nexus Helm" />
+          <div className="nx-loader-brand-text">
+            <strong>NEXUS INFINITY</strong>
+            <span>THE INFINITE ODYSSEY</span>
           </div>
         </div>
+        <span className="nx-loader-version">3.0</span>
+      </header>
 
-        <footer className="nx-loader-foot">
-          <span>NEXUS IS A FICTIONAL NARRATIVE GUIDE · REAL WORK, HONESTLY DESCRIBED</span>
-          <span ref={liveRef} className="sr-only" aria-live="polite">
-            {snapshot.ready ? 'Loading complete. Entry choices are available.' : snapshot.taskLabel}
+      {/* Bottom-left stage readout */}
+      <div className="nx-loader-readout">
+        <p className="nx-loader-kicker">
+          STAGE {String(stage.index).padStart(2, '0')} / 05 · {stage.id.toUpperCase()}
+        </p>
+        <h1 className="nx-loader-title">{stage.name}</h1>
+        <p className="nx-loader-caption">{stage.caption}</p>
+
+        <div
+          className="nx-loader-progress"
+          role="progressbar"
+          aria-label="Loading progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+          aria-valuetext={`${pct}% — ${snapshot.taskLabel}`}
+        >
+          <div className="nx-loader-progress-fill" style={{ '--p': `${pct}%` } as CSSProperties} />
+        </div>
+
+        <div className="nx-loader-status" aria-live="polite" aria-atomic="true">
+          <span className="nx-loader-task">{snapshot.ready ? 'All real tasks settled' : snapshot.taskLabel}</span>
+          <span className="nx-loader-count">
+            {snapshot.done} / {snapshot.total} tasks · {pct}%
           </span>
-          <span>ORIGINAL 3D ASSETS · PROCEDURAL AUDIO</span>
-        </footer>
+        </div>
+
+        <ol className="nx-loader-stages" aria-label="Loading stages">
+          {LOADER_STAGES.map((s, i) => {
+            const done = snapshot.ready || i < snapshot.stageIndex;
+            const active = !snapshot.ready && i === snapshot.stageIndex;
+            return (
+              <li
+                key={s.id}
+                className={clsx('nx-stage', done && 'is-done', active && 'is-active')}
+                aria-current={active ? 'step' : undefined}
+              >
+                <span className="nx-stage-index">{String(i + 1).padStart(2, '0')}</span>
+                <span className="nx-stage-name">{s.name}</span>
+                <span className="nx-stage-dot" aria-hidden="true" />
+              </li>
+            );
+          })}
+        </ol>
       </div>
+
+      {/* Bottom-right: entry / wait panel */}
+      <div className="nx-loader-panel">
+        {snapshot.ready ? (
+          <div className="nx-loader-entry" data-testid="loader-entry">
+            {degraded ? (
+              <div className={clsx('nx-loader-warning', hasFatal && 'is-fatal')} role="status">
+                <strong>
+                  {hasFatal ? 'Several resources could not be prepared.' : 'Some optional resources were skipped.'}
+                </strong>
+                <ul>
+                  {failures.slice(0, 4).map((f) => (
+                    <li key={`${f.task}-${f.message}`}>
+                      {f.task}: {f.message}
+                    </li>
+                  ))}
+                </ul>
+                <div className="nx-loader-warning-actions">
+                  <button type="button" className="btn btn-ghost" onClick={retry}>
+                    Retry loading
+                  </button>
+                  <button type="button" className="btn btn-ghost" onClick={onOpenEditorial}>
+                    Open calm edition
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            <p className="nx-loader-entry-kicker">THE ODYSSEY IS OPEN</p>
+            <div className="nx-loader-enter-actions">
+              <button
+                type="button"
+                id="loader-enter-silent"
+                className="btn btn-primary nx-loader-enter-btn"
+                onClick={() => enter(false)}
+                disabled={chosen || leaving}
+              >
+                Enter the Odyssey
+                <IconArrowRight size={14} />
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost nx-loader-enter-btn"
+                onClick={() => enter(true)}
+                disabled={chosen || leaving}
+              >
+                Enter with sound
+              </button>
+            </div>
+
+            <div className="nx-loader-entry-foot">
+              <button type="button" className="nx-loader-text-btn" onClick={onOpenEditorial}>
+                <IconMotion size={13} />
+                Open calm editorial edition
+              </button>
+              <span className="nx-loader-session-note">
+                {snapshot.returning
+                  ? 'Welcome back — cached resources were reused.'
+                  : 'Progress reflects real asset decoding. Sound starts only when selected.'}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="nx-loader-wait" aria-hidden="true">
+            <span className="nx-loader-pulse" />
+            <span>
+              {snapshot.returning
+                ? 'Welcome back — cached assets are reused.'
+                : 'Real resources only. No artificial delay is added to this sequence.'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <footer className="nx-loader-foot">
+        <span>NEXUS IS A FICTIONAL NARRATIVE GUIDE · REAL WORK, HONESTLY DESCRIBED</span>
+        <span ref={liveRef} className="sr-only" aria-live="polite">
+          {snapshot.ready ? 'Loading complete. Entry choices are available.' : snapshot.taskLabel}
+        </span>
+        <span>ORIGINAL 3D ASSETS · PROCEDURAL AUDIO</span>
+      </footer>
     </div>
   );
 }

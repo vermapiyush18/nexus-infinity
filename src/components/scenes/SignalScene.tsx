@@ -26,21 +26,21 @@ export function SignalScene() {
   const mat = useMemo(
     () => ({
       metal: new THREE.MeshStandardMaterial({
-        color: '#0b1322',
+        color: '#071426',
         metalness: 0.92,
         roughness: 0.42,
         transparent: true,
         opacity: 0,
       }),
       dark: new THREE.MeshStandardMaterial({
-        color: '#070c17',
+        color: '#030711',
         metalness: 0.7,
         roughness: 0.55,
         transparent: true,
         opacity: 0,
       }),
-      edge: new THREE.MeshBasicMaterial({ color: '#3d6fb8', transparent: true, opacity: 0 }),
-      ember: new THREE.MeshBasicMaterial({ color: '#a96c4c', transparent: true, opacity: 0 }),
+      edge: new THREE.MeshBasicMaterial({ color: '#43D9FF', transparent: true, opacity: 0 }),
+      ember: new THREE.MeshBasicMaterial({ color: '#D9B77A', transparent: true, opacity: 0 }),
     }),
     [],
   );
@@ -84,11 +84,11 @@ export function SignalScene() {
 
   return (
     <>
-      <color attach="background" args={['#020308']} />
-      <fog attach="fog" args={['#020308', 34, 150]} />
-      <ambientLight intensity={0.35} color="#2a3b66" />
-      <pointLight position={[0, 5, -20]} intensity={900} distance={80} decay={2} color="#4f9bff" />
-      <pointLight position={[26, 10, -50]} intensity={600} distance={90} decay={2} color="#ff8a3c" />
+      <color attach="background" args={['#030711']} />
+      <fog attach="fog" args={['#030711', 34, 150]} />
+      <ambientLight intensity={0.35} color="#1E5F86" />
+      <pointLight position={[0, 5, -20]} intensity={900} distance={80} decay={2} color="#A6E8FF" />
+      <pointLight position={[26, 10, -50]} intensity={600} distance={90} decay={2} color="#D9B77A" />
 
       {/* Colossal structure surfacing from the fog */}
       <group position={[1, 3, -76]}>
@@ -120,7 +120,7 @@ export function SignalScene() {
             [-21, -6, 2],
             [4, 22, 2],
           ].map((p, i) => (
-            <Glow key={i} position={p as [number, number, number]} scale={5.5} color="#a96c4c" opacity={0.55} />
+            <Glow key={i} position={p as [number, number, number]} scale={5.5} color="#D9B77A" opacity={0.55} />
           ))}
         </group>
         <group ref={arcsRef}>
@@ -138,19 +138,19 @@ export function SignalScene() {
       {/* The signal — a distant energy source that wakes up */}
       <group position={[0, 4.2, -38]}>
         <SignalPulse introRef={introRef} />
-        <VolumetricBeam args={[0.12, 0.5, 46]} position={[0, 6, -2]} color="#6fc8ff" opacity={0.34} mode={1} />
-        <Glow scale={[10, 10]} color="#56e8ff" opacity={0.55} />
-        <Glow scale={[26, 26]} color="#2a5fd0" opacity={0.28} />
+        <VolumetricBeam args={[0.12, 0.5, 46]} position={[0, 6, -2]} color="#A6E8FF" opacity={0.34} mode={1} />
+        <Glow scale={[10, 10]} color="#43D9FF" opacity={0.55} />
+        <Glow scale={[26, 26]} color="#43D9FF" opacity={0.28} />
         <mesh>
           <sphereGeometry args={[0.32, 16, 16]} />
-          <meshBasicMaterial color="#dff6ff" toneMapped={false} />
+          <meshBasicMaterial color="#F4F8FF" toneMapped={false} />
         </mesh>
       </group>
 
       {/* Distant ember anomaly */}
       <group position={[30, 17, -62]}>
-        <Glow scale={[16, 16]} color="#ff8a3c" opacity={0.5} />
-        <Glow scale={[5, 5]} color="#ffd2a1" opacity={0.75} />
+        <Glow scale={[16, 16]} color="#D9B77A" opacity={0.5} />
+        <Glow scale={[5, 5]} color="#F4E4C4" opacity={0.75} />
         <mesh material={mat.ember}>
           <sphereGeometry args={[0.6, 16, 16]} />
         </mesh>
@@ -161,18 +161,18 @@ export function SignalScene() {
         count={Math.round(760 * cfg.density)}
         spread={[46, 26, 52]}
         shape="box"
-        color="#4f7fd6"
-        colorB="#7fe6ff"
+        color="#A6E8FF"
+        colorB="#A6E8FF"
         size={5.2}
         opacity={0.62}
         speed={0.5}
         seed={11}
       />
       <group position={[0, 5, -38]}>
-        <TickRing radius={4.2} count={48} length={0.14} width={0.03} color="#7fd3ff" opacity={0.3} longEvery={4} />
+        <TickRing radius={4.2} count={48} length={0.14} width={0.03} color="#A6E8FF" opacity={0.3} longEvery={4} />
       </group>
       <group position={[0, 5, -38]}>
-        <EnergyRing inner={5.2} outer={5.26} color="#56e8ff" colorB="#ffffff" opacity={0.22} speed={0.05} arcs={1} base={0.1} />
+        <EnergyRing inner={5.2} outer={5.26} color="#43D9FF" colorB="#F4F8FF" opacity={0.22} speed={0.05} arcs={1} base={0.1} />
       </group>
     </>
   );
@@ -194,7 +194,7 @@ function SignalPulse({ introRef }: { introRef: React.RefObject<number> }) {
   });
   return (
     <group ref={group}>
-      <SignalWaves position={[0, 0, -1]} size={13} color="#53C8FF" rings={2.4} speed={0.26} opacity={0.8} thickness={0.045} intensity={waves} />
+      <SignalWaves position={[0, 0, -1]} size={13} color="#A6E8FF" rings={2.4} speed={0.26} opacity={0.8} thickness={0.045} intensity={waves} />
       {/* crisp pulse rings that expand and vanish */}
       <PulseRings />
     </group>
@@ -226,7 +226,7 @@ function PulseRings() {
         >
           <ringGeometry args={[0.96, 1, 64]} />
           <meshBasicMaterial
-            color="#7fe6ff"
+            color="#A6E8FF"
             transparent
             opacity={0.4}
             blending={THREE.AdditiveBlending}

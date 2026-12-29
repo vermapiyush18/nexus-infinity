@@ -30,6 +30,12 @@ export interface ExperienceState {
   /* navigation */
   chapterIndex: number;
   revealed: boolean;
+  /* cinematic 3D boot (shared with the persistent canvas) */
+  bootActive: boolean;
+  bootStage: number;
+  bootProgress: number;
+  bootReady: boolean;
+  bootLeaving: boolean;
   /* interaction */
   prologueSkipped: boolean;
   activeDomain: DomainId | null;
@@ -55,6 +61,9 @@ export interface ExperienceState {
   goToChapter: (index: number, opts?: { smooth?: boolean }) => void;
   skipPrologue: () => void;
   markRevealed: () => void;
+  setBoot: (
+    patch: Partial<Pick<ExperienceState, 'bootActive' | 'bootStage' | 'bootProgress' | 'bootReady' | 'bootLeaving'>>,
+  ) => void;
   activateGate: () => void;
   setCoreConcept: (index: number) => void;
   enterDomain: (id: DomainId) => void;
@@ -126,6 +135,11 @@ export const useExperience = create<ExperienceState>((set, get) => ({
   forceEditorial: false,
   chapterIndex: 0,
   revealed: false,
+  bootActive: false,
+  bootStage: 0,
+  bootProgress: 0,
+  bootReady: false,
+  bootLeaving: false,
   prologueSkipped: false,
   activeDomain: null,
   activeProjectId: null,
@@ -134,7 +148,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
   coreConcept: 0,
   gateActive: false,
   activeFuturePortal: null,
-  warp: { id: 0, color: '#56E8FF', kind: 'chapter' },
+  warp: { id: 0, color: '#43D9FF', kind: 'chapter' },
 
   hydrate: () => {
     const prefs = readPrefs();
@@ -217,9 +231,10 @@ export const useExperience = create<ExperienceState>((set, get) => ({
       activeFuturePortal: null,
       autopilot: s.autopilot && clamped >= 0 ? s.autopilot : false,
     };
-    // Chapter 10 (connection) sits after the Creator Reveal; leaping straight
-    // there counts as having crossed the identity threshold.
-    if (clamped >= 9) {
+    // Chapter 10 (connection) sits after the Creator Reveal (Chapter 09, index
+    // 9); leaping straight to Chapter 10 counts as having crossed the identity
+    // threshold. Chapter 08 · The Truth (index 8) never reveals the creator.
+    if (clamped >= 10) {
       next.revealed = true;
       next.prologueSkipped = true;
     }
@@ -250,6 +265,8 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     if (get().revealed) return;
     set({ revealed: true });
   },
+
+  setBoot: (patch) => set(patch),
 
   activateGate: () => {
     if (get().gateActive) return;

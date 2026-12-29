@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { CHAPTERS } from '@/data/story';
 import { useExperience } from '@/lib/store';
 
-/** Desktop chapter rail — ten nodes with labels on hover/focus. */
+/** Desktop chapter rail — eleven nodes (PROLOGUE + Chapters 01–10). */
 export function ChapterRail() {
   const chapterIndex = useExperience((s) => s.chapterIndex);
   const revealed = useExperience((s) => s.revealed);
@@ -16,7 +16,7 @@ export function ChapterRail() {
       {CHAPTERS.map((c, i) => {
         const active = i === chapterIndex;
         const done = i < chapterIndex;
-        const locked = !revealed && i > 8;
+        const locked = !revealed && i > 9;
         return (
           <button
             key={c.id}
@@ -27,7 +27,7 @@ export function ChapterRail() {
               if (!locked) goToChapter(i);
             }}
             disabled={locked}
-            aria-label={`Chapter ${c.number}: ${c.title}${locked ? ' (locked until the Creator Reveal)' : ''}`}
+            aria-label={`${c.number === 'PROLOGUE' ? 'Prologue' : `Chapter ${c.number}`}: ${c.title}${locked ? ' (locked until the Creator Reveal)' : ''}`}
             aria-current={active ? 'step' : undefined}
           >
             <span className="rail-label">
@@ -56,13 +56,13 @@ export function MobileRail() {
           <button
             key={c.id}
             type="button"
-            className={clsx(active && 'is-active', done && 'is-done', !revealed && i > 8 && 'is-locked')}
+            className={clsx(active && 'is-active', done && 'is-done', !revealed && i > 9 && 'is-locked')}
             style={{ '--rail-accent': c.accent[0] } as CSSProperties}
             onClick={() => {
-              if (revealed || i <= 8) goToChapter(i);
+              if (revealed || i <= 9) goToChapter(i);
             }}
-            disabled={!revealed && i > 8}
-            aria-label={`Chapter ${c.number}: ${c.title}${!revealed && i > 8 ? ' (locked until the Creator Reveal)' : ''}`}
+            disabled={!revealed && i > 9}
+            aria-label={`${c.number === 'PROLOGUE' ? 'Prologue' : `Chapter ${c.number}`}: ${c.title}${!revealed && i > 9 ? ' (locked until the Creator Reveal)' : ''}`}
             aria-current={active ? 'step' : undefined}
           >
             <i />

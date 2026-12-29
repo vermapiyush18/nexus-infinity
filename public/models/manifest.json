@@ -1,11 +1,11 @@
 {
-  "version": 2,
+  "version": 3,
   "generator": "scripts/build-assets.mjs",
   "models": [
     {
       "key": "void-engine",
       "url": "/models/void-engine.glb",
-      "bytes": 1943252
+      "bytes": 1943248
     },
     {
       "key": "intelligence-core",
@@ -25,7 +25,7 @@
     {
       "key": "forge-dais",
       "url": "/models/forge-dais.glb",
-      "bytes": 151036
+      "bytes": 151052
     },
     {
       "key": "relic-veyra",
@@ -40,7 +40,7 @@
     {
       "key": "relic-archive",
       "url": "/models/relic-archive.glb",
-      "bytes": 59028
+      "bytes": 59032
     },
     {
       "key": "signal-gate",
@@ -50,7 +50,7 @@
     {
       "key": "origin-insignia",
       "url": "/models/origin-insignia.glb",
-      "bytes": 278916
+      "bytes": 322776
     },
     {
       "key": "listener-probe",
@@ -60,7 +60,7 @@
     {
       "key": "future-horizon",
       "url": "/models/future-horizon.glb",
-      "bytes": 186012
+      "bytes": 186016
     }
   ],
   "textures": [

@@ -15,7 +15,7 @@ import { PulseLight, ShardSwarm } from './shared';
 
 const B = REVELATION.beats;
 
-const BEAM_COLORS = ['#56E8FF', '#397BFF', '#7655D9', '#D5B27A', '#A96C4C', '#F2F4F8', '#56E8FF'];
+const BEAM_COLORS = ['#43D9FF', '#A6E8FF', '#A6E8FF', '#D9B77A', '#D9B77A', '#F4F8FF', '#43D9FF'];
 
 function easeOutCubic(x: number): number {
   const c = clamp01(x);
@@ -66,8 +66,9 @@ function ConvergingBeams() {
 }
 
 /**
- * The chosen archival portrait plate — only mounted when Chapter 09 is active,
- * and only visible after the silhouette beat. The source file is untouched.
+ * The chosen archival portrait plate (3:4 cinematic poster) — only mounted
+ * when Chapter 09 is active, and only visible after the silhouette beat. The
+ * source file is untouched.
  */
 function PortraitPlate() {
   const group = useRef<THREE.Group>(null);
@@ -133,10 +134,10 @@ function PortraitPlate() {
       ref={(m) => {
         if (m) frameMats.current.push(m);
       }}
-      color="#D5B27A"
+      color="#D9B77A"
       metalness={0.96}
       roughness={0.24}
-      emissive="#A96C4C"
+      emissive="#D9B77A"
       emissiveIntensity={0.6}
       transparent
       opacity={0}
@@ -144,63 +145,65 @@ function PortraitPlate() {
     />
   );
 
-  const size = 1.95;
+  // 3:4 poster orientation from the supplied portrait's real dimensions.
+  const height = 2.55;
+  const width = height * (photo.width / photo.height);
   return (
     <group ref={group} position={[0, 1.72, 1.35]}>
       {/* portrait plane — remounts the material when the texture arrives so the
           map is compiled into the shader (a plain prop change would stay white) */}
       <mesh position={[0, 0, 0.04]}>
-        <planeGeometry args={[size, size]} />
+        <planeGeometry args={[width, height]} />
         {texture ? (
-          <meshBasicMaterial key="mapped" ref={plateMat} map={texture} color="#ffffff" transparent opacity={0} toneMapped={false} />
+          <meshBasicMaterial key="mapped" ref={plateMat} map={texture} color="#F4F8FF" transparent opacity={0} toneMapped={false} />
         ) : (
-          <meshBasicMaterial key="blank" ref={plateMat} color="#0a1322" transparent opacity={0} toneMapped={false} />
+          <meshBasicMaterial key="blank" ref={plateMat} color="#071426" transparent opacity={0} toneMapped={false} />
         )}
       </mesh>
       {/* dark glass behind */}
       <mesh position={[0, 0, 0.01]}>
-        <planeGeometry args={[size + 0.2, size + 0.2]} />
-        <meshBasicMaterial color="#050912" transparent opacity={0.9} toneMapped={false} />
+        <planeGeometry args={[width + 0.2, height + 0.2]} />
+        <meshBasicMaterial color="#030711" transparent opacity={0.9} toneMapped={false} />
       </mesh>
       {/* archival gold frame */}
-      <mesh position={[0, size / 2 + 0.08, 0.06]}>
-        <boxGeometry args={[size + 0.34, 0.12, 0.12]} />
+      <mesh position={[0, height / 2 + 0.08, 0.06]}>
+        <boxGeometry args={[width + 0.34, 0.12, 0.12]} />
         {frameMat('t')}
       </mesh>
-      <mesh position={[0, -size / 2 - 0.08, 0.06]}>
-        <boxGeometry args={[size + 0.34, 0.12, 0.12]} />
+      <mesh position={[0, -height / 2 - 0.08, 0.06]}>
+        <boxGeometry args={[width + 0.34, 0.12, 0.12]} />
         {frameMat('b')}
       </mesh>
-      <mesh position={[size / 2 + 0.08, 0, 0.06]}>
-        <boxGeometry args={[0.12, size + 0.28, 0.12]} />
+      <mesh position={[width / 2 + 0.08, 0, 0.06]}>
+        <boxGeometry args={[0.12, height + 0.28, 0.12]} />
         {frameMat('r')}
       </mesh>
-      <mesh position={[-size / 2 - 0.08, 0, 0.06]}>
-        <boxGeometry args={[0.12, size + 0.28, 0.12]} />
+      <mesh position={[-width / 2 - 0.08, 0, 0.06]}>
+        <boxGeometry args={[0.12, height + 0.28, 0.12]} />
         {frameMat('l')}
       </mesh>
       {/* corner witness studs */}
       {[
-        [-size / 2 - 0.08, size / 2 + 0.08],
-        [size / 2 + 0.08, size / 2 + 0.08],
-        [-size / 2 - 0.08, -size / 2 - 0.08],
-        [size / 2 + 0.08, -size / 2 - 0.08],
+        [-width / 2 - 0.08, height / 2 + 0.08],
+        [width / 2 + 0.08, height / 2 + 0.08],
+        [-width / 2 - 0.08, -height / 2 - 0.08],
+        [width / 2 + 0.08, -height / 2 - 0.08],
       ].map(([x, y], i) => (
         <mesh key={i} position={[x, y, 0.12]}>
           <octahedronGeometry args={[0.11, 0]} />
-          <meshBasicMaterial color="#56E8FF" toneMapped={false} />
+          <meshBasicMaterial color="#43D9FF" toneMapped={false} />
         </mesh>
       ))}
-      <Glow position={[0, 0, -0.4]} scale={[5.4, 5.4]} color="#D5B27A" opacity={0.22} />
+      <Glow position={[0, 0, -0.4]} scale={[5.4, 5.4]} color="#D9B77A" opacity={0.22} />
     </group>
   );
 }
 
 /**
- * Chapter 09 — Creator Reveal (The Aperture). Authored 3D Meridian Seal
+ * Chapter 09 — Creator Reveal (The Aperture). The authored 3D Nexus Helm
  * (`origin-insignia.glb`) hangs in a ringed aperture, seven domain beams
- * converge and the selected portrait resolves on an archival plate. The DOM
- * name choreography locks PIYUSH VERMA last, driven by the shared beat map.
+ * converge and the selected 3:4 portrait resolves on an archival plate. The
+ * DOM name choreography locks PIYUSH VERMA last, driven by the shared beat map.
  */
 export function StationReveal() {
   const { scene } = useGlb('originInsignia', true);
@@ -224,7 +227,7 @@ export function StationReveal() {
         if (!std.isMeshStandardMaterial) continue;
         if (!mats.current.includes(std)) mats.current.push(std);
         if (/Gold/i.test(std.name)) {
-          std.emissive = new THREE.Color('#A96C4C');
+          std.emissive = new THREE.Color('#D9B77A');
           std.emissiveIntensity = 0.35;
         } else if (/Glow/i.test(std.name)) {
           std.emissiveIntensity = 2.6;
@@ -246,9 +249,9 @@ export function StationReveal() {
     () => ({
       uTime: { value: 0 },
       uPower: { value: 0.8 },
-      uColorA: { value: new THREE.Color('#56E8FF') },
-      uColorB: { value: new THREE.Color('#7655D9') },
-      uDeep: { value: new THREE.Color('#03040A') },
+      uColorA: { value: new THREE.Color('#43D9FF') },
+      uColorB: { value: new THREE.Color('#A6E8FF') },
+      uDeep: { value: new THREE.Color('#030711') },
     }),
     [],
   );
@@ -293,9 +296,9 @@ export function StationReveal() {
 
   return (
     <group>
-      <Glow position={[-6, 5, -10]} scale={[36, 36]} color="#D5B27A" opacity={0.09} />
-      <Glow position={[7, 3, -12]} scale={[32, 32]} color="#7655D9" opacity={0.09} />
-      <Glow position={[0, 4, -14]} scale={[26, 26]} color="#56E8FF" opacity={0.05} />
+      <Glow position={[-6, 5, -10]} scale={[36, 36]} color="#D9B77A" opacity={0.09} />
+      <Glow position={[7, 3, -12]} scale={[32, 32]} color="#A6E8FF" opacity={0.09} />
+      <Glow position={[0, 4, -14]} scale={[26, 26]} color="#43D9FF" opacity={0.05} />
 
       {/* ringed aperture */}
       <group position={[0, 3.55, -1.6]}>
@@ -311,32 +314,32 @@ export function StationReveal() {
             toneMapped={false}
           />
         </mesh>
-        <Glow scale={[19, 19]} color="#7655D9" opacity={0.14} />
+        <Glow scale={[19, 19]} color="#A6E8FF" opacity={0.14} />
       </group>
 
       <group ref={ringOuter} position={[0, 3.55, -1.1]}>
         <mesh>
           <torusGeometry args={[7.4, 0.05, 8, 160]} />
-          <meshStandardMaterial color="#D5B27A" metalness={0.96} roughness={0.24} emissive="#A96C4C" emissiveIntensity={0.5} />
+          <meshStandardMaterial color="#D9B77A" metalness={0.96} roughness={0.24} emissive="#D9B77A" emissiveIntensity={0.5} />
         </mesh>
         {[0, 1, 2, 3].map((k) => {
           const a = (k / 4) * Math.PI * 2;
           return (
             <mesh key={k} position={[Math.cos(a) * 7.4, Math.sin(a) * 7.4, 0]}>
               <octahedronGeometry args={[0.2, 0]} />
-              <meshBasicMaterial color="#56E8FF" toneMapped={false} />
+              <meshBasicMaterial color="#43D9FF" toneMapped={false} />
             </mesh>
           );
         })}
-        <EnergyRing inner={7.68} outer={7.92} color="#D5B27A" colorB="#F2F4F8" opacity={0.62} speed={0.05} arcs={3} base={0.12} segments={160} />
+        <EnergyRing inner={7.68} outer={7.92} color="#D9B77A" colorB="#F4F8FF" opacity={0.62} speed={0.05} arcs={3} base={0.12} segments={160} />
       </group>
 
       <group ref={ringMid} position={[0, 3.55, -1.3]}>
         <mesh>
           <torusGeometry args={[8.55, 0.035, 6, 160, Math.PI * 1.45]} />
-          <meshStandardMaterial color="#56E8FF" emissive="#56E8FF" emissiveIntensity={1.6} metalness={0.5} roughness={0.3} toneMapped={false} />
+          <meshStandardMaterial color="#43D9FF" emissive="#43D9FF" emissiveIntensity={1.6} metalness={0.5} roughness={0.3} toneMapped={false} />
         </mesh>
-        <TickRing radius={9.4} count={96} length={0.46} width={0.05} color="#D5B27A" opacity={0.36} longEvery={8} />
+        <TickRing radius={9.4} count={96} length={0.46} width={0.05} color="#D9B77A" opacity={0.36} longEvery={8} />
       </group>
 
       <ConvergingBeams />
@@ -344,33 +347,33 @@ export function StationReveal() {
       {/* authored insignia relief — sits high in the aperture */}
       <group ref={root} position={[0, 5.85, 1.0]} scale={0.0001}>
         {scene ? <primitive object={scene} /> : null}
-        <Glow position={[0, 0, -3]} scale={[16, 16]} color="#D5B27A" opacity={0.12} />
+        <Glow position={[0, 0, -3]} scale={[16, 16]} color="#D9B77A" opacity={0.12} />
       </group>
 
       {/* portrait plate — mounted only while Chapter 09 is the active chapter */}
-      {chapterIndex === 8 ? <PortraitPlate /> : null}
+      {chapterIndex === 9 ? <PortraitPlate /> : null}
 
       {/* dais & floor calibration */}
       <group position={[0, 0.1, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]}>
           <ringGeometry args={[5.4, 7.6, 96]} />
-          <meshStandardMaterial color="#080D19" metalness={0.85} roughness={0.3} transparent opacity={0.85} />
+          <meshStandardMaterial color="#071426" metalness={0.85} roughness={0.3} transparent opacity={0.85} />
         </mesh>
-        <TickRing radius={8.2} count={88} length={0.42} width={0.05} color="#D5B27A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.58, 0]} longEvery={8} />
-        <EnergyRing position={[0, -0.54, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={7.0} outer={7.3} color="#D5B27A" colorB="#56E8FF" opacity={0.44} speed={0.035} arcs={4} base={0.1} segments={160} />
+        <TickRing radius={8.2} count={88} length={0.42} width={0.05} color="#D9B77A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.58, 0]} longEvery={8} />
+        <EnergyRing position={[0, -0.54, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={7.0} outer={7.3} color="#D9B77A" colorB="#43D9FF" opacity={0.44} speed={0.035} arcs={4} base={0.1} segments={160} />
       </group>
 
-      <VolumetricBeam position={[0, 10.5, -1]} args={[0.18, 0.9, 14]} color="#D5B27A" opacity={0.14} mode={1} />
+      <VolumetricBeam position={[0, 10.5, -1]} args={[0.18, 0.9, 14]} color="#D9B77A" opacity={0.14} mode={1} />
       <group position={[0, 3.6, 0]}>
-        <ShardSwarm count={22} spread={[9, 6, 6]} color="#D5B27A" seed={57} size={0.3} opacity={0.6} center={[0, 0, 0]} />
+        <ShardSwarm count={22} spread={[9, 6, 6]} color="#D9B77A" seed={57} size={0.3} opacity={0.6} center={[0, 0, 0]} />
       </group>
 
-      <DustField count={600} spread={[20, 13, 18]} shape="box" color="#D5B27A" colorB="#56E8FF" size={3.6} opacity={0.44} speed={0.28} seed={107} twinkle={0.9} />
-      <DustField count={240} spread={[10, 8, 10]} shape="sphere" color="#F2F4F8" colorB="#7655D9" size={2.4} opacity={0.34} speed={0.4} seed={109} />
+      <DustField count={600} spread={[20, 13, 18]} shape="box" color="#D9B77A" colorB="#43D9FF" size={3.6} opacity={0.44} speed={0.28} seed={107} twinkle={0.9} />
+      <DustField count={240} spread={[10, 8, 10]} shape="sphere" color="#F4F8FF" colorB="#A6E8FF" size={2.4} opacity={0.34} speed={0.4} seed={109} />
 
-      <PulseLight position={[0, 5.2, 6]} color="#D5B27A" intensity={42} distance={40} speed={0.4} />
-      <PulseLight position={[-7, 4, 2]} color="#56E8FF" intensity={24} distance={30} speed={0.35} min={0.45} />
-      <PulseLight position={[7, 4, 0]} color="#7655D9" intensity={24} distance={30} speed={0.35} min={0.45} />
+      <PulseLight position={[0, 5.2, 6]} color="#D9B77A" intensity={42} distance={40} speed={0.4} />
+      <PulseLight position={[-7, 4, 2]} color="#43D9FF" intensity={24} distance={30} speed={0.35} min={0.45} />
+      <PulseLight position={[7, 4, 0]} color="#A6E8FF" intensity={24} distance={30} speed={0.35} min={0.45} />
     </group>
   );
 }

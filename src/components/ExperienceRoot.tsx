@@ -8,18 +8,18 @@ import Experience from './Experience';
 import EditorialExperience from './EditorialExperience';
 
 /**
- * Top-level runtime switch for NEXUS INFINITY 2.0.
+ * Top-level runtime switch for NEXUS INFINITY 3.0 — The Infinite Odyssey.
  *
  *  - hydrates persisted preferences and URL overrides (`?quality=`,
  *    `?editorial=1`, `?webgl=off`, `?chapter=`, `?p=`, `?skipLoader=1`),
- *  - runs the five-stage cinematic loader for every normal visit (unless a
- *    deep link, skip flag, reduced-motion preference or editorial/webgl
- *    fallback bypasses it),
- *  - renders the immersive Experience behind the loader once layout settles,
- *    then dissolves the loader on Entry / Skip,
+ *  - runs the five-stage cinematic loader + live 3D boot for every normal
+ *    visit (unless a deep link, skip flag, reduced-motion preference or
+ *    editorial/webgl fallback bypasses it),
+ *  - renders the immersive Experience behind the translucent loader once
+ *    layout settles, then dissolves the HUD into the Prologue on Arrival / Skip,
  *  - falls back to the editorial edition when WebGL is unavailable, motion is
  *    reduced, or the GPU context is lost,
- *  - swaps the favicon to the final Meridian Seal only after the reveal
+ *  - swaps the favicon to the ceremonial final insignia only after the reveal
  *    (or immediately in the editorial edition, which is inherently revealed).
  */
 export default function ExperienceRoot() {
@@ -130,16 +130,19 @@ export default function ExperienceRoot() {
     const st = useExperience.getState();
     if (sound) st.establishUplink();
     else st.setSoundOn(false);
+    st.setBoot({ bootLeaving: true, bootReady: true, bootProgress: 1 });
     setLoaderLeaving(true);
     window.setTimeout(() => {
       setLoaderMounted(false);
+      st.setBoot({ bootActive: false, bootLeaving: false });
       focusMain();
-    }, 760);
+    }, 900);
   };
 
   const handleSkip = () => {
     const st = useExperience.getState();
     st.setSoundOn(false);
+    st.setBoot({ bootActive: false, bootLeaving: false });
     setLoaderLeaving(false);
     setLoaderMounted(false);
     focusMain();
@@ -147,7 +150,9 @@ export default function ExperienceRoot() {
 
   const handleOpenEditorial = () => {
     setLoaderMounted(false);
-    useExperience.getState().setForceEditorial(true);
+    const st = useExperience.getState();
+    st.setBoot({ bootActive: false, bootLeaving: false });
+    st.setForceEditorial(true);
   };
 
   const cfg = QUALITY_CONFIG[quality];

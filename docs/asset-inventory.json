@@ -1,80 +1,90 @@
 {
-  "generatedAt": "2026-12-28T15:12:05.791Z",
+  "generatedAt": "2026-12-29T08:11:16.468Z",
   "generator": "scripts/build-assets.mjs",
   "blender": "NOT AVAILABLE in build environment — procedural Three.js + GLTFExporter pipeline used instead",
-  "licence": "Original work authored for NEXUS INFINITY 2.0 (no third-party models/textures)",
+  "licence": "Original work authored for NEXUS INFINITY 3.0 — The Infinite Odyssey (no third-party models/textures)",
+  "palette": [
+    "#030711",
+    "#071426",
+    "#0B1E38",
+    "#43D9FF",
+    "#A6E8FF",
+    "#B8C7D8",
+    "#F4F8FF",
+    "#D9B77A"
+  ],
   "models": [
     {
       "file": "public/models/void-engine.glb",
-      "bytes": 1943252,
-      "usedIn": "Chapter 03 — Void Engine megastructure",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "bytes": 1943248,
+      "usedIn": "Chapter 02 — Void Engine megastructure (also converges in Chapter 08 Truth)",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/intelligence-core.glb",
       "bytes": 671072,
-      "usedIn": "Chapter 04 — Intelligence Awakening neural cage",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "Chapter 03 — Intelligence Awakening neural cage (also converges in Chapter 08 Truth)",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/domain-gate.glb",
       "bytes": 529068,
-      "usedIn": "Chapter 05 — Seven Domains hall (7 tinted instances)",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "Chapter 04 — Seven Domains hall (7 tinted instances)",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/vault-tablet.glb",
       "bytes": 74024,
-      "usedIn": "Chapter 06 — Memory Vault archive canyon",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "Chapter 05 — Memory Vault archive canyon (also converges in Chapter 08 Truth)",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/forge-dais.glb",
-      "bytes": 151036,
-      "usedIn": "Chapter 07 — Creator's Forge platform",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "bytes": 151052,
+      "usedIn": "Chapter 06 — Creator's Forge platform (also converges in Chapter 08 Truth)",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/relic-veyra.glb",
       "bytes": 91220,
-      "usedIn": "Chapter 07 — VEYRA STUDIO installation",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "Chapter 06 — Creator's Forge VEYRA STUDIO installation",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/relic-voxalarm.glb",
       "bytes": 188416,
-      "usedIn": "Chapter 07 — VoxAlarm installation",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "Chapter 06 — Creator's Forge VoxAlarm installation",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/relic-archive.glb",
-      "bytes": 59028,
-      "usedIn": "Chapter 07 — Skillora / QERIS archive installations",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "bytes": 59032,
+      "usedIn": "Chapter 06 — Creator's Forge Skillora / QERIS archive installations",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/signal-gate.glb",
       "bytes": 582360,
       "usedIn": "Chapter 10 — Next Connection relay gate",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/origin-insignia.glb",
-      "bytes": 278916,
-      "usedIn": "Chapter 09 — Creator Reveal 3D insignia relief",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "bytes": 322776,
+      "usedIn": "Loader 3D boot assembly + Chapter 09 — Creator Reveal Nexus Helm relief",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/listener-probe.glb",
       "bytes": 191660,
-      "usedIn": "Chapter 01 — First Contact listening probe",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "usedIn": "PROLOGUE — The Signal listening probe",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     },
     {
       "file": "public/models/future-horizon.glb",
-      "bytes": 186012,
-      "usedIn": "Chapter 08 — Unwritten Future orbital horizon arc",
-      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*"
+      "bytes": 186016,
+      "usedIn": "Chapter 07 — Unwritten Future orbital horizon arc",
+      "parts": "named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*"
     }
   ],
   "textures": [

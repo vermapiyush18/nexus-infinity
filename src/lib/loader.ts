@@ -4,20 +4,20 @@ import { PROJECTS } from '@/data/projects';
 import { PROFILE } from '@/data/profile';
 
 /**
- * NEXUS INFINITY 2.0 — five-stage loading task engine.
+ * NEXUS INFINITY 3.0 — THE INFINITE ODYSSEY: five-stage loading task engine.
  *
  * Every percentage point comes from a real promise resolving. There is no
  * artificial timer, no fake progress loop and no dead end: each task has a
  * timeout and a failure is recorded while the rest of the boot continues.
  *
- *  01 Unknown          environment probe + visit state
- *  02 Signal           web fonts, audio capability, model manifest
- *  03 Awakening        selected portrait decode, VEYRA imagery, cache probe
- *  04 Intelligence Core authored GLB fetch + parse, surface maps, audio module
- *  05 Entry            commit visit session, settle layout
+ *  01 UNKNOWN    environment probe + visit state
+ *  02 SIGNAL     web fonts, audio capability, model manifest
+ *  03 CORE       selected portrait decode, VEYRA imagery, surface maps, audio + tiers
+ *  04 ASSEMBLY   authored GLB fetch + parse, intro layout settle
+ *  05 ARRIVAL    commit visit session, final frame settle
  */
 
-export type LoaderStageId = 'unknown' | 'signal' | 'awakening' | 'core' | 'entry';
+export type LoaderStageId = 'unknown' | 'signal' | 'core' | 'assembly' | 'arrival';
 
 export interface LoaderStage {
   id: LoaderStageId;
@@ -27,11 +27,11 @@ export interface LoaderStage {
 }
 
 export const LOADER_STAGES: LoaderStage[] = [
-  { id: 'unknown', index: 1, name: 'Unknown', caption: 'Probing the environment' },
-  { id: 'signal', index: 2, name: 'Signal', caption: 'Locking carriers' },
-  { id: 'awakening', index: 3, name: 'Awakening', caption: 'Decoding the archive' },
-  { id: 'core', index: 4, name: 'Intelligence Core', caption: 'Assembling the world' },
-  { id: 'entry', index: 5, name: 'Entry', caption: 'The Meridian is open' },
+  { id: 'unknown', index: 1, name: 'UNKNOWN', caption: 'Probing the environment' },
+  { id: 'signal', index: 2, name: 'SIGNAL', caption: 'Locking carriers' },
+  { id: 'core', index: 3, name: 'CORE', caption: 'Igniting the core' },
+  { id: 'assembly', index: 4, name: 'ASSEMBLY', caption: 'Assembling the world' },
+  { id: 'arrival', index: 5, name: 'ARRIVAL', caption: 'The Odyssey is open' },
 ];
 
 export interface LoaderFailure {
@@ -63,7 +63,7 @@ export interface LoaderRunOptions {
   isCancelled?: () => boolean;
 }
 
-const SESSION_KEY = 'nexus-infinity:session:v2';
+const SESSION_KEY = 'nexus-infinity:session:v3';
 
 /** Read the persisted visit session (never throws). */
 export function readVisitState(): { returning: boolean; visits: number } {
@@ -81,7 +81,7 @@ export function readVisitState(): { returning: boolean; visits: number } {
 
 function commitVisitSession(): { returning: boolean; visits: number } {
   const previous = readVisitState();
-  const next = { visits: previous.visits + 1, lastVisit: new Date().toISOString(), version: 2 };
+  const next = { visits: previous.visits + 1, lastVisit: new Date().toISOString(), version: 3 };
   try {
     window.localStorage.setItem(SESSION_KEY, JSON.stringify(next));
   } catch {
@@ -136,7 +136,7 @@ const FEATURED_IMAGES = PROJECTS.flatMap((p) => p.media)
   .map((m) => ({ src: m.src, alt: m.alt }));
 
 const TASKS: TaskDef[] = [
-  /* ---------------- 01 · Unknown ---------------- */
+  /* ---------------- 01 · UNKNOWN ---------------- */
   {
     stage: 'unknown',
     label: 'Probing render environment',
@@ -165,7 +165,7 @@ const TASKS: TaskDef[] = [
     },
   },
 
-  /* ---------------- 02 · Signal ---------------- */
+  /* ---------------- 02 · SIGNAL ---------------- */
   {
     stage: 'signal',
     label: 'Loading display fonts',
@@ -201,9 +201,9 @@ const TASKS: TaskDef[] = [
     },
   },
 
-  /* ---------------- 03 · Awakening ---------------- */
+  /* ---------------- 03 · CORE ---------------- */
   {
-    stage: 'awakening',
+    stage: 'core',
     label: 'Decoding selected portrait',
     timeoutMs: 12000,
     run: async () => {
@@ -216,7 +216,7 @@ const TASKS: TaskDef[] = [
     },
   },
   {
-    stage: 'awakening',
+    stage: 'core',
     label: 'Preloading VEYRA STUDIO imagery',
     timeoutMs: 15000,
     run: async () => {
@@ -229,7 +229,7 @@ const TASKS: TaskDef[] = [
     },
   },
   {
-    stage: 'awakening',
+    stage: 'core',
     label: 'Checking procedural texture cache',
     timeoutMs: 12000,
     run: async () => {
@@ -238,10 +238,25 @@ const TASKS: TaskDef[] = [
       if (!maps.normal || !maps.rough) throw new Error('Surface maps failed to initialise');
     },
   },
-
-  /* ---------------- 04 · Intelligence Core ---------------- */
   {
     stage: 'core',
+    label: 'Warming audio engine and render tiers',
+    timeoutMs: 8000,
+    run: async () => {
+      const audio = await import('@/lib/audio/AudioEngine');
+      if (!audio.MOODS || !audio.MOODS.signal || !audio.MOODS.truth) {
+        throw new Error('Audio moods missing');
+      }
+      const quality = await import('@/lib/quality');
+      if (!quality.QUALITY_CONFIG.high || !quality.QUALITY_CONFIG.performance) {
+        throw new Error('Quality tiers missing');
+      }
+    },
+  },
+
+  /* ---------------- 04 · ASSEMBLY ---------------- */
+  {
+    stage: 'assembly',
     label: 'Fetching and parsing authored 3D assets',
     timeoutMs: 30000,
     run: async () => {
@@ -250,31 +265,20 @@ const TASKS: TaskDef[] = [
     },
   },
   {
-    stage: 'core',
-    label: 'Warming audio engine module',
+    stage: 'assembly',
+    label: 'Settling the eleven-station corridor',
     timeoutMs: 8000,
     run: async () => {
-      const audio = await import('@/lib/audio/AudioEngine');
-      if (!audio.MOODS || !audio.MOODS['first-contact']) {
-        throw new Error('Audio moods missing');
-      }
-    },
-  },
-  {
-    stage: 'core',
-    label: 'Indexing render tiers',
-    timeoutMs: 4000,
-    run: async () => {
-      const quality = await import('@/lib/quality');
-      if (!quality.QUALITY_CONFIG.high || !quality.QUALITY_CONFIG.performance) {
-        throw new Error('Quality tiers missing');
-      }
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+      void document.documentElement.offsetHeight; // force a real layout pass
     },
   },
 
-  /* ---------------- 05 · Entry ---------------- */
+  /* ---------------- 05 · ARRIVAL ---------------- */
   {
-    stage: 'entry',
+    stage: 'arrival',
     label: 'Committing visit session',
     timeoutMs: 4000,
     run: async ({ setReturning }) => {
@@ -284,8 +288,8 @@ const TASKS: TaskDef[] = [
     },
   },
   {
-    stage: 'entry',
-    label: 'Settling layout',
+    stage: 'arrival',
+    label: 'Settling final frame',
     timeoutMs: 8000,
     run: async () => {
       if (document.readyState !== 'complete') {
@@ -296,7 +300,7 @@ const TASKS: TaskDef[] = [
       await new Promise<void>((resolve) => {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
       });
-      void document.documentElement.offsetHeight; // force a real layout pass
+      void document.documentElement.offsetHeight;
     },
   },
 ];
@@ -360,7 +364,7 @@ export async function runLoaderTasks({ onUpdate, isCancelled }: LoaderRunOptions
     if (isCancelled?.()) break;
     // Emit right after the real task settles.
     const nextLabel = TASKS[i + 1]?.label ?? 'Ready';
-    const nextStage = TASKS[i + 1]?.stage ?? 'entry';
+    const nextStage = TASKS[i + 1]?.stage ?? 'arrival';
     currentStage = nextStage;
     onUpdate({
       stageIndex: stageIdToIndex(nextStage),

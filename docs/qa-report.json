@@ -1,7 +1,7 @@
 {
   "base": "http://localhost:3100",
-  "when": "2026-12-28T16:17:04.177Z",
-  "total": 147,
+  "when": "2026-12-29T11:04:43.447Z",
+  "total": 356,
   "failed": 0,
   "results": [
     {
@@ -11,53 +11,93 @@
     },
     {
       "ok": true,
-      "label": "Loader: reaches ready via real tasks",
+      "label": "Loader: stage 01 held at first frame for capture",
+      "detail": "{\"hits\":1,\"active\":true}"
+    },
+    {
+      "ok": true,
+      "label": "Loader: stage 01 UNKNOWN captured",
+      "detail": "before=unknown after=unknown"
+    },
+    {
+      "ok": true,
+      "label": "Loader: dialog semantics + 3.0 version mark",
+      "detail": "{\"role\":\"dialog\",\"modal\":\"true\",\"version\":\"3.0\"}"
+    },
+    {
+      "ok": true,
+      "label": "Loader: stage 03 CORE captured",
+      "detail": "before=core after=core heldImages=2"
+    },
+    {
+      "ok": true,
+      "label": "Loader: reaches stage 05 ARRIVAL",
+      "detail": "stage=arrival"
+    },
+    {
+      "ok": true,
+      "label": "Loader: ready entry + 100% progressbar",
+      "detail": "{\"entry\":true,\"pct\":\"100\",\"role\":\"progressbar\"}"
+    },
+    {
+      "ok": true,
+      "label": "Loader: all 13 real tasks counted",
+      "detail": "13 / 13 tasks · 100%"
+    },
+    {
+      "ok": true,
+      "label": "Loader: exactly 5 stages, all completed",
+      "detail": "count=5 done=5"
+    },
+    {
+      "ok": true,
+      "label": "Loader: stage names UNKNOWN → ARRIVAL",
+      "detail": "01UNKNOWN,02SIGNAL,03CORE,04ASSEMBLY,05ARRIVAL"
+    },
+    {
+      "ok": true,
+      "label": "Loader: all five stages exercised in order",
+      "detail": "[\"unknown\",\"signal\",\"core\",\"assembly\",\"arrival\"]"
+    },
+    {
+      "ok": true,
+      "label": "Loader: progress is monotonic to 100%",
+      "detail": "samples=16 readyPct=100"
+    },
+    {
+      "ok": true,
+      "label": "Loader: 3D boot renders inside the persistent canvas behind the HUD",
+      "detail": "canvas=1 booting=true"
+    },
+    {
+      "ok": true,
+      "label": "Loader: reveal state remains false in the Prologue",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Loader: progress is monotonic",
-      "detail": "samples=2, min=46, max=100"
+      "label": "Loader: focus moves to primary entry when ready",
+      "detail": "active=loader-enter-silent"
     },
     {
       "ok": true,
-      "label": "Loader: exactly 5 stages rendered",
-      "detail": "count=5"
+      "label": "Loader: visit session v3 committed",
+      "detail": "{\"visits\":1,\"lastVisit\":\"2026-12-29T10:34:41.016Z\",\"version\":3}"
     },
     {
       "ok": true,
-      "label": "Loader: Intelligence Core / Entry stage exercised",
-      "detail": "seen=awakening,entry"
-    },
-    {
-      "ok": true,
-      "label": "Loader: 100% + entry choices",
-      "detail": "{\"pct\":\"100\",\"count\":\"13 / 13 tasks\",\"entry\":true,\"progressRole\":\"progressbar\"}"
-    },
-    {
-      "ok": true,
-      "label": "Loader: all real tasks counted",
-      "detail": "13 / 13 tasks"
-    },
-    {
-      "ok": true,
-      "label": "Entry: loader unmounts after sound entry",
+      "label": "Entry: loader plays exit dissolve",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Entry: immersive experience mounted",
-      "detail": ""
+      "label": "Entry: loader unmounts into single persistent canvas",
+      "detail": "loader=0 canvas=1"
     },
     {
       "ok": true,
-      "label": "Entry: single persistent WebGL canvas",
-      "detail": "canvas=1"
-    },
-    {
-      "ok": true,
-      "label": "Entry: reveal state false at Chapter 01",
-      "detail": ""
+      "label": "Entry: boot cleared, reveal false at Prologue",
+      "detail": "booting=false revealed=false"
     },
     {
       "ok": true,
@@ -66,18 +106,48 @@
     },
     {
       "ok": true,
-      "label": "Entry: visit session committed",
-      "detail": "{\"visits\":1,\"lastVisit\":\"2026-12-28T16:08:57.757Z\",\"version\":2}"
+      "label": "Entry: sound enabled only by explicit choice",
+      "detail": "{\"muteBtn\":true,\"pressed\":\"true\"}"
     },
     {
       "ok": true,
-      "label": "Entry: sound enabled by explicit choice",
+      "label": "Audio: HUD toggle mutes the score",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Loader: returning visit reuses session/cache",
+      "label": "Audio: volume panel exposes a real range control",
+      "detail": "{\"panel\":true,\"input\":true,\"value\":\"0.72\"}"
+    },
+    {
+      "ok": true,
+      "label": "Audio: Escape closes the volume panel",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Loader: returning visit reuses cached session",
       "detail": "Welcome back — cached resources were reused."
+    },
+    {
+      "ok": true,
+      "label": "Entry: silent path (\"Enter the Odyssey\") also enters immediately",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Entry: silent path keeps audio off (no autoplay)",
+      "detail": "{\"off\":true,\"mute\":false}"
+    },
+    {
+      "ok": true,
+      "label": "Entry: silent path focuses main, remains unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Session: second visit increments v3 visit count",
+      "detail": "visits=2"
     },
     {
       "ok": true,
@@ -91,8 +161,23 @@
     },
     {
       "ok": true,
-      "label": "Skip: immersive experience available",
+      "label": "Skip: boot state cleared, Prologue HUD visible",
+      "detail": "{\"booting\":false,\"hud\":true,\"revealed\":\"false\"}"
+    },
+    {
+      "ok": true,
+      "label": "Skip: no audio autoplay",
       "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Skip: lands in Prologue with single canvas + focus",
+      "detail": "{\"canvas\":1,\"tag\":\"PROLOGUE\",\"focus\":\"main-content\"}"
+    },
+    {
+      "ok": true,
+      "label": "Keyboard: M opens the world map, Escape closes it",
+      "detail": "{\"mapOpen\":1,\"mapClosed\":0}"
     },
     {
       "ok": true,
@@ -101,258 +186,473 @@
     },
     {
       "ok": true,
-      "label": "Deep link: loader bypassed for ?chapter=&p=",
-      "detail": ""
+      "label": "Deep link ?chapter=void-engine: lands on 02 Void Engine",
+      "detail": "{\"loader\":0,\"tag\":\"02\",\"title\":\"Void Engine\"}"
     },
     {
       "ok": true,
-      "label": "Deep link: ?chapter=void-engine lands on Ch03",
-      "detail": "{\"loader\":0,\"tag\":\"03\",\"title\":\"Void Engine\"}"
-    },
-    {
-      "ok": true,
-      "label": "Deep link: zero errors",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "Deep link: numeric ?chapter=4 maps 1-based to Ch04",
-      "detail": "{\"loader\":0,\"tag\":\"04\",\"title\":\"Intelligence Awakening\"}"
-    },
-    {
-      "ok": true,
-      "label": "ch01-first-contact: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch01-first-contact: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch01-first-contact: single canvas, no loader",
+      "label": "Deep link ?chapter=void-engine: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch01-first-contact: no horizontal overflow",
-      "detail": "overflow=0"
+      "label": "Deep link ?chapter=void-engine: reveal state false",
+      "detail": "revealed=false"
     },
     {
       "ok": true,
-      "label": "ch01-first-contact: zero errors",
-      "detail": ""
+      "label": "Deep link ?chapter=4: lands on 04 Seven Domains",
+      "detail": "{\"loader\":0,\"tag\":\"04\",\"title\":\"Seven Domains\"}"
     },
     {
       "ok": true,
-      "label": "ch01-lines: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch01-lines: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch01-lines: single canvas, no loader",
+      "label": "Deep link ?chapter=4: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch01-lines: no horizontal overflow",
-      "detail": "overflow=0"
+      "label": "Deep link ?chapter=4: reveal state false",
+      "detail": "revealed=false"
     },
     {
       "ok": true,
-      "label": "ch01-lines: zero errors",
-      "detail": ""
+      "label": "Deep link ?chapter=truth: lands on 08 The Truth",
+      "detail": "{\"loader\":0,\"tag\":\"08\",\"title\":\"The Truth\"}"
     },
     {
       "ok": true,
-      "label": "ch02-birth: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch02-birth: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch02-birth: single canvas, no loader",
+      "label": "Deep link ?chapter=truth: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch02-birth: no horizontal overflow",
-      "detail": "overflow=0"
+      "label": "Deep link ?chapter=truth: reveal state false",
+      "detail": "revealed=false"
     },
     {
       "ok": true,
-      "label": "ch02-birth: zero errors",
-      "detail": ""
+      "label": "Deep link ?chapter=8: lands on 08 The Truth",
+      "detail": "{\"loader\":0,\"tag\":\"08\",\"title\":\"The Truth\"}"
     },
     {
       "ok": true,
-      "label": "ch03-void-engine: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch03-void-engine: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch03-void-engine: single canvas, no loader",
+      "label": "Deep link ?chapter=8: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch03-void-engine: no horizontal overflow",
-      "detail": "overflow=0"
+      "label": "Deep link ?chapter=8: reveal state false",
+      "detail": "revealed=false"
     },
     {
       "ok": true,
-      "label": "ch03-void-engine: zero errors",
-      "detail": ""
+      "label": "Deep link ?chapter=9: lands on 09 Creator Reveal",
+      "detail": "{\"loader\":0,\"tag\":\"09\",\"title\":\"Creator Reveal\"}"
     },
     {
       "ok": true,
-      "label": "ch04-intelligence: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch04-intelligence: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch04-intelligence: single canvas, no loader",
+      "label": "Deep link ?chapter=9: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch04-intelligence: no horizontal overflow",
-      "detail": "overflow=0"
+      "label": "Deep link ?chapter=9: reveal state false",
+      "detail": "revealed=false"
     },
     {
       "ok": true,
-      "label": "ch04-intelligence: zero errors",
-      "detail": ""
+      "label": "Deep link ?chapter=10: lands on 10 Next Connection",
+      "detail": "{\"loader\":0,\"tag\":\"10\",\"title\":\"Next Connection\"}"
     },
     {
       "ok": true,
-      "label": "ch05-seven-domains: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch05-seven-domains: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch05-seven-domains: single canvas, no loader",
+      "label": "Deep link ?chapter=10: single canvas",
       "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "ch05-seven-domains: no horizontal overflow",
+      "label": "Deep link ?chapter=10: reveal state true",
+      "detail": "revealed=true"
+    },
+    {
+      "ok": true,
+      "label": "Deep link ?chapter=10: contact form present after reveal",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Deep links: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-start: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-start: chapter PROLOGUE The Signal",
+      "detail": "tag=PROLOGUE title=The Signal"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-start: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "ch05-seven-domains: zero errors",
-      "detail": ""
+      "label": "ch00-prologue-start: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
     },
     {
       "ok": true,
-      "label": "ch06-memory-vault: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch06-memory-vault: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch06-memory-vault: single canvas, no loader",
-      "detail": "canvas=1"
-    },
-    {
-      "ok": true,
-      "label": "ch06-memory-vault: no horizontal overflow",
-      "detail": "overflow=0"
-    },
-    {
-      "ok": true,
-      "label": "ch06-memory-vault: zero errors",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch07-creators-forge: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch07-creators-forge: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch07-creators-forge: single canvas, no loader",
-      "detail": "canvas=1"
-    },
-    {
-      "ok": true,
-      "label": "ch07-creators-forge: no horizontal overflow",
-      "detail": "overflow=0"
-    },
-    {
-      "ok": true,
-      "label": "ch07-creators-forge: zero errors",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch08-unwritten-future: identity withheld",
-      "detail": "name=false imgs="
-    },
-    {
-      "ok": true,
-      "label": "ch08-unwritten-future: no portrait network requests",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch08-unwritten-future: single canvas, no loader",
-      "detail": "canvas=1"
-    },
-    {
-      "ok": true,
-      "label": "ch08-unwritten-future: no horizontal overflow",
-      "detail": "overflow=0"
-    },
-    {
-      "ok": true,
-      "label": "ch08-unwritten-future: zero errors",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "ch09-reveal-a-preline: no name/photo in visible DOM",
+      "label": "ch00-prologue-start: identity withheld from DOM",
       "detail": "name=false imgs=0"
     },
     {
       "ok": true,
+      "label": "ch00-prologue-start: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-start: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-start: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: chapter PROLOGUE The Signal",
+      "detail": "tag=PROLOGUE title=The Signal"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch00-prologue-lines: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: chapter 01 Birth of the Universe",
+      "detail": "tag=01 title=Birth of the Universe"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch01-birth: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: chapter 02 Void Engine",
+      "detail": "tag=02 title=Void Engine"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch02-void-engine: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: chapter 03 Intelligence Awakening",
+      "detail": "tag=03 title=Intelligence Awakening"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch03-intelligence: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: chapter 04 Seven Domains",
+      "detail": "tag=04 title=Seven Domains"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch04-seven-domains: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: chapter 05 Memory Vault",
+      "detail": "tag=05 title=Memory Vault"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch05-memory-vault: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: chapter 06 Creator's Forge",
+      "detail": "tag=06 title=Creator's Forge"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch06-creators-forge: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: chapter 07 Unwritten Future",
+      "detail": "tag=07 title=Unwritten Future"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: only the selected portrait asset is ever referenced",
+      "detail": "requests=none imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: identity withheld from DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: zero portrait network requests pre-reveal",
+      "detail": "none"
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: HUD unrevealed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch07-unwritten-future: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
       "label": "ch09-reveal-a-preline: single canvas, no loader",
-      "detail": "canvas=1"
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
     },
     {
       "ok": true,
@@ -361,18 +661,33 @@
     },
     {
       "ok": true,
+      "label": "ch09-reveal-a-preline: only the selected portrait asset is ever referenced",
+      "detail": "requests=piyush-verma.webp imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: no name/photo DOM before nameStart",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: HUD reveal gating consistent",
+      "detail": "revealed=false"
+    },
+    {
+      "ok": true,
       "label": "ch09-reveal-a-preline: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "ch09-reveal-b-confirmed: no name/photo in visible DOM",
-      "detail": "name=false imgs=0"
+      "label": "ch09-reveal-b-confirmed: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
     },
     {
       "ok": true,
-      "label": "ch09-reveal-b-confirmed: single canvas, no loader",
-      "detail": "canvas=1"
+      "label": "ch09-reveal-b-confirmed: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
     },
     {
       "ok": true,
@@ -381,18 +696,33 @@
     },
     {
       "ok": true,
+      "label": "ch09-reveal-b-confirmed: only the selected portrait asset is ever referenced",
+      "detail": "requests=piyush-verma.webp imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: no name/photo DOM before nameStart",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: HUD reveal gating consistent",
+      "detail": "revealed=false"
+    },
+    {
+      "ok": true,
       "label": "ch09-reveal-b-confirmed: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "ch09-reveal-c-name: identity revealed",
-      "detail": "imgs="
+      "label": "ch09-reveal-c-name: single canvas, no loader",
+      "detail": "canvas=1 loader=0"
     },
     {
       "ok": true,
-      "label": "ch09-reveal-c-name: single canvas, no loader",
-      "detail": "canvas=1"
+      "label": "ch09-reveal-c-name: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
     },
     {
       "ok": true,
@@ -401,28 +731,38 @@
     },
     {
       "ok": true,
+      "label": "ch09-reveal-c-name: only the selected portrait asset is ever referenced",
+      "detail": "requests=piyush-verma.webp imgs=none"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: name locks in at p=0.68",
+      "detail": "name=true block=true"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: no DOM portrait/profile before profileStart",
+      "detail": "imgs=0 layer=false"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: HUD revealed at nameStart",
+      "detail": ""
+    },
+    {
+      "ok": true,
       "label": "ch09-reveal-c-name: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "ch09-reveal-d-profile: identity revealed",
-      "detail": "imgs=/images/piyush/avatar-square.webp"
-    },
-    {
-      "ok": true,
-      "label": "ch09-reveal-d-profile: only selected photograph rendered",
-      "detail": "/images/piyush/avatar-square.webp"
-    },
-    {
-      "ok": true,
-      "label": "ch09-reveal-d-profile: only selected portrait requested",
-      "detail": "avatar-square.webp"
-    },
-    {
-      "ok": true,
       "label": "ch09-reveal-d-profile: single canvas, no loader",
-      "detail": "canvas=1"
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
     },
     {
       "ok": true,
@@ -431,28 +771,43 @@
     },
     {
       "ok": true,
+      "label": "ch09-reveal-d-profile: only the selected portrait asset is ever referenced",
+      "detail": "requests=piyush-verma.webp imgs=/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: profile layer opens at p=0.90",
+      "detail": "{\"layer\":true,\"cta\":true,\"revealed\":\"true\"}"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: single selected portrait rendered",
+      "detail": "/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: exact PIYUSH VERMA / THE CREATOR BEHIND NEXUS INFINITY",
+      "detail": "name=true role=true"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: only selected portrait requested",
+      "detail": "piyush-verma.webp"
+    },
+    {
+      "ok": true,
       "label": "ch09-reveal-d-profile: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "ch10-next-connection: identity revealed",
-      "detail": "imgs=/images/piyush/avatar-square.webp"
-    },
-    {
-      "ok": true,
-      "label": "ch10-next-connection: only selected photograph rendered",
-      "detail": "/images/piyush/avatar-square.webp"
-    },
-    {
-      "ok": true,
-      "label": "ch10-next-connection: only selected portrait requested",
-      "detail": "avatar-square.webp"
-    },
-    {
-      "ok": true,
       "label": "ch10-next-connection: single canvas, no loader",
-      "detail": "canvas=1"
+      "detail": "canvas=1 loader=0"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: chapter 10 Next Connection",
+      "detail": "tag=10 title=Next Connection"
     },
     {
       "ok": true,
@@ -461,63 +816,288 @@
     },
     {
       "ok": true,
+      "label": "ch10-next-connection: only the selected portrait asset is ever referenced",
+      "detail": "requests=piyush-verma.webp imgs=/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: identity remains revealed in Chapter 10",
+      "detail": "name=true revealed=true"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: contact form + real channels visible",
+      "detail": "{\"contact\":true,\"links\":4}"
+    },
+    {
+      "ok": true,
       "label": "ch10-next-connection: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Domain: dossier opens over hub",
-      "detail": "{\"dossier\":true,\"dossierTitle\":\"The Intelligence Realm\",\"canvasSame\":true,\"canvasCount\":1}"
+      "label": "ch08-truth-25: single canvas, no loader",
+      "detail": "canvas=1"
     },
     {
       "ok": true,
-      "label": "Domain: same single canvas survives worldlet flight",
+      "label": "ch08-truth-25: lands on Chapter 08 The Truth",
+      "detail": "tag=08 title=The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: Truth eyebrow + heading",
+      "detail": "CHAPTER 08 · CONVERGENCE / The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: convergence item count 1/5",
+      "detail": "items=5 gathered=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: meter count reads 1 / 5",
+      "detail": "1 / 5 GATHERED"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: creator absent before reveal",
+      "detail": "name=false imgs=0 revealed=false"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: closing line dimmed",
+      "detail": "is-on=false opacity=0.25"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: CTA disabled before end",
+      "detail": "disabled=true"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: closing CTA visually dimmed",
+      "detail": "opacity=0.25"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-25: closing copy + CTA label",
+      "detail": "Descend to the Creator Reveal"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: lands on Chapter 08 The Truth",
+      "detail": "tag=08 title=The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: Truth eyebrow + heading",
+      "detail": "CHAPTER 08 · CONVERGENCE / The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: convergence item count 4/5",
+      "detail": "items=5 gathered=4"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: meter count reads 4 / 5",
+      "detail": "4 / 5 GATHERED"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: creator absent before reveal",
+      "detail": "name=false imgs=0 revealed=false"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: closing line dimmed",
+      "detail": "is-on=false opacity=0.25"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: CTA disabled before end",
+      "detail": "disabled=true"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: closing CTA visually dimmed",
+      "detail": "opacity=0.25"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-60: closing copy + CTA label",
+      "detail": "Descend to the Creator Reveal"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: lands on Chapter 08 The Truth",
+      "detail": "tag=08 title=The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: Truth eyebrow + heading",
+      "detail": "CHAPTER 08 · CONVERGENCE / The Truth"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: convergence item count 5/5",
+      "detail": "items=5 gathered=5"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: meter count reads 5 / 5",
+      "detail": "5 / 5 GATHERED"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: creator absent before reveal",
+      "detail": "name=false imgs=0 revealed=false"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: closing line active",
+      "detail": "is-on=true opacity=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: CTA enabled before end",
+      "detail": "disabled=false"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: closing CTA fully shown",
+      "detail": "opacity=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-truth-90: closing copy + CTA label",
+      "detail": "Descend to the Creator Reveal"
+    },
+    {
+      "ok": true,
+      "label": "Truth: meter gathers monotonically 1 → 4 → 5",
+      "detail": "1 → 4 → 5"
+    },
+    {
+      "ok": true,
+      "label": "Truth CTA: enabled at p=0.90",
+      "detail": "{\"disabled\":false,\"tag\":\"08\"}"
+    },
+    {
+      "ok": true,
+      "label": "Truth CTA: Descend lands on Chapter 09 Creator Reveal",
+      "detail": "{\"tag\":\"09\",\"title\":\"Creator Reveal\"}"
+    },
+    {
+      "ok": true,
+      "label": "Truth CTA: same single persistent canvas, no loader",
+      "detail": "{\"tag\":\"09\",\"title\":\"Creator Reveal\",\"canvasSame\":true,\"canvas\":1,\"loader\":0,\"revealed\":\"false\"}"
+    },
+    {
+      "ok": true,
+      "label": "Truth CTA: landing at reveal p=0 does not pre-reveal",
+      "detail": "revealed=false"
+    },
+    {
+      "ok": true,
+      "label": "Truth flow: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Domain: switcher moves to another worldlet",
-      "detail": ""
+      "label": "Rail: eleven items (Prologue + 01–10)",
+      "detail": "count=11"
     },
     {
       "ok": true,
-      "label": "Domain: dossier closes / returns to hub",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "Persistent canvas: rail jump to Ch06 keeps identical canvas",
-      "detail": "{\"canvasSame\":true,\"tag\":\"06\",\"title\":\"Memory Vault\"}"
-    },
-    {
-      "ok": true,
-      "label": "Domain flow: zero errors",
-      "detail": ""
+      "label": "Rail: labels run Prologue → Chapter 01 → Chapter 10",
+      "detail": "Prologue: The Signal | Chapter 01: Birth of the Universe | Chapter 10: Next Connection (locked until the Creator Reveal)"
     },
     {
       "ok": true,
       "label": "Gating: Chapter 10 rail item locked before reveal",
-      "detail": "{\"count\":10,\"lastDisabled\":true,\"lastLabel\":\"Chapter 10: Next Connection (locked until the Creator Reveal)\"}"
+      "detail": "{\"disabled\":true,\"label\":\"Chapter 10: Next Connection (locked until the Creator Reveal)\",\"cls\":\"rail-item is-locked\"}"
     },
     {
       "ok": true,
-      "label": "Gating: locked Ch10 cannot be opened",
+      "label": "Gating: HUD unrevealed on Chapter 07",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Reveal: profile layer CTA present at p=0.90",
+      "label": "Gating: locked Chapter 10 cannot be opened",
+      "detail": "{\"tag\":\"07\",\"title\":\"Unwritten Future\"}"
+    },
+    {
+      "ok": true,
+      "label": "Reveal gating: zero errors",
       "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reveal: profile layer + Continue CTA present at p=0.90",
+      "detail": "{\"w\":246.859375,\"h\":34.453125}"
+    },
+    {
+      "ok": true,
+      "label": "Reveal: selected portrait image has layout",
+      "detail": "/images/piyush/piyush-verma.webp {\"w\":405.703125,\"h\":541.59375}"
+    },
+    {
+      "ok": true,
+      "label": "Reveal: exact PIYUSH VERMA + role string",
+      "detail": "roleBlock=THE CREATOR BEHIND NEXUS INFINITY"
+    },
+    {
+      "ok": true,
+      "label": "Reveal: HUD + last rail unlock at nameStart",
+      "detail": "{\"revealed\":\"true\",\"lastDisabled\":false}"
     },
     {
       "ok": true,
       "label": "Reveal CTA: moves to Chapter 10 Next Connection",
-      "detail": "{\"tag\":\"10\",\"title\":\"Next Connection\",\"contact\":true,\"revealed\":\"true\",\"lastRailDisabled\":false}"
+      "detail": "{\"tag\":\"10\",\"title\":\"Next Connection\"}"
     },
     {
       "ok": true,
-      "label": "Reveal: HUD + Ch10 unlock after nameStart",
+      "label": "Reveal CTA: contact form + real channels visible",
+      "detail": "{\"contact\":true,\"links\":4}"
+    },
+    {
+      "ok": true,
+      "label": "Reveal: unlocked state persists into Chapter 10",
       "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reveal CTA: same single persistent canvas, no loader",
+      "detail": "{\"tag\":\"10\",\"title\":\"Next Connection\",\"canvasSame\":true,\"canvas\":1,\"loader\":0,\"contact\":true,\"formVisible\":true,\"signalLinks\":4,\"revealed\":\"true\",\"lastRailDisabled\":false}"
     },
     {
       "ok": true,
@@ -526,8 +1106,73 @@
     },
     {
       "ok": true,
-      "label": "Mobile loader: skip + entry visible, no overflow",
-      "detail": "{\"skip\":true,\"entry\":true,\"hOverflow\":0}"
+      "label": "Domains: seven domain cards rendered",
+      "detail": "count=7"
+    },
+    {
+      "ok": true,
+      "label": "Domain: dossier opens over hub",
+      "detail": "{\"dossier\":true,\"title\":\"The Intelligence Realm\",\"canvasSame\":true,\"canvasCount\":1,\"dots\":7}"
+    },
+    {
+      "ok": true,
+      "label": "Domain: same single canvas survives worldlet flight",
+      "detail": "{\"dossier\":true,\"title\":\"The Intelligence Realm\",\"canvasSame\":true,\"canvasCount\":1,\"dots\":7}"
+    },
+    {
+      "ok": true,
+      "label": "Domain: switcher moves to another worldlet",
+      "detail": "{\"dossier\":true,\"title\":\"The Data Ocean\",\"activeDot\":\"dossier-dot is-active\"}"
+    },
+    {
+      "ok": true,
+      "label": "Domain: dossier closes / returns to hub",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Persistent canvas: rail jump keeps identical canvas",
+      "detail": "{\"canvasSame\":true,\"canvas\":1,\"tag\":\"05\",\"title\":\"Memory Vault\"}"
+    },
+    {
+      "ok": true,
+      "label": "Persistent canvas: rail item 6 lands on Ch05 Memory Vault",
+      "detail": "{\"tag\":\"05\",\"title\":\"Memory Vault\"}"
+    },
+    {
+      "ok": true,
+      "label": "Domain flow: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Overlay: project case file opens as modal dialog",
+      "detail": "{\"dialog\":true,\"modal\":\"true\",\"title\":\"VEYRA STUDIO\"}"
+    },
+    {
+      "ok": true,
+      "label": "Keyboard: Escape closes project overlay",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Accessibility: focus restored to trigger after overlay close",
+      "detail": "{\"overlay\":0,\"activeClass\":\"forge-card\",\"activeText\":\"LIVEVEYRA STUDIOA creative technology studio for what comes next.Inspe\"}"
+    },
+    {
+      "ok": true,
+      "label": "Forge overlay flow: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Mobile loader: Skip + primary entry fit inside 390×844",
+      "detail": "{\"skip\":true,\"entry\":true,\"entryExists\":true,\"hOverflow\":0,\"canvas\":1,\"stage\":\"arrival\"}"
+    },
+    {
+      "ok": true,
+      "label": "Mobile loader: 3D boot behind HUD, no overflow, arrival",
+      "detail": "{\"overflow\":0,\"canvas\":1,\"stage\":\"arrival\"}"
     },
     {
       "ok": true,
@@ -536,112 +1181,377 @@
     },
     {
       "ok": true,
-      "label": "mobile-ch01: no horizontal overflow",
+      "label": "Mobile entry: Enter the Odyssey clears loader into Prologue",
+      "detail": "{\"loader\":0,\"canvas\":1,\"tag\":\"PROLOGUE\"}"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch00-prologue: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch00-prologue: chapter PROLOGUE The Signal",
+      "detail": "tag=PROLOGUE title=The Signal"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch00-prologue: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch01: zero errors",
+      "label": "mobile-ch00-prologue: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch00-prologue: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch00-prologue: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch02: no horizontal overflow",
+      "label": "mobile-ch01-birth: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01-birth: chapter 01 Birth of the Universe",
+      "detail": "tag=01 title=Birth of the Universe"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01-birth: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch02: zero errors",
+      "label": "mobile-ch01-birth: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01-birth: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01-birth: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch03: no horizontal overflow",
+      "label": "mobile-ch02-void-engine: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02-void-engine: chapter 02 Void Engine",
+      "detail": "tag=02 title=Void Engine"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02-void-engine: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch03: zero errors",
+      "label": "mobile-ch02-void-engine: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02-void-engine: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02-void-engine: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch04: no horizontal overflow",
+      "label": "mobile-ch03-intelligence: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03-intelligence: chapter 03 Intelligence Awakening",
+      "detail": "tag=03 title=Intelligence Awakening"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03-intelligence: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch04: zero errors",
+      "label": "mobile-ch03-intelligence: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03-intelligence: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03-intelligence: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch05: no horizontal overflow",
+      "label": "mobile-ch04-domains: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04-domains: chapter 04 Seven Domains",
+      "detail": "tag=04 title=Seven Domains"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04-domains: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch05: zero errors",
+      "label": "mobile-ch04-domains: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04-domains: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04-domains: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch06: no horizontal overflow",
+      "label": "mobile-ch05-vault: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05-vault: chapter 05 Memory Vault",
+      "detail": "tag=05 title=Memory Vault"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05-vault: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch06: zero errors",
+      "label": "mobile-ch05-vault: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05-vault: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05-vault: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch07: no horizontal overflow",
+      "label": "mobile-ch06-forge: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06-forge: chapter 06 Creator's Forge",
+      "detail": "tag=06 title=Creator's Forge"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06-forge: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch07: zero errors",
+      "label": "mobile-ch06-forge: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06-forge: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06-forge: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch08: no horizontal overflow",
+      "label": "mobile-ch07-future: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07-future: chapter 07 Unwritten Future",
+      "detail": "tag=07 title=Unwritten Future"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07-future: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch08: zero errors",
+      "label": "mobile-ch07-future: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07-future: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "Mobile gating: last rail node locked before reveal",
+      "detail": "disabled=true"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07-future: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch09-name: no horizontal overflow",
+      "label": "mobile-ch08-truth: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08-truth: chapter 08 The Truth",
+      "detail": "tag=08 title=The Truth"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08-truth: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch09-name: zero errors",
+      "label": "mobile-ch08-truth: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08-truth: identity withheld",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08-truth: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch09-profile: no horizontal overflow",
+      "label": "mobile-ch09-reveal-name: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-name: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-name: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch09-profile: zero errors",
+      "label": "mobile-ch09-reveal-name: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-name: name only, no DOM portrait at p=0.68",
+      "detail": "name=true imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-name: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "mobile-ch10: no horizontal overflow",
+      "label": "mobile-ch09-reveal-profile: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-profile: chapter 09 Creator Reveal",
+      "detail": "tag=09 title=Creator Reveal"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-profile: no horizontal overflow",
       "detail": "overflow=0"
     },
     {
       "ok": true,
-      "label": "mobile-ch10: zero errors",
+      "label": "mobile-ch09-reveal-profile: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-profile: revealed profile + selected portrait",
+      "detail": "/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-profile: only selected portrait",
+      "detail": "/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-reveal-profile: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: chapter 10 Next Connection",
+      "detail": "tag=10 title=Next Connection"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: mobile rail has 11 nodes",
+      "detail": "count=11"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: revealed contact chapter available",
+      "detail": "{\"name\":true,\"revealed\":\"true\",\"contact\":true}"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10-connection: zero errors",
       "detail": ""
     },
     {
@@ -651,17 +1561,27 @@
     },
     {
       "ok": true,
-      "label": "Editorial: Ch09 Creator Reveal language present",
+      "label": "Editorial: \"Eleven movements. One universe.\"",
       "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: Chapter 09 Creator Reveal language",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: revealed creator name + role",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: single selected portrait only",
+      "detail": "/images/veyra/home.webp,/images/piyush/piyush-verma.webp"
     },
     {
       "ok": true,
       "label": "Editorial: no stale Chapter 07 reveal copy",
-      "detail": ""
-    },
-    {
-      "ok": true,
-      "label": "Editorial: editorial is revealed (name + selected photo path)",
       "detail": ""
     },
     {
@@ -681,12 +1601,17 @@
     },
     {
       "ok": true,
+      "label": "Editorial mobile: reveal + selected portrait present",
+      "detail": "/images/veyra/home.webp,/images/piyush/piyush-verma.webp"
+    },
+    {
+      "ok": true,
       "label": "Editorial mobile: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Reduced motion: loader skipped, editorial edition shown directly",
+      "label": "Reduced motion: loader skipped, editorial shown directly",
       "detail": ""
     },
     {
@@ -696,12 +1621,22 @@
     },
     {
       "ok": true,
+      "label": "Reduced motion: editorial edition labelled",
+      "detail": ""
+    },
+    {
+      "ok": true,
       "label": "Reduced motion: zero errors",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "WebGL fallback: editorial edition explains WebGL unavailable",
+      "label": "WebGL fallback: editorial edition shown, no loader",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "WebGL fallback: explains WebGL is unavailable",
       "detail": ""
     },
     {
@@ -716,8 +1651,13 @@
     },
     {
       "ok": true,
-      "label": "404: new copy + return link",
-      "detail": "\"Return to First Contact\""
+      "label": "404: new copy + Return to Prologue link",
+      "detail": "\"Return to Prologue\""
+    },
+    {
+      "ok": true,
+      "label": "404: brand insignia present",
+      "detail": ""
     },
     {
       "ok": true,
@@ -726,17 +1666,122 @@
     },
     {
       "ok": true,
-      "label": "Degraded loader: failures surfaced without dead end",
-      "detail": "Some optional resources were skipped.Fetching and parsing authored 3D assets: Failed to fetchRetry loadingOpen calm edition"
+      "label": "Degraded loader: reaches ready with warning, never a dead end",
+      "detail": "Some optional resources were skipped.Fetching and parsing authored 3D assets: Failed to fetchRetry l"
     },
     {
       "ok": true,
-      "label": "Degraded loader: Retry + calm edition escape hatch available",
+      "label": "Degraded loader: Retry loading + Open calm edition available",
       "detail": ""
     },
     {
       "ok": true,
-      "label": "Degraded loader: calm editorial opens",
+      "label": "Degraded loader: Retry restarts real tasks",
+      "detail": "{\"loader\":1,\"ready\":\"false\"}"
+    },
+    {
+      "ok": true,
+      "label": "Degraded loader: warning returns after retry",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Degraded loader: Open calm edition opens editorial",
+      "detail": "{\"editorial\":1,\"loader\":0}"
+    },
+    {
+      "ok": true,
+      "label": "Static: zero legacy off-palette hexes in src/ + tailwind.config.ts",
+      "detail": "0"
+    },
+    {
+      "ok": true,
+      "label": "Static: every hex is a 3.0 token or approved derived shade",
+      "detail": "13 values found"
+    },
+    {
+      "ok": true,
+      "label": "Static: all eight 3.0 palette tokens are in use",
+      "detail": "13 unique hex values"
+    },
+    {
+      "ok": true,
+      "label": "Static: full Nexus Helm brand asset family exists",
+      "detail": "12 files"
+    },
+    {
+      "ok": true,
+      "label": "Static: original portrait, archive photos + legacy brand files retained",
+      "detail": "7 files"
+    },
+    {
+      "ok": true,
+      "label": "Static: legacy sigil/monogram files are unreferenced in src/",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Static: profile selects piyush-verma.webp as the single portrait",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Static: supplied original portrait is 1086×1448",
+      "detail": "1086×1448"
+    },
+    {
+      "ok": true,
+      "label": "Static: piyush-verma.webp is 1086×1448, optimised",
+      "detail": "1086×1448, 165 KB"
+    },
+    {
+      "ok": true,
+      "label": "Static: model manifest v3 lists 12 existing GLBs",
+      "detail": "version=3 models=12 missing=0"
+    },
+    {
+      "ok": true,
+      "label": "Static: origin-insignia.glb carries the Nexus Helm relief groups",
+      "detail": "HaloA, HaloB, InsigniaEcho, InsigniaGateL, InsigniaGateR, InsigniaCore, WitnessNodes"
+    },
+    {
+      "ok": true,
+      "label": "Static: animated insignia respects reduced motion and never spins",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Static: animated insignia contains five choreographed phases",
+      "detail": "keyframes=9"
+    },
+    {
+      "ok": true,
+      "label": "Static: story.ts has 11 chapters in exact order",
+      "detail": "prologue,birth,void-engine,intelligence,domains,vault,forge,future,truth,reveal,connection"
+    },
+    {
+      "ok": true,
+      "label": "Static: chapters are PROLOGUE + 01–10",
+      "detail": "PROLOGUE,01,02,03,04,05,06,07,08,09,10"
+    },
+    {
+      "ok": true,
+      "label": "Static: all 11 chapter titles match the 3.0 story",
+      "detail": "The Signal | Birth of the Universe | Void Engine | Intelligence Awakening | Seven Domains | Memory Vault | Creator's Forge | Unwritten Future | The Truth | Creator Reveal | Next Connection"
+    },
+    {
+      "ok": true,
+      "label": "Static: legacy chapter aliases preserved (first-contact, signal, core, human, next-signal)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Static: 3.0 OG image regenerated as JPEG",
+      "detail": "117 KB"
+    },
+    {
+      "ok": true,
+      "label": "Static: metadata + no-script fallback use 3.0 copy",
       "detail": ""
     }
   ]

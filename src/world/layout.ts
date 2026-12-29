@@ -2,13 +2,13 @@ import { CHAPTERS } from '@/data/story';
 import type { DomainId } from '@/types';
 
 /**
- * THE LONG MERIDIAN — shared world coordinates.
+ * THE INFINITE ODYSSEY — shared world coordinates.
  *
- * Ten stations sit 48 world units apart along one continuous corridor. The
- * camera follows a single centripetal Catmull-Rom spline through 31 pose knots
- * (a shared threshold pose + two interior poses per chapter + a final exit),
- * so chapter boundaries are ordinary points on one flight path — never cuts,
- * never remounts.
+ * Eleven stations (PROLOGUE + Chapters 01–10) sit 48 world units apart along
+ * one continuous corridor. The camera follows a single centripetal
+ * Catmull-Rom spline through 34 pose knots (a shared threshold pose + two
+ * interior poses per chapter + a final exit), so chapter boundaries are
+ * ordinary points on one flight path — never cuts, never remounts.
  */
 export const STATION_GAP = 48;
 export const FIRST_STATION_Z = -8;
@@ -48,6 +48,7 @@ function interiorPoses(i: number): { pos: Vec3; look: Vec3 }[] {
   const side = i % 2 === 0 ? 1 : -1;
 
   switch (CHAPTERS[i]?.id) {
+    case 'prologue':
     case 'first-contact':
       return [
         { pos: [side * 8.8, 3.1, z + 6.2], look: [-0.8, 1.0, z] },
@@ -90,6 +91,12 @@ function interiorPoses(i: number): { pos: Vec3; look: Vec3 }[] {
         { pos: [-5.4, 3.8, z + 8.5], look: [-0.6, 3.9, z - 8] },
         { pos: [-4.2, 2.8, z - 4.5], look: [-0.2, 3.7, z - 14] },
       ];
+    case 'truth':
+      // Slow, reverent push toward the converging lens above the light corridor.
+      return [
+        { pos: [side * 5.2, 3.9, z + 12.4], look: [-0.2, 3.6, z - 2.0] },
+        { pos: [side * 1.4, 3.3, z + 6.2], look: [-0.1, 3.7, z - 7.0] },
+      ];
     case 'reveal':
       // Approach reverently, then settle on the aperture & archival plate.
       return [
@@ -126,18 +133,19 @@ const finalBoundary = finalBoundaryPose();
 CAMERA_KNOTS.push(finalBoundary.pos);
 LOOK_KNOTS.push(finalBoundary.look);
 
-/** FOV keyframes per chapter: [entrance, mid, departure]. */
+/** FOV keyframes per section: [entrance, mid, departure] — 11 entries. */
 export const CHAPTER_FOVS: [number, number, number][] = [
-  [46, 39, 48],
-  [47, 40, 52],
-  [48, 38, 46],
-  [46, 40, 47],
-  [47, 44, 46],
-  [46, 42, 46],
-  [46, 41, 46],
-  [48, 43, 49],
-  [45, 40, 47],
-  [46, 42, 46],
+  [46, 39, 48], // PROLOGUE — The Signal
+  [47, 40, 52], // 01 — Birth of the Universe
+  [48, 38, 46], // 02 — Void Engine
+  [46, 40, 47], // 03 — Intelligence Awakening
+  [47, 44, 46], // 04 — Seven Domains
+  [46, 42, 46], // 05 — Memory Vault
+  [46, 41, 46], // 06 — Creator's Forge
+  [48, 43, 49], // 07 — Unwritten Future
+  [48, 40, 45], // 08 — The Truth
+  [45, 40, 47], // 09 — Creator Reveal
+  [46, 42, 46], // 10 — Next Connection
 ];
 
 /**
@@ -162,7 +170,7 @@ export const DOMAIN_WORLDS: Record<DomainId, DomainWorldSpec> = {
   creation: { center: [-78, 0, hubZ - 20], camera: [17, 5.2, 19], look: [-1, 1.4, 0] },
 };
 
-/** Maps (chapter index, local progress) onto the 31-knot spline. */
+/** Maps (chapter index, local progress) onto the 34-knot spline. */
 export function cameraKnotAt(chapterIndex: number, progress: number): number {
   const i = Math.min(Math.max(chapterIndex, 0), CHAPTERS.length - 1);
   const p = Math.min(Math.max(progress, 0), 1);
@@ -177,14 +185,16 @@ export function fovAt(chapterIndex: number, progress: number): number {
 
 /** World-fixed scene / HUD accents per chapter scene key. */
 export const STATION_TINTS: Record<string, string> = {
-  'first-contact': '#56E8FF',
-  birth: '#7655D9',
-  void: '#D5B27A',
-  intelligence: '#56E8FF',
-  domains: '#7655D9',
-  vault: '#D5B27A',
-  forge: '#A96C4C',
-  future: '#397BFF',
-  revelation: '#D5B27A',
-  connection: '#56E8FF',
+  'first-contact': '#43D9FF',
+  signal: '#43D9FF',
+  birth: '#A6E8FF',
+  void: '#D9B77A',
+  intelligence: '#43D9FF',
+  domains: '#A6E8FF',
+  vault: '#D9B77A',
+  forge: '#D9B77A',
+  future: '#A6E8FF',
+  truth: '#D9B77A',
+  revelation: '#D9B77A',
+  connection: '#43D9FF',
 };

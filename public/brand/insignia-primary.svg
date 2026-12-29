@@ -1,16 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="NEXUS INFINITY — Meridian Seal">
-  <title>NEXUS INFINITY — Meridian Seal</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="NEXUS INFINITY — The Nexus Helm insignia">
+  <title>NEXUS INFINITY — The Nexus Helm</title>
   <defs>
-    <linearGradient id="gold" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6E6C8"/><stop offset="0.45" stop-color="#D5B27A"/><stop offset="1" stop-color="#A96C4C"/></linearGradient>
-    <linearGradient id="ice" x1="32" y1="30" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2F4F8"/><stop offset="0.55" stop-color="#D5B27A"/><stop offset="1" stop-color="#56E8FF"/></linearGradient>
-    <radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#101B31"/><stop offset="0.68" stop-color="#080D19"/><stop offset="1" stop-color="#03040A"/></radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#56E8FF" stop-opacity="0.28"/><stop offset="1" stop-color="#56E8FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="nh-cyan" x1="10" y1="18" x2="118" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="0.4" stop-color="#A6E8FF"/>
+      <stop offset="1" stop-color="#43D9FF"/>
+    </linearGradient>
+    <linearGradient id="nh-gold" x1="42" y1="14" x2="88" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4E4C4"/>
+      <stop offset="0.5" stop-color="#D9B77A"/>
+      <stop offset="1" stop-color="#9E7C49"/>
+    </linearGradient>
+    <linearGradient id="nh-steel" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DCE6F2"/>
+      <stop offset="0.5" stop-color="#B8C7D8"/>
+      <stop offset="1" stop-color="#4C6A8A"/>
+    </linearGradient>
+    <radialGradient id="nh-bg" cx="50%" cy="44%" r="70%">
+      <stop offset="0" stop-color="#0B1E38"/>
+      <stop offset="0.66" stop-color="#071426"/>
+      <stop offset="1" stop-color="#030711"/>
+    </radialGradient>
+    <radialGradient id="nh-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#43D9FF" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#43D9FF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#43D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nh-coreglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4E4C4" stop-opacity="0.78"/>
+      <stop offset="0.45" stop-color="#D9B77A" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#D9B77A" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <circle cx="64" cy="64" r="46" fill="url(#glow)"/>
-  <path d="M64 4 L101 25 L115 64 L101 103 L64 124 L27 103 L13 64 L27 25 Z" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M64 13 L94 30 L106 64 L94 98 L64 115 L34 98 L22 64 L34 30 Z" fill="none" stroke="#56E8FF" stroke-opacity="0.3" stroke-width="1"/>
-  <path d="M43 94 V35 H65 C81 35 90 42 90 51 C90 60 81 66 65 66 H43" fill="none" stroke="url(#ice)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M43 66 L64 97 L94 35" fill="none" stroke="url(#gold)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
-  <g fill="#D5B27A"><circle cx="64" cy="22" r="1.8"/><circle cx="64" cy="106" r="1.8"/></g>
-  <g fill="#56E8FF"><circle cx="25" cy="64" r="1.8"/><circle cx="103" cy="64" r="1.8"/></g>
+
+  <rect width="128" height="128" rx="24" fill="url(#nh-bg)"/>
+  <circle cx="64" cy="64" r="54" fill="url(#nh-glow)"/>
+
+  <!-- orbital frame: evolution / discovery -->
+  <g fill="none" stroke="url(#nh-gold)" stroke-linecap="round">
+    <circle cx="64" cy="64" r="59" stroke-width="0.7" stroke-opacity="0.42" stroke-dasharray="1.2 4.6"/>
+    <path d="M21 27 A59 59 0 0 1 107 27" stroke-width="1.4" stroke-opacity="0.9"/>
+    <path d="M21 101 A59 59 0 0 0 107 101" stroke-width="0.9" stroke-opacity="0.5"/>
+    <path d="M64 2.5 V7.5 M64 120.5 V125.5 M2.5 64 H7.5 M120.5 64 H125.5" stroke-width="1.1" stroke-opacity="0.65"/>
+  </g>
+
+  <!-- twin dimensional gateways: one angular infinity, meeting at the nexus -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 64 L48 30 L20 24 L7 64 L20 104 L48 98 Z" stroke="url(#nh-cyan)" stroke-width="6.2"/>
+    <path d="M64 64 L80 30 L108 24 L121 64 L108 104 L80 98 Z" stroke="url(#nh-cyan)" stroke-width="6.2"/>
+    <!-- inner echo gates: layered dimensions -->
+    <path d="M43 45 L54 51 L54 77 L43 83 L32 77 L32 51 Z" stroke="url(#nh-steel)" stroke-width="1.8" stroke-opacity="0.9"/>
+    <path d="M85 45 L96 51 L96 77 L85 83 L74 77 L74 51 Z" stroke="url(#nh-steel)" stroke-width="1.8" stroke-opacity="0.9"/>
+    <!-- portal slits: interconnected intelligence -->
+    <path d="M43 55 V73 M85 55 V73" stroke="#43D9FF" stroke-width="2.3"/>
+  </g>
+
+  <!-- core: axis, diamond aperture, singularity -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 12 V42 M64 86 V116" stroke="url(#nh-gold)" stroke-width="2.2"/>
+    <path d="M64 7 L67 12 L64 17 L61 12 Z M64 111 L67 116 L64 121 L61 116 Z" fill="#D9B77A" stroke="none"/>
+    <circle cx="64" cy="64" r="22" fill="url(#nh-coreglow)" stroke="none"/>
+    <path d="M64 44 L78 64 L64 84 L50 64 Z" fill="#071426" stroke="url(#nh-gold)" stroke-width="2.8"/>
+    <path d="M64 54 L71.5 64 L64 74 L56.5 64 Z" fill="url(#nh-gold)" stroke="none"/>
+  </g>
+  <circle cx="64" cy="64" r="3" fill="#F4F8FF"/>
+
+  <!-- witness nodes: signal at the shoulders -->
+  <circle cx="20" cy="30" r="2.2" fill="#43D9FF"/>
+  <circle cx="108" cy="30" r="2.2" fill="#43D9FF"/>
+  <circle cx="20" cy="98" r="1.7" fill="#D9B77A"/>
+  <circle cx="108" cy="98" r="1.7" fill="#D9B77A"/>
 </svg>

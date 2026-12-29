@@ -13,7 +13,7 @@ import {
 } from '@/data/profile';
 import { IconArrowUpRight, IconMail } from '@/components/ui/Icons';
 
-const CARD_ACCENTS = ['#D5B27A', '#7655D9', '#397BFF', '#56E8FF'];
+const CARD_ACCENTS = ['#D9B77A', '#43D9FF', '#A6E8FF', '#B8C7D8'];
 
 const GITHUB = SOCIALS.find((s) => s.id === 'github');
 const LINKEDIN = SOCIALS.find((s) => s.id === 'linkedin');

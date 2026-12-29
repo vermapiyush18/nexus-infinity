@@ -1,41 +1,42 @@
 import type { Chapter, FutureAmbition } from '@/types';
 
 /**
- * STORY 2.0 — ten chapters, one continuous descent through the Meridian.
+ * STORY 3.0 — eleven movements: PROLOGUE + Chapters 01–10, one continuous Odyssey.
  * Narrative fiction lives here; every real-world fact lives in the data files
  * (profile, projects, domains, memories) and is never invented in copy.
  *
  * The creator's name is intentionally absent from every chapter string: it
  * exists only in the reveal data and mounts in the DOM after `beats.nameStart`
- * of Chapter 09.
+ * of Chapter 09. Chapter 08 · The Truth gathers the journey without naming or
+ * showing the creator; contact channels unlock only at Chapter 10.
  */
 export const CHAPTERS: Chapter[] = [
   {
-    id: 'first-contact',
-    number: '01',
-    title: 'First Contact',
-    shortTitle: 'First Contact',
-    scene: 'first-contact',
-    heightVh: 170,
-    mobileHeightVh: 160,
-    accent: ['#56E8FF', '#397BFF'],
+    id: 'prologue',
+    number: 'PROLOGUE',
+    title: 'The Signal',
+    shortTitle: 'The Signal',
+    scene: 'signal',
+    heightVh: 160,
+    mobileHeightVh: 150,
+    accent: ['#43D9FF', '#D9B77A'],
     dialogue: [
       { at: 0.08, text: 'Something moved in the dark.' },
-      { at: 0.24, text: 'Not a star. A pattern.' },
-      { at: 0.5, text: 'It has been repeating for a very long time.' },
-      { at: 0.74, text: 'And now — it has noticed you.' },
+      { at: 0.3, text: 'Not a star. A pattern.' },
+      { at: 0.56, text: 'It has been repeating for a very long time.' },
+      { at: 0.8, text: 'And now — it has noticed you.' },
     ],
-    worldMapLine: 'A signal crosses the dark. The journey begins with a question.',
+    worldMapLine: 'A derelict probe still listens. The Odyssey begins with a signal from the dark.',
   },
   {
     id: 'birth',
-    number: '02',
+    number: '01',
     title: 'Birth of the Universe',
     shortTitle: 'Birth of the Universe',
     scene: 'birth',
     heightVh: 190,
     mobileHeightVh: 170,
-    accent: ['#7655D9', '#397BFF'],
+    accent: ['#A6E8FF', '#43D9FF'],
     dialogue: [
       { at: 0.06, text: 'Before memory, there was light.' },
       { at: 0.28, text: 'Before light, a single point that refused to stay still.' },
@@ -46,13 +47,13 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'void-engine',
-    number: '03',
+    number: '02',
     title: 'Void Engine',
     shortTitle: 'Void Engine',
     scene: 'void',
     heightVh: 240,
     mobileHeightVh: 210,
-    accent: ['#56E8FF', '#D5B27A'],
+    accent: ['#43D9FF', '#D9B77A'],
     dialogue: [
       { at: 0.04, text: 'I am NEXUS.' },
       { at: 0.18, text: 'I have kept this engine turning longer than I remember.' },
@@ -63,13 +64,13 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'intelligence',
-    number: '04',
+    number: '03',
     title: 'Intelligence Awakening',
     shortTitle: 'Intelligence Awakening',
     scene: 'intelligence',
     heightVh: 240,
     mobileHeightVh: 215,
-    accent: ['#56E8FF', '#397BFF'],
+    accent: ['#43D9FF', '#A6E8FF'],
     dialogue: [
       { at: 0.04, text: 'Every system begins with a signal.' },
       { at: 0.18, text: 'Every intelligence begins with a question.' },
@@ -79,13 +80,13 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'domains',
-    number: '05',
+    number: '04',
     title: 'Seven Domains',
     shortTitle: 'Seven Domains',
     scene: 'domains',
     heightVh: 250,
     mobileHeightVh: 215,
-    accent: ['#7655D9', '#56E8FF'],
+    accent: ['#A6E8FF', '#43D9FF'],
     dialogue: [
       { at: 0.04, text: 'Seven gates hold everything I know.' },
       { at: 0.22, text: 'Each is a different way of seeing.' },
@@ -95,13 +96,13 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'vault',
-    number: '06',
+    number: '05',
     title: 'Memory Vault',
     shortTitle: 'Memory Vault',
     scene: 'vault',
     heightVh: 230,
     mobileHeightVh: 200,
-    accent: ['#D5B27A', '#56E8FF'],
+    accent: ['#D9B77A', '#43D9FF'],
     dialogue: [
       { at: 0.04, text: 'I have kept every fragment of this journey.' },
       { at: 0.28, text: 'Education. Practice. Things built and things still being learned.' },
@@ -112,13 +113,13 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'forge',
-    number: '07',
+    number: '06',
     title: "Creator's Forge",
     shortTitle: "Creator's Forge",
     scene: 'forge',
     heightVh: 230,
     mobileHeightVh: 200,
-    accent: ['#D5B27A', '#A96C4C'],
+    accent: ['#D9B77A', '#A6E8FF'],
     dialogue: [
       { at: 0.04, text: 'These are not illusions. They were built.' },
       { at: 0.28, text: 'Each one began as a thought someone refused to leave unfinished.' },
@@ -128,19 +129,37 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'future',
-    number: '08',
+    number: '07',
     title: 'Unwritten Future',
     shortTitle: 'Unwritten Future',
     scene: 'future',
     heightVh: 210,
     mobileHeightVh: 185,
-    accent: ['#397BFF', '#D5B27A'],
+    accent: ['#A6E8FF', '#D9B77A'],
     dialogue: [
       { at: 0.05, text: 'The future is incomplete.' },
       { at: 0.26, text: 'Its next chapter has not yet been written.' },
       { at: 0.54, text: 'What stands here is a direction — not a deed.' },
     ],
     worldMapLine: 'An unfinished horizon and six honest, locked ambitions.',
+  },
+  {
+    id: 'truth',
+    number: '08',
+    title: 'The Truth',
+    shortTitle: 'The Truth',
+    scene: 'truth',
+    heightVh: 250,
+    mobileHeightVh: 215,
+    accent: ['#B8C7D8', '#D9B77A'],
+    dialogue: [
+      { at: 0.04, text: 'Every station was a question.' },
+      { at: 0.22, text: 'Every answer pointed to the next.' },
+      { at: 0.42, text: 'Engine. Mind. Memory. Creation. They were never separate.' },
+      { at: 0.66, text: 'Watch them gather into one lens.' },
+      { at: 0.86, text: 'One question remains. Who is the witness?' },
+    ],
+    worldMapLine: 'Engine, core, memory, forge and domains converge into one lens — and one unanswered question.',
   },
   {
     id: 'reveal',
@@ -150,9 +169,9 @@ export const CHAPTERS: Chapter[] = [
     scene: 'revelation',
     heightVh: 470,
     mobileHeightVh: 430,
-    accent: ['#D5B27A', '#56E8FF'],
+    accent: ['#D9B77A', '#43D9FF'],
     dialogue: [],
-    worldMapLine: 'The climax. The universe reveals who imagined it.',
+    worldMapLine: 'The convergence opens. The universe reveals who imagined it.',
   },
   {
     id: 'connection',
@@ -162,7 +181,7 @@ export const CHAPTERS: Chapter[] = [
     scene: 'connection',
     heightVh: 210,
     mobileHeightVh: 190,
-    accent: ['#56E8FF', '#D5B27A'],
+    accent: ['#43D9FF', '#D9B77A'],
     dialogue: [
       { at: 0.04, text: 'The universe is quiet again.' },
       { at: 0.24, text: 'But every ending carries a signal.' },
@@ -174,11 +193,11 @@ export const CHAPTERS: Chapter[] = [
 
 export const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 
-/** Old bookmarked chapter ids resolve to their 2.0 equivalents. */
+/** Old bookmarked chapter ids resolve to their 3.0 equivalents (truth is now a real chapter). */
 const CHAPTER_ALIASES: Record<string, string> = {
-  prologue: 'first-contact',
+  'first-contact': 'prologue',
+  signal: 'prologue',
   core: 'intelligence',
-  truth: 'reveal',
   human: 'reveal',
   'next-signal': 'connection',
 };
@@ -190,7 +209,7 @@ export function chapterIndexById(id: string): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* CHAPTER 01 — FIRST CONTACT                                          */
+/* PROLOGUE — THE SIGNAL                                          */
 /* ------------------------------------------------------------------ */
 
 export const PROLOGUE = {
@@ -242,13 +261,13 @@ export const REVELATION = {
   sealedLabel: 'ARCHIVE SEALED UNTIL CHAPTER 09',
   nameLine1: 'PIYUSH',
   nameLine2: 'VERMA',
-  role: 'THE CREATOR',
-  disciplines: 'AI & ML STUDENT · DEVELOPER · FUTURE ENTREPRENEUR',
-  supportingLine: 'A mind driven by curiosity. A vision beyond boundaries.',
+  role: 'THE CREATOR BEHIND NEXUS INFINITY',
+  disciplines: 'B.TECH AI & ML STUDENT · TECHNOLOGY CREATOR · CREATOR OF VEYRA STUDIO',
+  supportingLine: 'AI & ML · DATA SCIENCE · ENTREPRENEURIAL AMBITION',
 };
 
 /* ------------------------------------------------------------------ */
-/* CHAPTER 08 — UNWRITTEN FUTURE                                       */
+/* CHAPTER 07 — UNWRITTEN FUTURE                                       */
 /* ------------------------------------------------------------------ */
 
 export const FUTURE_AMBITIONS: FutureAmbition[] = [
@@ -307,11 +326,11 @@ export const FUTURE_AMBITIONS: FutureAmbition[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* CHAPTER 05 — SEVEN DOMAINS hub copy                                 */
+/* CHAPTER 04 — SEVEN DOMAINS hub copy                                 */
 /* ------------------------------------------------------------------ */
 
 export const DOMAINS_HUB = {
-  kicker: 'CHAPTER 05 · SEVEN DOMAINS',
+  kicker: 'CHAPTER 04 · SEVEN DOMAINS',
   title: 'Seven dimensions.',
   titleAccent: 'One mind.',
   intro:
@@ -323,7 +342,7 @@ export const DOMAINS_HUB = {
 };
 
 /* ------------------------------------------------------------------ */
-/* CHAPTER 04 — INTELLIGENCE CONCEPTS                                  */
+/* CHAPTER 03 — INTELLIGENCE CONCEPTS                                  */
 /* ------------------------------------------------------------------ */
 
 export const CORE_CONCEPTS = [

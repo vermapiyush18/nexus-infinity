@@ -35,11 +35,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexus-infinity.ver
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXUS INFINITY — The Long Meridian',
+    default: 'NEXUS INFINITY — The Infinite Odyssey',
     template: '%s · NEXUS INFINITY',
   },
   description:
-    'NEXUS INFINITY — The Long Meridian is an interactive cinematic experience: one continuous 3D descent through ten chapters and seven domains, real built projects and a story that reveals itself chapter by chapter.',
+    'NEXUS INFINITY — The Infinite Odyssey is an interactive cinematic experience: one continuous WebGL universe descending through eleven chapters and seven domains, real built projects and a story that reveals itself chapter by chapter.',
   applicationName: 'NEXUS INFINITY',
   keywords: [
     'NEXUS INFINITY',
@@ -56,15 +56,15 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'NEXUS INFINITY',
-    title: 'NEXUS INFINITY — The Long Meridian',
+    title: 'NEXUS INFINITY — The Infinite Odyssey',
     description:
-      'An interactive cinematic universe. Scroll through ten chapters, explore seven domains and discover the creator behind the signal.',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'NEXUS INFINITY — A Living Universe' }],
+      'An interactive cinematic universe. Travel through eleven chapters, explore seven domains and discover the creator behind the signal.',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'NEXUS INFINITY — The Infinite Odyssey. One persistent universe. Eleven chapters.' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXUS INFINITY — The Long Meridian',
-    description: 'An interactive cinematic universe — ten chapters, seven domains, one signal.',
+    title: 'NEXUS INFINITY — The Infinite Odyssey',
+    description: 'An interactive cinematic universe — eleven chapters, seven domains, one signal.',
     images: ['/og.jpg'],
   },
   icons: {
@@ -78,7 +78,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#03040A',
+  themeColor: '#030711',
   colorScheme: 'dark',
 };
 

@@ -17,7 +17,7 @@ import { useQualityConfig } from '@/hooks/useQuality';
  */
 export function PortalScene() {
   const cfg = useQualityConfig();
-  const envTex = useMemo(() => makeGradientEnv('#1c365c', '#0d1830', '#03050b'), []);
+  const envTex = useMemo(() => makeGradientEnv('#1E5F86', '#071426', '#030711'), []);
   const beacon = useRef<THREE.Group>(null);
   const outerRing = useRef<THREE.Group>(null);
   const innerRing = useRef<THREE.Group>(null);
@@ -67,30 +67,30 @@ export function PortalScene() {
   // message shards orbiting the beacon
   const shardSeeds = useMemo(
     () => [
-      { a: 0.2, r: 7.4, y: 1.4, s: [0.9, 0.22, 0.9], c: '#56e8ff' },
-      { a: 1.15, r: 8.6, y: -1.8, s: [0.7, 0.3, 1.2], c: '#d5b27a' },
-      { a: 2.0, r: 6.8, y: 2.3, s: [1.1, 0.18, 0.7], c: '#8fb4ff' },
-      { a: 2.85, r: 9.2, y: 0.4, s: [0.65, 0.26, 0.65], c: '#56e8ff' },
-      { a: 3.7, r: 7.9, y: -2.4, s: [0.95, 0.2, 1.0], c: '#ffd9a8' },
-      { a: 4.55, r: 8.8, y: 1.8, s: [0.8, 0.16, 1.25], c: '#7655d9' },
-      { a: 5.4, r: 6.9, y: -0.6, s: [0.72, 0.28, 0.72], c: '#56e8ff' },
+      { a: 0.2, r: 7.4, y: 1.4, s: [0.9, 0.22, 0.9], c: '#43D9FF' },
+      { a: 1.15, r: 8.6, y: -1.8, s: [0.7, 0.3, 1.2], c: '#D9B77A' },
+      { a: 2.0, r: 6.8, y: 2.3, s: [1.1, 0.18, 0.7], c: '#F4F8FF' },
+      { a: 2.85, r: 9.2, y: 0.4, s: [0.65, 0.26, 0.65], c: '#43D9FF' },
+      { a: 3.7, r: 7.9, y: -2.4, s: [0.95, 0.2, 1.0], c: '#F4E4C4' },
+      { a: 4.55, r: 8.8, y: 1.8, s: [0.8, 0.16, 1.25], c: '#A6E8FF' },
+      { a: 5.4, r: 6.9, y: -0.6, s: [0.72, 0.28, 0.72], c: '#43D9FF' },
     ] as { a: number; r: number; y: number; s: [number, number, number]; c: string }[],
     [],
   );
 
   return (
     <>
-      <color attach="background" args={['#03050c']} />
-      <fog attach="fog" args={['#050914', 30, 120]} />
+      <color attach="background" args={['#030711']} />
+      <fog attach="fog" args={['#030711', 30, 120]} />
       <primitive object={envTex} attach="environment" />
-      <ambientLight intensity={0.36} color="#4a5c8a" />
-      <directionalLight position={[-8, 12, 10]} intensity={1.0} color="#cfe8ff" />
-      <pointLight position={[0, 3.6, -4]} intensity={260} distance={70} decay={2} color="#6fe4ff" />
+      <ambientLight intensity={0.36} color="#43D9FF" />
+      <directionalLight position={[-8, 12, 10]} intensity={1.0} color="#F4F8FF" />
+      <pointLight position={[0, 3.6, -4]} intensity={260} distance={70} decay={2} color="#A6E8FF" />
 
       {/* deep-space atmosphere */}
-      <Glow position={[0, 4, -38]} scale={[120, 70]} color="#1b3c88" opacity={0.4} />
-      <Glow position={[-22, 12, -44]} scale={[54, 54]} color="#4b2f8a" opacity={0.3} />
-      <Glow position={[24, 1, -40]} scale={[46, 46]} color="#8a5a2c" opacity={0.22} />
+      <Glow position={[0, 4, -38]} scale={[120, 70]} color="#1E5F86" opacity={0.4} />
+      <Glow position={[-22, 12, -44]} scale={[54, 54]} color="#43D9FF" opacity={0.3} />
+      <Glow position={[24, 1, -40]} scale={[46, 46]} color="#8A6A3F" opacity={0.22} />
 
       {/* ============ BEACON ============ */}
       <group ref={beacon} position={[0, 3.6, -12]}>
@@ -99,10 +99,10 @@ export function PortalScene() {
           <mesh>
             <torusGeometry args={[6.2, 0.26, 18, 128]} />
             <meshStandardMaterial
-              color="#17233d"
+              color="#0B1E38"
               metalness={0.96}
               roughness={0.24}
-              emissive="#1b4f86"
+              emissive="#1E5F86"
               emissiveIntensity={0.7}
               envMapIntensity={1.35}
             />
@@ -113,16 +113,16 @@ export function PortalScene() {
               <mesh key={i} position={[Math.cos(a) * 6.2, Math.sin(a) * 6.2, 0]} rotation={[0, 0, a + Math.PI / 2]}>
                 <boxGeometry args={[1.6, 0.5, 0.62]} />
                 <meshStandardMaterial
-                  color="#22314f"
+                  color="#1E5F86"
                   metalness={0.95}
                   roughness={0.28}
-                  emissive="#2a6fb8"
+                  emissive="#43D9FF"
                   emissiveIntensity={0.6}
                 />
               </mesh>
             );
           })}
-          <TickRing radius={7.1} count={72} length={0.34} width={0.04} color="#8fdcff" opacity={0.5} longEvery={6} longFactor={2.2} />
+          <TickRing radius={7.1} count={72} length={0.34} width={0.04} color="#F4F8FF" opacity={0.5} longEvery={6} longFactor={2.2} />
         </group>
 
         {/* inner counter-rotating ring */}
@@ -130,10 +130,10 @@ export function PortalScene() {
           <mesh>
             <torusGeometry args={[4.7, 0.11, 12, 128]} />
             <meshStandardMaterial
-              color="#d5b27a"
+              color="#D9B77A"
               metalness={1}
               roughness={0.22}
-              emissive="#8a5426"
+              emissive="#8A6A3F"
               emissiveIntensity={0.9}
               envMapIntensity={1.4}
             />
@@ -143,7 +143,7 @@ export function PortalScene() {
             return (
               <mesh key={i} position={[Math.cos(a) * 4.7, Math.sin(a) * 4.7, 0]} rotation={[0, 0, a]}>
                 <boxGeometry args={[0.34, 0.1, 0.1]} />
-                <meshBasicMaterial color="#ffe1b6" toneMapped={false} />
+                <meshBasicMaterial color="#F4E4C4" toneMapped={false} />
               </mesh>
             );
           })}
@@ -153,24 +153,24 @@ export function PortalScene() {
         <mesh ref={core}>
           <icosahedronGeometry args={[0.9, 2]} />
           <meshStandardMaterial
-            color="#dff8ff"
+            color="#F4F8FF"
             metalness={0.7}
             roughness={0.12}
-            emissive="#56e8ff"
+            emissive="#43D9FF"
             emissiveIntensity={2.6}
             toneMapped={false}
           />
         </mesh>
-        <Glow scale={[13, 13]} color="#56e8ff" opacity={0.75} />
-        <Glow scale={[5, 5]} color="#fff4e2" opacity={0.95} />
+        <Glow scale={[13, 13]} color="#43D9FF" opacity={0.75} />
+        <Glow scale={[5, 5]} color="#F4E4C4" opacity={0.95} />
 
         {/* horizontal transmission disc */}
         <mesh rotation={[Math.PI / 2.1, 0, 0]}>
           <ringGeometry args={[1.6, 6.0, 96, 1]} />
-          <meshBasicMaterial color="#56e8ff" transparent opacity={0.09} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#43D9FF" transparent opacity={0.09} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
-        <SignalWaves position={[0, 0, 0.4]} size={22} color="#6fe4ff" rings={3.6} speed={0.24} opacity={0.5} thickness={0.035} intensity={wavesRef} />
-        <VolumetricBeam position={[0, -7.5, 0]} args={[0.35, 1.6, 15]} color="#56e8ff" opacity={0.14} mode={1} />
+        <SignalWaves position={[0, 0, 0.4]} size={22} color="#A6E8FF" rings={3.6} speed={0.24} opacity={0.5} thickness={0.035} intensity={wavesRef} />
+        <VolumetricBeam position={[0, -7.5, 0]} args={[0.35, 1.6, 15]} color="#43D9FF" opacity={0.14} mode={1} />
       </group>
 
       {/* ============ MESSAGE SHARDS ============ */}
@@ -180,7 +180,7 @@ export function PortalScene() {
             <mesh scale={s.s}>
               <boxGeometry args={[1.5, 1, 1.5]} />
               <meshStandardMaterial
-                color="#0d1629"
+                color="#071426"
                 metalness={0.9}
                 roughness={0.2}
                 emissive={s.c}
@@ -201,7 +201,7 @@ export function PortalScene() {
       <group position={[0, 3.6, -14]} rotation={[0.6, 0.2, 0]}>
         <mesh>
           <torusGeometry args={[26, 0.05, 8, 180, Math.PI * 1.2]} />
-          <meshBasicMaterial color="#6f8dff" transparent opacity={0.16} toneMapped={false} />
+          <meshBasicMaterial color="#A6E8FF" transparent opacity={0.16} toneMapped={false} />
         </mesh>
       </group>
 
@@ -209,8 +209,8 @@ export function PortalScene() {
         count={Math.round(760 * cfg.density)}
         spread={[52, 28, 46]}
         shape="box"
-        color="#7fdcff"
-        colorB="#d5b27a"
+        color="#A6E8FF"
+        colorB="#D9B77A"
         size={4.6}
         opacity={0.56}
         speed={0.5}

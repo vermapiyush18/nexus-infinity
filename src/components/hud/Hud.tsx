@@ -11,8 +11,8 @@ import { ControlDock } from './ControlDock';
 import { NexusDialogue } from './NexusDialogue';
 
 /**
- * Discreet fixed HUD. Pre-reveal the brand shows the Meridian Seal and the
- * neutral wordmark; the ceremonial final seal and creator name only mount
+ * Discreet fixed HUD. Pre-reveal the brand shows the Nexus Helm and the
+ * neutral wordmark; the ceremonial final insignia and creator name only mount
  * once Chapter 09 reveals them.
  */
 export function Hud() {
@@ -54,7 +54,7 @@ export function Hud() {
         type="button"
         className={clsx('hud-brand', revealed && 'is-revealed')}
         onClick={() => goToChapter(0)}
-        aria-label={revealed ? 'PIYUSH VERMA — return to First Contact' : 'NEXUS INFINITY — return to First Contact'}
+        aria-label={revealed ? 'PIYUSH VERMA — return to the Prologue' : 'NEXUS INFINITY — return to the Prologue'}
       >
         {revealed ? <Insignia size={30} variant="final" /> : <Insignia size={30} variant="primary" />}
         <span className="hud-brand-name">
@@ -66,7 +66,7 @@ export function Hud() {
           ) : (
             <>
               <strong>NEXUS INFINITY</strong>
-              <span>THE LONG MERIDIAN</span>
+              <span>THE INFINITE ODYSSEY</span>
             </>
           )}
         </span>

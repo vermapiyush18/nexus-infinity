@@ -29,35 +29,35 @@ function OrbitArt() {
     <svg className="ed-orbit-art" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="ed-core" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#56E8FF" stopOpacity="0.5" />
-          <stop offset="45%" stopColor="#397BFF" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#03040A" stopOpacity="0" />
+          <stop offset="0%" stopColor="#43D9FF" stopOpacity="0.5" />
+          <stop offset="45%" stopColor="#A6E8FF" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#030711" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="ed-ring" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#56E8FF" />
-          <stop offset="100%" stopColor="#D5B27A" />
+          <stop offset="0%" stopColor="#43D9FF" />
+          <stop offset="100%" stopColor="#D9B77A" />
         </linearGradient>
       </defs>
       <circle cx="400" cy="400" r="300" fill="url(#ed-core)" />
       <circle cx="400" cy="400" r="286" fill="none" stroke="rgba(201,211,230,0.22)" strokeWidth="1" strokeDasharray="2 10" />
       <circle cx="400" cy="400" r="218" fill="none" stroke="url(#ed-ring)" strokeOpacity="0.55" strokeWidth="1.2" />
-      <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(86,232,255,0.28)" strokeWidth="1" />
-      <ellipse cx="400" cy="400" rx="350" ry="112" fill="none" stroke="rgba(213,178,122,0.42)" strokeWidth="1.2" transform="rotate(-24 400 400)" />
-      <ellipse cx="400" cy="400" rx="300" ry="92" fill="none" stroke="rgba(118,85,217,0.5)" strokeWidth="1.2" strokeDasharray="6 9" transform="rotate(36 400 400)" />
-      <ellipse cx="400" cy="400" rx="252" ry="78" fill="none" stroke="rgba(86,232,255,0.32)" strokeWidth="1" transform="rotate(98 400 400)" />
+      <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(67, 217, 255,0.28)" strokeWidth="1" />
+      <ellipse cx="400" cy="400" rx="350" ry="112" fill="none" stroke="rgba(217, 183, 122,0.42)" strokeWidth="1.2" transform="rotate(-24 400 400)" />
+      <ellipse cx="400" cy="400" rx="300" ry="92" fill="none" stroke="rgba(166, 232, 255,0.5)" strokeWidth="1.2" strokeDasharray="6 9" transform="rotate(36 400 400)" />
+      <ellipse cx="400" cy="400" rx="252" ry="78" fill="none" stroke="rgba(67, 217, 255,0.32)" strokeWidth="1" transform="rotate(98 400 400)" />
       {/* core */}
-      <rect x="352" y="352" width="96" height="96" rx="10" transform="rotate(45 400 400)" fill="#070b16" stroke="#D5B27A" strokeOpacity="0.65" strokeWidth="1.5" />
-      <rect x="378" y="378" width="44" height="44" rx="6" transform="rotate(45 400 400)" fill="#56E8FF" fillOpacity="0.16" stroke="#56E8FF" strokeWidth="1.4" />
-      <circle cx="400" cy="400" r="7" fill="#F6FCFF" />
+      <rect x="352" y="352" width="96" height="96" rx="10" transform="rotate(45 400 400)" fill="#030711" stroke="#D9B77A" strokeOpacity="0.65" strokeWidth="1.5" />
+      <rect x="378" y="378" width="44" height="44" rx="6" transform="rotate(45 400 400)" fill="#43D9FF" fillOpacity="0.16" stroke="#43D9FF" strokeWidth="1.4" />
+      <circle cx="400" cy="400" r="7" fill="#F4F8FF" />
       {/* orbit nodes */}
       {[
-        [640, 236, 7, '#56E8FF'],
-        [188, 548, 6, '#D5B27A'],
-        [566, 612, 5, '#7655D9'],
-        [250, 212, 5, '#6FA8FF'],
-        [704, 430, 4, '#D5B27A'],
-        [120, 380, 4, '#56E8FF'],
-        [486, 132, 4, '#FFFFFF'],
+        [640, 236, 7, '#43D9FF'],
+        [188, 548, 6, '#D9B77A'],
+        [566, 612, 5, '#A6E8FF'],
+        [250, 212, 5, '#A6E8FF'],
+        [704, 430, 4, '#D9B77A'],
+        [120, 380, 4, '#43D9FF'],
+        [486, 132, 4, '#F4F8FF'],
       ].map(([cx, cy, r, fill], index) => (
         <g key={index}>
           <circle cx={cx} cy={cy} r={Number(r) * 3.2} fill={String(fill)} opacity="0.12" />
@@ -192,7 +192,7 @@ export default function EditorialExperience() {
             </div>
             <p className="fine-note" style={{ marginTop: '1.2rem' }}>
               The immersive edition adds a scroll-driven WebGL universe, procedural sound and a staged identity
-              reveal at Chapter 09. NEXUS is a fictional narrative guide — every project, link and detail here is real.
+              reveal at Chapter 09 after Chapter 08 · The Truth. NEXUS is a fictional narrative guide — every project, link and detail here is real.
             </p>
           </div>
         </section>
@@ -205,7 +205,7 @@ export default function EditorialExperience() {
                 <p className="eyebrow" style={{ color: 'var(--cyan)' }}>
                   01 · THE STORY
                 </p>
-                <h2 id="ed-story-title">Ten chapters. One universe.</h2>
+                <h2 id="ed-story-title">Eleven movements. One universe.</h2>
               </div>
               <p>
                 In the immersive edition, each chapter is a scroll-driven environment. Here is the whole route, in
@@ -220,7 +220,7 @@ export default function EditorialExperience() {
                   style={{ '--d-accent': chapter.accent[0] } as CSSProperties}
                 >
                   <span className="mono-label" style={{ color: chapter.accent[0] }}>
-                    CHAPTER {chapter.number}
+                    {chapter.number === 'PROLOGUE' ? 'PROLOGUE' : `CHAPTER ${chapter.number}`}
                   </span>
                   <h3>{chapter.title}</h3>
                   <p>{chapter.worldMapLine}</p>
@@ -242,7 +242,7 @@ export default function EditorialExperience() {
               </div>
               <p>
                 In the immersive edition, the creator’s name never appears in the interface, the page or the metadata
-                until the climax of Chapter 09. This edition presents the full portfolio at once.
+                until the climax of Chapter 09. Chapter 08 · The Truth gathers every earlier station into one lens without naming anyone — the reveal itself waits until Chapter 09. This edition presents the full portfolio at once.
               </p>
             </div>
 
@@ -259,7 +259,7 @@ export default function EditorialExperience() {
             </div>
 
             <p className="fine-note" style={{ marginTop: '1rem' }}>
-              The 3D reveal — a ringed aperture, seven converging domain energies, the authored Meridian Seal relief,
+              The 3D reveal — a ringed aperture, seven converging domain energies, the authored Nexus Helm relief,
               the single selected portrait and a staggered name lock — lives in the immersive edition. NEXUS is a
               fictional narrative guide; the person behind it is real.
             </p>

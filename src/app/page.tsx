@@ -7,7 +7,7 @@ import { PROFILE, SOCIALS, SKILL_GROUPS } from '@/data/profile';
 import { MEMORIES } from '@/data/memories';
 
 export const metadata: Metadata = {
-  title: 'NEXUS INFINITY — The Long Meridian',
+  title: 'NEXUS INFINITY — The Infinite Odyssey',
 };
 
 /** Tiny server-rendered fallback for no-JS crawlers and readers. */
@@ -18,22 +18,22 @@ function NoScriptFallback() {
         style={{
           position: 'relative',
           zIndex: 400,
-          background: '#03040A',
-          color: '#F2F4F8',
+          background: '#030711',
+          color: '#F4F8FF',
           padding: '48px 24px',
           maxWidth: 900,
           margin: '0 auto',
           lineHeight: 1.65,
         }}
       >
-        <p style={{ fontFamily: 'monospace', fontSize: 12, letterSpacing: '0.2em', color: '#56E8FF' }}>
+        <p style={{ fontFamily: 'monospace', fontSize: 12, letterSpacing: '0.2em', color: '#43D9FF' }}>
           NEXUS INFINITY · EDITORIAL EDITION (JAVASCRIPT DISABLED)
         </p>
         <h1 style={{ fontFamily: 'sans-serif', fontSize: 44, lineHeight: 1.05, margin: '16px 0' }}>
-          A Living Universe. An Interactive Cinematic Experience.
+          The Infinite Odyssey. An Interactive Cinematic Universe.
         </h1>
         <p>
-          This portfolio is built as a ten-chapter, scroll-driven 3D universe. With JavaScript disabled the
+          This portfolio is built as an eleven-chapter, scroll-driven 3D universe. With JavaScript disabled the
           cinematic experience cannot run — the essential content is reproduced below.
         </p>
         <h2>The journey</h2>
@@ -75,7 +75,7 @@ function NoScriptFallback() {
             <li key={p.id}>
               <strong>{p.title}</strong> — {p.summary}{' '}
               {p.links.map((l) => (
-                <a key={l.href} href={l.href} style={{ color: '#56E8FF', marginRight: 10 }}>
+                <a key={l.href} href={l.href} style={{ color: '#43D9FF', marginRight: 10 }}>
                   {l.label}
                 </a>
               ))}

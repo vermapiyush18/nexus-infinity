@@ -1,5 +1,5 @@
 /**
- * NEXUS INFINITY 2.0 — original asset pipeline.
+ * NEXUS INFINITY 3.0 — THE INFINITE ODYSSEY — original asset pipeline.
  *
  * Blender is not installed in this environment, so the original 3D assets are
  * authored procedurally with Three.js geometry + Extrude/Tube builders and
@@ -49,31 +49,35 @@ const exporter = new GLTFExporter();
 const mat = (name, color, metalness, roughness, emissive = 0x000000, emissiveIntensity = 0) =>
   new THREE.MeshStandardMaterial({ name, color, metalness, roughness, emissive, emissiveIntensity });
 
+/* 3.0 palette: #030711 #071426 #0B1E38 #43D9FF #A6E8FF #B8C7D8 #F4F8FF #D9B77A */
 const M = {
-  obsidian: mat('EngineObsidian', 0x0b1322, 0.94, 0.32),
-  abyss: mat('EngineAbyss', 0x050912, 0.86, 0.48),
-  alloy: mat('EngineAlloy', 0x5f7391, 0.96, 0.24),
-  titanium: mat('EngineTitanium', 0x27364d, 0.9, 0.35),
-  gold: mat('EngineGold', 0xd5b27a, 0.97, 0.22, 0x2a1806, 0.25),
-  copper: mat('EngineCopper', 0xa96c4c, 0.95, 0.3, 0x2a0e04, 0.2),
-  glowCyan: mat('EngineGlow', 0x56e8ff, 0.2, 0.25, 0x56e8ff, 2.4),
-  glowBlue: mat('EngineGlowBlue', 0x397bff, 0.2, 0.28, 0x397bff, 2.2),
-  gateObsidian: mat('GateObsidian', 0x0a1120, 0.92, 0.34),
-  gateAlloy: mat('GateAlloy', 0x66758c, 0.95, 0.26),
-  gateGold: mat('GateGold', 0xd5b27a, 0.96, 0.24, 0x1a1004, 0.18),
-  gateGlow: mat('GateGlow', 0x56e8ff, 0.2, 0.3, 0x56e8ff, 2.3),
-  vaultStone: mat('VaultStone', 0x0d1627, 0.72, 0.42),
+  obsidian: mat('EngineObsidian', 0x071426, 0.94, 0.32),
+  abyss: mat('EngineAbyss', 0x030711, 0.86, 0.48),
+  alloy: mat('EngineAlloy', 0x5f7b9c, 0.96, 0.24),
+  titanium: mat('EngineTitanium', 0x24405e, 0.9, 0.35),
+  gold: mat('EngineGold', 0xd9b77a, 0.97, 0.22, 0x2a1f0d, 0.25),
+  copper: mat('EngineCopper', 0x8a6a3f, 0.95, 0.3, 0x2a1a0a, 0.2),
+  glowCyan: mat('EngineGlow', 0x43d9ff, 0.2, 0.25, 0x43d9ff, 2.4),
+  glowBlue: mat('EngineGlowBlue', 0xa6e8ff, 0.2, 0.28, 0xa6e8ff, 2.2),
+  gateObsidian: mat('GateObsidian', 0x081a30, 0.92, 0.34),
+  gateAlloy: mat('GateAlloy', 0x6f839b, 0.95, 0.26),
+  gateGold: mat('GateGold', 0xd9b77a, 0.96, 0.24, 0x1a1408, 0.18),
+  gateGlow: mat('GateGlow', 0x43d9ff, 0.2, 0.3, 0x43d9ff, 2.3),
+  vaultStone: mat('VaultStone', 0x0b1e38, 0.72, 0.42),
   vaultGlass: mat('VaultGlass', 0x071426, 0.62, 0.12, 0x0d2e5a, 0.5),
-  vaultGold: mat('VaultGold', 0xd5b27a, 0.95, 0.25, 0x221305, 0.22),
-  vaultGlow: mat('VaultGlow', 0x56e8ff, 0.2, 0.3, 0x56e8ff, 2.1),
-  forgeBasalt: mat('ForgeBasalt', 0x0b0f19, 0.6, 0.52),
-  forgeSteel: mat('ForgeSteel', 0x394962, 0.94, 0.3),
-  forgeBrass: mat('ForgeBrass', 0xa96c4c, 0.96, 0.26, 0x2a0d03, 0.3),
-  forgeGold: mat('ForgeGold', 0xd5b27a, 0.98, 0.2, 0x2a1906, 0.3),
-  forgeGlow: mat('ForgeGlow', 0xffb768, 0.2, 0.3, 0xa96c4c, 2.0),
-  relicGlass: mat('RelicGlass', 0x142a3d, 0.5, 0.1, 0x1d6b7c, 0.5),
-  relicGlow: mat('RelicGlow', 0x56e8ff, 0.2, 0.3, 0x56e8ff, 2.2),
-  relicGold: mat('RelicGold', 0xd5b27a, 0.97, 0.22, 0x291706, 0.25),
+  vaultGold: mat('VaultGold', 0xd9b77a, 0.95, 0.25, 0x22190a, 0.22),
+  vaultGlow: mat('VaultGlow', 0x43d9ff, 0.2, 0.3, 0x43d9ff, 2.1),
+  forgeBasalt: mat('ForgeBasalt', 0x07101e, 0.6, 0.52),
+  forgeSteel: mat('ForgeSteel', 0x3a5470, 0.94, 0.3),
+  forgeBrass: mat('ForgeBrass', 0x8a6a3f, 0.96, 0.26, 0x2a1a0a, 0.3),
+  forgeGold: mat('ForgeGold', 0xd9b77a, 0.98, 0.2, 0x2a1f0d, 0.3),
+  forgeGlow: mat('ForgeGlow', 0xf4e4c4, 0.2, 0.3, 0xd9b77a, 2.0),
+  relicGlass: mat('RelicGlass', 0x0b1e38, 0.5, 0.1, 0x1d5b7c, 0.5),
+  relicGlow: mat('RelicGlow', 0x43d9ff, 0.2, 0.3, 0x43d9ff, 2.2),
+  relicGold: mat('RelicGold', 0xd9b77a, 0.97, 0.22, 0x291f0e, 0.25),
+  insigniaAlloy: mat('InsigniaAlloy', 0xbfe9ff, 0.82, 0.22, 0x1f7fa3, 0.55),
+  insigniaSteel: mat('InsigniaSteel', 0x8ea6bf, 0.9, 0.28),
+  whiteGlow: mat('InsigniaWhite', 0xf4f8ff, 0.1, 0.2, 0xf4f8ff, 3.0),
 };
 
 /* ------------------------------------------------------------------ */
@@ -1112,116 +1116,182 @@ function buildFutureHorizon() {
 /* 7 — ORIGIN INSIGNIA 3D RELIEF (Creator Reveal centrepiece)          */
 /* ------------------------------------------------------------------ */
 
+function cylBetween(a, b, radius, radial = 8) {
+  const start = new THREE.Vector3(...a);
+  const end = new THREE.Vector3(...b);
+  const dir = end.clone().sub(start);
+  const len = dir.length();
+  const geo = new THREE.CylinderGeometry(radius, radius, len, radial, 1, false);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  const m = new THREE.Matrix4().compose(
+    start.clone().add(end).multiplyScalar(0.5),
+    q,
+    new THREE.Vector3(1, 1, 1),
+  );
+  geo.applyMatrix4(m);
+  return geo;
+}
+
+function polylineTubes(points, radius, closed = true, z = 0) {
+  const pts = points.map(([x, y]) => [x, y, z]);
+  const geos = [];
+  const n = pts.length;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    geos.push(cylBetween(pts[i], pts[(i + 1) % n], radius, 10));
+  }
+  for (const p of pts) {
+    const g = new THREE.SphereGeometry(radius, 8, 6);
+    g.translate(p[0], p[1], p[2]);
+    geos.push(g);
+  }
+  return geos;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7 — THE NEXUS HELM 3D RELIEF (Loader assembly + Creator Reveal)     */
+/* ------------------------------------------------------------------ */
+
 function buildInsigniaRelief() {
   const scene = new THREE.Scene();
   scene.name = 'OriginInsignia';
 
-  // The relief matches the 2D Meridian Seal: lozenge frame, P + V ribbon, witness points.
-  const S = 0.5; // 128px design space -> world units
-  const c = (x, y) => [(x - 64) * S, (64 - y) * S];
+  // Matches the 3.0 2D insignia (128 design space -> 64 world units).
+  const c = (x, y, z = 0) => [(x - 64) * 0.5, (64 - y) * 0.5, z];
 
-  // outer lozenge frame
-  const lozenge = new THREE.Shape();
-  const pts = [
-    [64, 4],
-    [101, 25],
-    [115, 64],
-    [101, 103],
-    [64, 124],
-    [27, 103],
-    [13, 64],
-    [27, 25],
-  ];
-  pts.forEach(([x, y], i) => {
-    const [wx, wy] = c(x, y);
-    if (i === 0) lozenge.moveTo(wx, wy);
-    else lozenge.lineTo(wx, wy);
-  });
-  lozenge.closePath();
-  const hole = new THREE.Path();
-  const inner = [
-    [64, 13],
-    [94, 30],
-    [106, 64],
-    [94, 98],
-    [64, 115],
-    [34, 98],
-    [22, 64],
-    [34, 30],
-  ];
-  inner.forEach(([x, y], i) => {
-    const [wx, wy] = c(x, y);
-    if (i === 0) hole.moveTo(wx, wy);
-    else hole.lineTo(wx, wy);
-  });
-  hole.closePath();
-  lozenge.holes.push(hole);
-  const frameGeo = new THREE.ExtrudeGeometry(lozenge, {
-    depth: 0.6,
-    bevelEnabled: true,
-    bevelThickness: 0.12,
-    bevelSize: 0.12,
-    bevelSegments: 3,
-  });
-  frameGeo.translate(0, 0, -0.3);
-
-  // P and V ribbons as thick extruded strokes — 1.85 world units half-thickness
-  // matches the 2D seal's 7.2px stroke at the 128px design scale.
-  const thick = 1.85;
-  const P1 = [c(43, 94), c(43, 35), c(65, 35)].map(([x, y]) => [x, y, 0]);
-  // bowl via sampled curve
-  const bowlCurve = new THREE.CatmullRomCurve3(
+  // --- twin angular gateways: one angular infinity through the nexus ---
+  const leftLoop = polylineTubes(
     [
-      [65, 35],
-      [78, 35],
-      [90, 42],
-      [90, 51],
-      [90, 60],
-      [78, 66],
-      [65, 66],
-      [43, 66],
-    ].map(([x, y]) => new THREE.Vector3(...c(x, y), 0)),
-    false,
-    'centripetal',
+      [64, 64], [48, 30], [20, 24], [7, 64], [20, 104], [48, 98],
+    ].map(([x, y]) => c(x, y)),
+    1.55,
+    true,
+    0,
   );
-  const pRibbonGeos = [tubeAlong(P1, thick, 12, 28), new THREE.TubeGeometry(bowlCurve, 44, thick, 12, false)];
-  // small caps for square feel
-  const vRibbonGeos = [
-    tubeAlong([c(43, 66), c(64, 97), c(94, 35)].map(([x, y]) => [x, y, 0]), thick, 12, 40),
+  const rightLoop = polylineTubes(
+    [
+      [64, 64], [80, 30], [108, 24], [121, 64], [108, 104], [80, 98],
+    ].map(([x, y]) => c(x, y)),
+    1.55,
+    true,
+    0,
+  );
+
+  // --- inner echo gates ---
+  const echoL = polylineTubes(
+    [
+      [43, 45], [54, 51], [54, 77], [43, 83], [32, 77], [32, 51],
+    ].map(([x, y]) => c(x, y)),
+    0.42,
+    true,
+    -0.15,
+  );
+  const echoR = polylineTubes(
+    [
+      [85, 45], [96, 51], [96, 77], [85, 83], [74, 77], [74, 51],
+    ].map(([x, y]) => c(x, y)),
+    0.42,
+    true,
+    -0.15,
+  );
+
+  // --- portal slits ---
+  const slits = [
+    cylBetween(c(43, 55, 0.2), c(43, 73, 0.2), 0.58, 10),
+    cylBetween(c(85, 55, 0.2), c(85, 73, 0.2), 0.58, 10),
   ];
 
-  // witness points
-  const witnesses = [
-    [64, 22],
-    [64, 106],
-    [25, 64],
-    [103, 64],
-  ].map(([x, y]) => {
-    const [wx, wy] = c(x, y);
-    const g = new THREE.OctahedronGeometry(0.85, 0);
-    g.translate(wx, wy, 0.36);
-    return g;
+  // --- core: axis, diamond aperture, singularity ---
+  const axis = [
+    cylBetween([0, 11, 0.1], [0, 25, 0.1], 0.55, 10),
+    cylBetween([0, -11, 0.1], [0, -25, 0.1], 0.55, 10),
+    placed(new THREE.OctahedronGeometry(1.5, 0), { position: [0, 27.5, 0.1], scale: [0.75, 1.15, 0.75] }),
+    placed(new THREE.OctahedronGeometry(1.5, 0), { position: [0, -27.5, 0.1], scale: [0.75, 1.15, 0.75] }),
+  ];
+
+  const diamondShape = new THREE.Shape();
+  [[0, 10], [7, 0], [0, -10], [-7, 0]].forEach(([x, y], i) => (i === 0 ? diamondShape.moveTo(x, y) : diamondShape.lineTo(x, y)));
+  diamondShape.closePath();
+  const hole = new THREE.Path();
+  [[0, 6.2], [4.3, 0], [0, -6.2], [-4.3, 0]].forEach(([x, y], i) => (i === 0 ? hole.moveTo(x, y) : hole.lineTo(x, y)));
+  hole.closePath();
+  diamondShape.holes.push(hole);
+  const diamondGeo = new THREE.ExtrudeGeometry(diamondShape, {
+    depth: 0.9,
+    bevelEnabled: true,
+    bevelThickness: 0.16,
+    bevelSize: 0.16,
+    bevelSegments: 2,
   });
+  diamondGeo.translate(0, 0, -0.45);
 
-  const halo = [
-    placed(new THREE.TorusGeometry(35.2, 0.26, 8, 180), { position: [0, 0, -0.3] }),
-    placed(new THREE.TorusGeometry(35.2, 0.14, 6, 180, Math.PI * 0.4), { position: [0, 0, -0.3], rotation: [0, 0, 0.9] }),
+  const innerShape = new THREE.Shape();
+  [[0, 6.2], [4.3, 0], [0, -6.2], [-4.3, 0]].forEach(([x, y], i) => (i === 0 ? innerShape.moveTo(x, y) : innerShape.lineTo(x, y)));
+  innerShape.closePath();
+  const innerGeo = new THREE.ExtrudeGeometry(innerShape, {
+    depth: 1.15,
+    bevelEnabled: true,
+    bevelThickness: 0.14,
+    bevelSize: 0.14,
+    bevelSegments: 2,
+  });
+  innerGeo.translate(0, 0, -0.58);
+
+  const singularity = placed(new THREE.SphereGeometry(1.25, 18, 14), { position: [0, 0, 0.85] });
+
+  // --- orbital frame (HaloA / HaloB animate independently in the reveal) ---
+  const haloArcs = [];
+  for (let k = 0; k < 4; k++) {
+    haloArcs.push(
+      placed(new THREE.TorusGeometry(29.5, 0.14, 6, 56, Math.PI * 0.4), {
+        position: [0, 0, -0.45],
+        rotation: [0, 0, k * (Math.PI / 2) + Math.PI * 0.08],
+      }),
+    );
+  }
+  haloArcs.push(placed(new THREE.TorusGeometry(28.5, 0.1, 6, 120), { position: [0, 0, -0.45] }));
+
+  const haloB = [
+    mesh(
+      'HaloArc',
+      fuse([
+        placed(new THREE.TorusGeometry(30.75, 0.16, 6, 96, Math.PI * 1.08), { rotation: [0, 0, 0.34], position: [0, 0, -0.3] }),
+        placed(new THREE.TorusGeometry(30.75, 0.1, 6, 60, Math.PI * 0.42), { rotation: [0, 0, Math.PI * 1.18], position: [0, 0, -0.3] }),
+      ]),
+      M.gold,
+    ),
+    mesh('HaloDotA', placed(new THREE.OctahedronGeometry(1.3, 0), { position: [-22.6, 20.6, 0.1] }), M.glowCyan),
+    mesh('HaloDotB', placed(new THREE.OctahedronGeometry(1.05, 0), { position: [22.6, -20.6, 0.1] }), M.gold),
   ];
-  const haloB = group('HaloB', [
-    mesh('HaloArc', placed(new THREE.TorusGeometry(39.4, 0.24, 8, 140, Math.PI * 1.25), { rotation: [0, 0, 0.7] }), M.gold),
-    mesh('HaloDotA', placed(new THREE.OctahedronGeometry(0.85, 0), { position: [37.2, 9.8, 0] }), M.glowCyan),
-    mesh('HaloDotB', placed(new THREE.OctahedronGeometry(0.7, 0), { position: [-37.2, -12.6, 0] }), M.gold),
-  ]);
+
+  // --- witness nodes ---
+  const witnessCyan = [
+    placed(new THREE.OctahedronGeometry(1.05, 0), { position: [-22, 17, 0.35] }),
+    placed(new THREE.OctahedronGeometry(1.05, 0), { position: [22, 17, 0.35] }),
+  ];
+  const witnessGold = [
+    placed(new THREE.OctahedronGeometry(0.8, 0), { position: [-22, -17, 0.35] }),
+    placed(new THREE.OctahedronGeometry(0.8, 0), { position: [22, -17, 0.35] }),
+  ];
 
   scene.add(
-    group('InsigniaFrame', [
-      mesh('FrameRelief', frameGeo, M.gold),
-      mesh('WitnessPoints', fuse(witnesses), M.glowCyan),
+    group('HaloA', [mesh('HaloBase', fuse(haloArcs), M.insigniaSteel)]),
+    group('HaloB', haloB),
+    group('InsigniaEcho', [
+      mesh('EchoGates', fuse([...echoL, ...echoR]), M.insigniaSteel),
+      mesh('PortalSlits', fuse(slits), M.glowCyan),
     ]),
-    group('InsigniaPRibbon', [mesh('PRibbon', fuse(pRibbonGeos), M.alloy)]),
-    group('InsigniaVRibbon', [mesh('VRibbon', fuse(vRibbonGeos), M.gold)]),
-    haloB,
-    group('HaloA', [mesh('HaloBase', fuse(halo), M.titanium)]),
+    group('InsigniaGateL', [mesh('GateL', fuse(leftLoop), M.insigniaAlloy)]),
+    group('InsigniaGateR', [mesh('GateR', fuse(rightLoop), M.insigniaAlloy)]),
+    group('InsigniaCore', [
+      mesh('CoreAxis', fuse(axis), M.gold),
+      mesh('CoreDiamond', diamondGeo, M.gold),
+      mesh('CoreInner', innerGeo, M.gold),
+      mesh('CoreNode', singularity, M.whiteGlow),
+    ]),
+    group('WitnessNodes', [
+      mesh('WitnessCyan', fuse(witnessCyan), M.glowCyan),
+      mesh('WitnessGold', fuse(witnessGold), M.gold),
+    ]),
   );
   return scene;
 }
@@ -1338,25 +1408,26 @@ const inventory = {
   generatedAt: new Date().toISOString(),
   generator: 'scripts/build-assets.mjs',
   blender: 'NOT AVAILABLE in build environment — procedural Three.js + GLTFExporter pipeline used instead',
-  licence: 'Original work authored for NEXUS INFINITY 2.0 (no third-party models/textures)',
+  licence: 'Original work authored for NEXUS INFINITY 3.0 — The Infinite Odyssey (no third-party models/textures)',
+  palette: ['#030711', '#071426', '#0B1E38', '#43D9FF', '#A6E8FF', '#B8C7D8', '#F4F8FF', '#D9B77A'],
   models: results.map((r) => ({
     file: `public/models/${r.file}`,
     bytes: r.bytes,
     usedIn: {
-      'void-engine.glb': 'Chapter 03 — Void Engine megastructure',
-      'intelligence-core.glb': 'Chapter 04 — Intelligence Awakening neural cage',
-      'domain-gate.glb': 'Chapter 05 — Seven Domains hall (7 tinted instances)',
-      'vault-tablet.glb': 'Chapter 06 — Memory Vault archive canyon',
-      'forge-dais.glb': "Chapter 07 — Creator's Forge platform",
-      'relic-veyra.glb': 'Chapter 07 — VEYRA STUDIO installation',
-      'relic-voxalarm.glb': 'Chapter 07 — VoxAlarm installation',
-      'relic-archive.glb': 'Chapter 07 — Skillora / QERIS archive installations',
+      'void-engine.glb': 'Chapter 02 — Void Engine megastructure (also converges in Chapter 08 Truth)',
+      'intelligence-core.glb': 'Chapter 03 — Intelligence Awakening neural cage (also converges in Chapter 08 Truth)',
+      'domain-gate.glb': 'Chapter 04 — Seven Domains hall (7 tinted instances)',
+      'vault-tablet.glb': 'Chapter 05 — Memory Vault archive canyon (also converges in Chapter 08 Truth)',
+      'forge-dais.glb': "Chapter 06 — Creator's Forge platform (also converges in Chapter 08 Truth)",
+      'relic-veyra.glb': "Chapter 06 — Creator's Forge VEYRA STUDIO installation",
+      'relic-voxalarm.glb': "Chapter 06 — Creator's Forge VoxAlarm installation",
+      'relic-archive.glb': "Chapter 06 — Creator's Forge Skillora / QERIS archive installations",
       'signal-gate.glb': 'Chapter 10 — Next Connection relay gate',
-      'origin-insignia.glb': 'Chapter 09 — Creator Reveal 3D insignia relief',
-      'listener-probe.glb': 'Chapter 01 — First Contact listening probe',
-      'future-horizon.glb': 'Chapter 08 — Unwritten Future orbital horizon arc',
+      'origin-insignia.glb': 'Loader 3D boot assembly + Chapter 09 — Creator Reveal Nexus Helm relief',
+      'listener-probe.glb': 'PROLOGUE — The Signal listening probe',
+      'future-horizon.glb': 'Chapter 07 — Unwritten Future orbital horizon arc',
     }[r.file],
-    parts: 'named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*',
+    parts: 'named groups/meshes preserved for runtime animation; PBR materials named Engine*/Gate*/Vault*/Forge*/Relic*/Probe*/Horizon*/Insignia*',
   })),
   textures: textures.map((file) => ({ file: `public/textures/${file}`, bytes: 0 })),
 };
@@ -1365,7 +1436,7 @@ for (const t of inventory.textures) {
   t.bytes = st.size;
 }
 const manifest = {
-  version: 2,
+  version: 3,
   generator: 'scripts/build-assets.mjs',
   models: results.map((r) => ({ key: r.file.replace(/\.glb$/, ''), url: `/models/${r.file}`, bytes: r.bytes })),
   textures: inventory.textures.map((t) => ({ url: `/${t.file}`, bytes: t.bytes })),
@@ -1374,11 +1445,11 @@ await fs.writeFile(path.join(MODELS_DIR, 'manifest.json'), JSON.stringify(manife
 await fs.writeFile(path.join(docsDir, 'asset-inventory.json'), JSON.stringify(inventory, null, 2));
 
 const lines = [
-  '# NEXUS INFINITY 2.0 — Original Asset Inventory',
+  '# NEXUS INFINITY 3.0 — Original Asset Inventory',
   '',
   'Generated by `scripts/build-assets.mjs`. Every model and texture below is original work authored for this repository.',
   '',
-  '**Tooling limitation:** Blender is not installed in the build environment. The pipeline uses hand-authored Three.js geometry (lathe, extrude, tube, torus and boolean-style compositions), merged and exported as binary glTF via `GLTFExporter`, with PNG maps written by `sharp`. No third-party meshes, HDRIs, textures or audio samples are used.',
+  '**Tooling limitation:** Blender is not installed in the build environment. The pipeline uses hand-authored Three.js geometry (lathe, extrude, tube, polyline segments, torus and boolean-style compositions), merged and exported as binary glTF via `GLTFExporter`, with PNG maps written by `sharp`. No third-party meshes, HDRIs, textures or audio samples are used.',
   '',
   '## Models',
   '',
@@ -1390,20 +1461,24 @@ const lines = [
   '',
   ...inventory.textures.map((t) => `- \`${t.file}\` — ${(t.bytes / 1024).toFixed(1)} KB`),
   '',
-  '## Identity assets',
+  '## Identity assets — The Nexus Helm (3.0)',
   '',
-  '- `public/brand/insignia-primary.svg` — full-colour Meridian Seal',
-  '- `public/brand/insignia-mono.svg` — monochrome seal',
-  '- `public/brand/insignia-animated.svg` — self-drawing animated seal (reduced-motion aware)',
-  '- `public/brand/insignia-final.svg` — Creator Reveal edition with orbital halo',
-  '- `public/brand/favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `src/app/icon.svg`',
-  '- `public/models/origin-insignia.glb` — extruded 3D insignia relief',
+  '- `public/brand/insignia-primary.svg` — full-colour Nexus Helm insignia',
+  '- `public/brand/insignia-minimal.svg` — minimal transparent nav version',
+  '- `public/brand/insignia-mono.svg` — `currentColor` monochrome version',
+  '- `public/brand/insignia-animated.svg` — five-stage animated mark (line → connect → core → define → sweep; no rotation; reduced-motion fallback)',
+  '- `public/brand/insignia-final.svg` — Creator Reveal ceremonial edition',
+  '- `public/brand/insignia-hires-2048.png`, `public/brand/insignia-primary-1024.png` — high-resolution exports',
+  '- `public/brand/favicon.svg`, `favicon-64.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `src/app/icon.svg`',
+  '- `public/models/origin-insignia.glb` — procedural 3D Nexus Helm relief (HaloA, HaloB, InsigniaEcho, InsigniaGateL, InsigniaGateR, InsigniaCore, WitnessNodes)',
+  '- `public/og.jpg` — 1200×630 social card rebuilt in 3.0 identity',
   '- React implementation: `src/components/identity/Insignia.tsx`',
+  '- Retired 2.0 files (`pv-monogram.svg`, `origin-sigil.svg`) remain on disk untouched for provenance and are no longer referenced.',
   '',
   '## Photograph',
   '',
-  '- Selected: `public/images/piyush/avatar-square.webp` (720×720), untouched. The only photograph referenced by the 2.0 experience and editorial edition.',
-  '- Other files under `public/images/piyush/` remain untouched archive originals and are not referenced by 2.0.',
+  '- Selected (3.0): `public/images/piyush/piyush-verma.webp` (1086×1448), converted from the supplied root poster `Piyush Verma.png` without altering the face or composition. The original PNG remains untouched at the repository root. This is the only portrait referenced by the 3.0 loader validation, reveal and editorial edition.',
+  '- Archive originals under `public/images/piyush/` (`avatar-square.webp`, `portrait-primary.webp`, `portrait-full.webp`, `portrait-alt.webp`) remain untouched and unreferenced.',
   '',
   '## Regenerate',
   '',
@@ -1413,6 +1488,6 @@ const lines = [
 ];
 await fs.writeFile(path.join(docsDir, 'ASSET-INVENTORY.md'), lines.join('\n') + '\n');
 
-console.log('NEXUS 2.0 original assets built:');
+console.log('NEXUS 3.0 original assets built:');
 for (const r of results) console.log(`  models/${r.file.padEnd(26)} ${(r.bytes / 1024).toFixed(1)} KB`);
 for (const t of inventory.textures) console.log(`  ${t.file.padEnd(38)} ${(t.bytes / 1024).toFixed(1)} KB`);

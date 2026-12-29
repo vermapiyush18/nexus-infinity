@@ -24,7 +24,7 @@ function WorldEnvironment() {
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color('#040710');
+    envScene.background = new THREE.Color('#030711');
 
     const disposables: Array<{ dispose: () => void }> = [];
     const panel = (
@@ -46,12 +46,12 @@ function WorldEnvironment() {
     };
 
     // Cool overhead key, warm furnace rim, cyan engine strip, violet horizon.
-    panel('#9fbcff', 5.2, 16, 6, [0, 11, -2], [Math.PI / 2, 0, 0]);
-    panel('#D5B27A', 7.5, 7, 10, [10, 2, -4], [0, -Math.PI / 2, 0]);
-    panel('#56E8FF', 3.6, 4, 11, [-11, 1, 1], [0, Math.PI / 2, 0]);
-    panel('#397BFF', 3.2, 14, 4, [0, -2, -12], [0, 0, 0]);
-    panel('#7655D9', 2.2, 18, 3, [0, -5, 8], [0, Math.PI, 0]);
-    panel('#F2F4F8', 4.0, 2.5, 2.5, [4, 8, 6], [Math.PI / 3, 0, 0]);
+    panel('#F4F8FF', 5.2, 16, 6, [0, 11, -2], [Math.PI / 2, 0, 0]);
+    panel('#D9B77A', 7.5, 7, 10, [10, 2, -4], [0, -Math.PI / 2, 0]);
+    panel('#43D9FF', 3.6, 4, 11, [-11, 1, 1], [0, Math.PI / 2, 0]);
+    panel('#A6E8FF', 3.2, 14, 4, [0, -2, -12], [0, 0, 0]);
+    panel('#A6E8FF', 2.2, 18, 3, [0, -5, 8], [0, Math.PI, 0]);
+    panel('#F4F8FF', 4.0, 2.5, 2.5, [4, 8, 6], [Math.PI / 3, 0, 0]);
 
     const envRT = pmrem.fromScene(envScene, 0.035, 0.1, 100);
     scene.environment = envRT.texture;
@@ -67,10 +67,10 @@ function WorldEnvironment() {
 
   return (
     <>
-      <hemisphereLight args={['#7f9cd6', '#06070d', 0.38]} />
-      <ambientLight intensity={0.16} color="#8ea6d8" />
-      <directionalLight position={[14, 20, 26]} intensity={2.1} color="#a7c2ff" />
-      <directionalLight position={[-16, -6, -18]} intensity={1.35} color="#d5b27a" />
+      <hemisphereLight args={['#A6E8FF', '#030711', 0.38]} />
+      <ambientLight intensity={0.16} color="#A6E8FF" />
+      <directionalLight position={[14, 20, 26]} intensity={2.1} color="#F4F8FF" />
+      <directionalLight position={[-16, -6, -18]} intensity={1.35} color="#D9B77A" />
     </>
   );
 }
@@ -84,12 +84,12 @@ function NebulaBackdrop() {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uDeep: { value: new THREE.Color('#03040A') },
-      uNavy: { value: new THREE.Color('#080D19') },
-      uBlue: { value: new THREE.Color('#397BFF') },
-      uViolet: { value: new THREE.Color('#7655D9') },
-      uGold: { value: new THREE.Color('#D5B27A') },
-      uCyan: { value: new THREE.Color('#56E8FF') },
+      uDeep: { value: new THREE.Color('#030711') },
+      uNavy: { value: new THREE.Color('#071426') },
+      uBlue: { value: new THREE.Color('#A6E8FF') },
+      uViolet: { value: new THREE.Color('#A6E8FF') },
+      uGold: { value: new THREE.Color('#D9B77A') },
+      uCyan: { value: new THREE.Color('#43D9FF') },
     }),
     [],
   );
@@ -163,9 +163,9 @@ function StarField() {
       uTime: { value: 0 },
       uPixelRatio: { value: 1 },
       uOpacity: { value: 0.9 },
-      uColorA: { value: new THREE.Color('#F2F4F8') },
-      uColorB: { value: new THREE.Color('#56E8FF') },
-      uColorC: { value: new THREE.Color('#D5B27A') },
+      uColorA: { value: new THREE.Color('#F4F8FF') },
+      uColorB: { value: new THREE.Color('#43D9FF') },
+      uColorC: { value: new THREE.Color('#D9B77A') },
     }),
     [],
   );
@@ -206,9 +206,9 @@ function SignalRails() {
       'centripetal',
     );
     const offsets: Array<[number, number, number, string, number]> = [
-      [5.2, 2.1, 0, '#56E8FF', 0.18],
-      [-5.6, -2.0, 0, '#397BFF', 0.14],
-      [0.2, 3.6, 0, '#D5B27A', 0.1],
+      [5.2, 2.1, 0, '#43D9FF', 0.18],
+      [-5.6, -2.0, 0, '#A6E8FF', 0.14],
+      [0.2, 3.6, 0, '#D9B77A', 0.1],
     ];
     const samples = cfg.postprocessing ? 460 : 260;
     return offsets.map(([ox, oy, oz, color, opacity]) => {
@@ -261,7 +261,7 @@ export function PersistentCosmos() {
 
   useEffect(() => {
     const previous = scene.fog;
-    scene.fog = new THREE.FogExp2('#03040A', 0.0082);
+    scene.fog = new THREE.FogExp2('#030711', 0.0082);
     return () => {
       scene.fog = previous;
     };
@@ -277,8 +277,8 @@ export function PersistentCosmos() {
           count={Math.floor(820 * cfg.density)}
           shape="box"
           spread={[30, 18, 240]}
-          color="#56E8FF"
-          colorB="#D5B27A"
+          color="#43D9FF"
+          colorB="#D9B77A"
           size={4.6}
           opacity={0.5}
           speed={0.32}
@@ -291,8 +291,8 @@ export function PersistentCosmos() {
           count={Math.floor(380 * cfg.density)}
           shape="box"
           spread={[14, 10, 236]}
-          color="#F2F4F8"
-          colorB="#7655D9"
+          color="#F4F8FF"
+          colorB="#A6E8FF"
           size={2.3}
           opacity={0.42}
           speed={0.5}

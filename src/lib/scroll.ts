@@ -6,7 +6,7 @@ import { CHAPTERS, CHAPTER_IDS } from '@/data/story';
  * re-renders. React only hears about coarse events (chapter change, reveal).
  */
 export interface ScrollSnapshot {
-  /** Active chapter index (0..9). */
+  /** Active chapter index (0..10: PROLOGUE + Chapters 01–10). */
   chapterIndex: number;
   /** Sticky-progress of the active chapter, 0..1. */
   progress: number;
@@ -21,7 +21,7 @@ export interface ScrollSnapshot {
   pointerY: number;
   /** Per-chapter progress keyed by chapter id. */
   byId: Record<string, number>;
-  /** Progress through Chapter 09 (reveal) specifically. */
+  /** Progress through Chapter 09 — Creator Reveal specifically. */
   reveal: number;
   /** Legacy alias of `reveal` kept for compatibility with older scene files. */
   truth: number;

@@ -8,9 +8,9 @@ import type { Milestone, SkillGroup, SocialLink } from '@/types';
 export const PROFILE = {
   name: 'Piyush Verma',
   firstName: 'Piyush',
-  role: 'The Creator',
-  disciplines: ['AI & ML Student', 'Developer', 'Future Entrepreneur'],
-  supportingLine: 'A mind driven by curiosity. A vision beyond boundaries.',
+  role: 'The Creator Behind NEXUS Infinity',
+  disciplines: ['B.Tech AI & ML Student', 'Technology Creator', 'Creator of VEYRA STUDIO'],
+  supportingLine: 'AI & ML · Data Science · Entrepreneurial ambition',
   email: 'piyush2007.dev@gmail.com',
   locationLine: 'India',
   education: {
@@ -27,18 +27,20 @@ export const PROFILE = {
   ],
   /**
    * The single photograph selected for cinematic integration (Chapter 09).
-   * The original file is untouched and is the only portrait referenced by the
-   * 2.0 experience. The other files remain archived on disk but unused.
+   * 3.0 uses the supplied cinematic poster (root `Piyush Verma.png`),
+   * converted to WebP without altering the face or composition. It is the
+   * only portrait referenced by the 3.0 experience; all other photographs
+   * remain archived on disk but unused.
    */
   photos: {
     selected: {
-      src: '/images/piyush/avatar-square.webp',
-      alt: 'Piyush Verma, close portrait in a dark suit and white shirt, looking at the camera',
-      caption: 'Piyush Verma · the selected portrait, unaltered',
-      width: 720,
-      height: 720,
+      src: '/images/piyush/piyush-verma.webp',
+      alt: 'Piyush Verma in a cinematic portrait poster, seated in a dark jacket with the NEXUS ring light behind him',
+      caption: 'Piyush Verma · selected portrait, unaltered',
+      width: 1086,
+      height: 1448,
     },
-    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
+    /** @deprecated archive only — not rendered in NEXUS INFINITY 3.0. */
     primary: {
       src: '/images/piyush/portrait-primary.webp',
       alt: 'Piyush Verma in a dark suit and white shirt, looking at the camera',
@@ -46,7 +48,7 @@ export const PROFILE = {
       width: 960,
       height: 1200,
     },
-    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
+    /** @deprecated archive only — not rendered in NEXUS INFINITY 3.0. */
     full: {
       src: '/images/piyush/portrait-full.webp',
       alt: 'Piyush Verma standing full length in a dark suit',
@@ -54,7 +56,7 @@ export const PROFILE = {
       width: 900,
       height: 1200,
     },
-    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
+    /** @deprecated archive only — not rendered in NEXUS INFINITY 3.0. */
     alt: {
       src: '/images/piyush/portrait-alt.webp',
       alt: 'Piyush Verma looking away, thoughtful, in a dark suit',
@@ -62,7 +64,7 @@ export const PROFILE = {
       width: 900,
       height: 1200,
     },
-    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
+    /** @deprecated archive only — not rendered in NEXUS INFINITY 3.0. */
     avatar: {
       src: '/images/piyush/avatar-square.webp',
       alt: 'Piyush Verma',
@@ -112,42 +114,42 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'intelligence',
     title: 'Intelligence & Data',
     note: 'Foundations built through B.Tech AI & ML coursework, self-study and practice. No production ML systems are claimed yet.',
-    accent: '#56e8ff',
+    accent: '#43D9FF',
     skills: ['Python', 'SQL', 'Machine Learning fundamentals', 'Data analysis', 'Data visualisation', 'Neural network concepts'],
   },
   {
     id: 'engineering',
     title: 'Web Engineering',
     note: 'Used to design, build and ship VEYRA STUDIO, Skillora, QERIS Technologies and this experience.',
-    accent: '#397BFF',
+    accent: '#A6E8FF',
     skills: ['TypeScript', 'React', 'Next.js (App Router)', 'Tailwind CSS', 'Three.js', 'React Three Fiber', 'GSAP', 'HTML & CSS'],
   },
   {
     id: 'platforms',
     title: 'Backend & Platforms',
     note: 'Applied in production-style projects: authentication, row-level security, data modelling and deployment.',
-    accent: '#7655d9',
+    accent: '#A6E8FF',
     skills: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'REST APIs', 'Zod validation', 'Vercel'],
   },
   {
     id: 'android',
     title: 'Android & Native',
     note: 'Evidenced by VoxAlarm: a native Kotlin application with a signed release build and 63 passing JVM tests.',
-    accent: '#a96c4c',
+    accent: '#D9B77A',
     skills: ['Kotlin', 'Jetpack Compose', 'Android SDK', 'Room', 'AlarmManager', 'TextToSpeech', 'MediaPlayer', 'Foreground services', 'Gradle'],
   },
   {
     id: 'product',
     title: 'Design & Product',
     note: 'The studio and interface craft behind the products — from brand systems to motion.',
-    accent: '#d5b27a',
+    accent: '#D9B77A',
     skills: ['UI/UX design', 'Design systems', 'Brand identity', 'Motion design', '3D interfaces', 'Technical documentation'],
   },
   {
     id: 'practice',
     title: 'Practice',
     note: 'How the work gets made, checked and shipped.',
-    accent: '#a5afbf',
+    accent: '#B8C7D8',
     skills: ['Git & GitHub', 'Testing & QA', 'Performance thinking', 'Accessibility', 'Product research', 'Problem decomposition'],
   },
 ];

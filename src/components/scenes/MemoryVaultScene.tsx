@@ -64,7 +64,7 @@ function MemoryShard({ memory, index, base }: { memory: Memory; index: number; b
       <group ref={inner}>
         <mesh geometry={geo}>
           <meshStandardMaterial
-            color="#0c1526"
+            color="#071426"
             metalness={0.9}
             roughness={0.18}
             emissive={accent}
@@ -87,7 +87,7 @@ function MemoryShard({ memory, index, base }: { memory: Memory; index: number; b
       {/* ordinal marker */}
       <mesh position={[0, 1.4, 0]} rotation={[0, 0, Math.PI / 4]}>
         <boxGeometry args={[0.12, 0.12, 0.12]} />
-        <meshBasicMaterial color="#e8f2ff" toneMapped={false} />
+        <meshBasicMaterial color="#F4F8FF" toneMapped={false} />
       </mesh>
       <group visible={false} />
     </group>
@@ -111,7 +111,7 @@ const SHARD_POSITIONS: Array<[number, number, number]> = [
 
 export function MemoryVaultScene() {
   const cfg = useQualityConfig();
-  const envTex = useMemo(() => makeGradientEnv('#243a66', '#0e1730', '#03050b'), []);
+  const envTex = useMemo(() => makeGradientEnv('#1E5F86', '#0B1E38', '#030711'), []);
   const coreRef = useRef<THREE.Group>(null);
   const shardGroup = useRef<THREE.Group>(null);
 
@@ -129,7 +129,7 @@ export function MemoryVaultScene() {
           w: 2.1 + rand() * 0.9,
           h,
           tilt: (rand() - 0.5) * 0.14,
-          accent: rand() > 0.72 ? '#d5b27a' : rand() > 0.4 ? '#7fb6ff' : '#56e8ff',
+          accent: rand() > 0.72 ? '#D9B77A' : rand() > 0.4 ? '#A6E8FF' : '#43D9FF',
           rotY: side * -0.42 + (rand() - 0.5) * 0.2,
         });
       }
@@ -164,13 +164,13 @@ export function MemoryVaultScene() {
 
   return (
     <>
-      <color attach="background" args={['#03050c']} />
-      <fog attach="fog" args={['#03050c', 22, 74]} />
+      <color attach="background" args={['#030711']} />
+      <fog attach="fog" args={['#030711', 22, 74]} />
       <primitive object={envTex} attach="environment" />
-      <ambientLight intensity={0.55} color="#3c5288" />
-      <directionalLight position={[-10, 20, 8]} intensity={1.3} color="#a9c8ff" />
-      <pointLight position={[0, 8, 0]} intensity={500} distance={48} decay={2} color="#7fb6ff" />
-      <pointLight position={[0, 4, -16]} intensity={700} distance={60} decay={2} color="#d5b27a" />
+      <ambientLight intensity={0.55} color="#43D9FF" />
+      <directionalLight position={[-10, 20, 8]} intensity={1.3} color="#F4F8FF" />
+      <pointLight position={[0, 8, 0]} intensity={500} distance={48} decay={2} color="#A6E8FF" />
+      <pointLight position={[0, 4, -16]} intensity={700} distance={60} decay={2} color="#D9B77A" />
 
       {/* archive canyon tablets */}
       {tablets.map((tb, i) => (
@@ -178,7 +178,7 @@ export function MemoryVaultScene() {
           <mesh>
             <boxGeometry args={[tb.w, tb.h, 0.16]} />
             <meshStandardMaterial
-              color="#0a1324"
+              color="#071426"
               metalness={0.75}
               roughness={0.22}
               transparent
@@ -205,12 +205,12 @@ export function MemoryVaultScene() {
       {/* floor reflection */}
       <mesh position={[0, -1.2, -10]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[80, 100]} />
-        <meshStandardMaterial color="#04070f" metalness={0.94} roughness={0.28} envMapIntensity={0.8} />
+        <meshStandardMaterial color="#030711" metalness={0.94} roughness={0.28} envMapIntensity={0.8} />
       </mesh>
       {[-3.4, 0, 3.4].map((x) => (
         <mesh key={x} position={[x, -1.18, -14]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[0.05, 70]} />
-          <meshBasicMaterial color="#56e8ff" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial color="#43D9FF" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       ))}
 
@@ -226,35 +226,35 @@ export function MemoryVaultScene() {
         <group ref={coreRef}>
           <mesh>
             <torusGeometry args={[4.6, 0.12, 10, 96]} />
-            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.24} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.3} />
+            <meshStandardMaterial color="#D9B77A" metalness={1} roughness={0.24} emissive="#8A6A3F" emissiveIntensity={0.6} envMapIntensity={1.3} />
           </mesh>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <torusGeometry args={[3.6, 0.07, 8, 96]} />
-            <meshBasicMaterial color="#7fb6ff" toneMapped={false} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#A6E8FF" toneMapped={false} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
-        <Glow scale={[20, 20]} color="#3f6fd8" opacity={0.5} />
-        <Glow scale={[8, 8]} color="#ffe6c2" opacity={0.85} />
+        <Glow scale={[20, 20]} color="#43D9FF" opacity={0.5} />
+        <Glow scale={[8, 8]} color="#F4E4C4" opacity={0.85} />
         <mesh>
           <sphereGeometry args={[0.85, 24, 24]} />
-          <meshBasicMaterial color="#fff4e2" toneMapped={false} />
+          <meshBasicMaterial color="#F4E4C4" toneMapped={false} />
         </mesh>
-        <TickRing radius={6.2} count={60} length={0.32} width={0.04} color="#9fc8ff" opacity={0.4} longEvery={5} />
-        <EnergyRing inner={7.4} outer={7.56} color="#d5b27a" colorB="#ffffff" opacity={0.45} speed={0.07} arcs={2} />
+        <TickRing radius={6.2} count={60} length={0.32} width={0.04} color="#F4F8FF" opacity={0.4} longEvery={5} />
+        <EnergyRing inner={7.4} outer={7.56} color="#D9B77A" colorB="#F4F8FF" opacity={0.45} speed={0.07} arcs={2} />
       </group>
 
       <DustField
         count={Math.round(640 * cfg.density)}
         spread={[22, 16, 44]}
         shape="box"
-        color="#6f9cff"
-        colorB="#ffe2b8"
+        color="#A6E8FF"
+        colorB="#F4E4C4"
         size={4.8}
         opacity={0.55}
         speed={0.5}
         seed={61}
       />
-      <Glow position={[0, -1.1, -8]} scale={[60, 20]} color="#1c3f8a" opacity={0.32} />
+      <Glow position={[0, -1.1, -8]} scale={[60, 20]} color="#1E5F86" opacity={0.32} />
     </>
   );
 }

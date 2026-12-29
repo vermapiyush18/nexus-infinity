@@ -19,7 +19,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Fuel', value: 'Curiosity' },
       { label: 'Direction', value: 'Artificial Intelligence & Machine Learning' },
     ],
-    accent: '#d5b27a',
+    accent: '#D9B77A',
     glyph: 'spark',
   },
   {
@@ -37,7 +37,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Institution', value: 'JCDM College of Engineering, Sirsa' },
       { label: 'Status', value: 'Undergraduate' },
     ],
-    accent: '#56e8ff',
+    accent: '#43D9FF',
     glyph: 'path',
   },
   {
@@ -54,7 +54,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Focus', value: 'Machine Learning · Neural Networks' },
       { label: 'Stage', value: 'Foundations in progress' },
     ],
-    accent: '#397bff',
+    accent: '#A6E8FF',
     glyph: 'neural',
   },
   {
@@ -71,7 +71,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Tools', value: 'Python · SQL' },
       { label: 'Interest', value: 'Data Science & Analytics' },
     ],
-    accent: '#56e8ff',
+    accent: '#43D9FF',
     glyph: 'data',
   },
   {
@@ -88,7 +88,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Web', value: 'Next.js · React · TypeScript · Supabase' },
       { label: 'Native', value: 'Kotlin · Jetpack Compose' },
     ],
-    accent: '#397BFF',
+    accent: '#A6E8FF',
     glyph: 'code',
   },
   {
@@ -106,7 +106,7 @@ export const MEMORIES: Memory[] = [
       { label: 'With', value: 'Jashan' },
       { label: 'Status', value: 'Live' },
     ],
-    accent: '#56e8ff',
+    accent: '#43D9FF',
     glyph: 'studio',
   },
   {
@@ -124,7 +124,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Build', value: 'v1.0 release APK signed' },
       { label: 'Tests', value: '63 JVM tests passing' },
     ],
-    accent: '#7655d9',
+    accent: '#A6E8FF',
     glyph: 'device',
   },
   {
@@ -141,7 +141,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Driven by', value: 'Curiosity' },
       { label: 'Building toward', value: 'AI · Data · Products · Studio' },
     ],
-    accent: '#d5b27a',
+    accent: '#D9B77A',
     glyph: 'compass',
   },
 ];

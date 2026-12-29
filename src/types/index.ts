@@ -8,7 +8,9 @@ export type DomainId =
   | 'creation';
 
 export type SceneId =
+  /** @deprecated 2.0 alias retained for legacy scene helpers. */
   | 'first-contact'
+  | 'signal'
   | 'birth'
   | 'void'
   | 'intelligence'
@@ -17,6 +19,7 @@ export type SceneId =
   | 'vault'
   | 'forge'
   | 'future'
+  | 'truth'
   | 'revelation'
   | 'connection';
 

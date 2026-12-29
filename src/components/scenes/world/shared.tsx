@@ -39,7 +39,7 @@ export function PulseLight({
 /** A quiet observatory dais shared by several stations. */
 export function StationDais({
   radius = 8,
-  color = '#56E8FF',
+  color = '#43D9FF',
   y = 0,
   ticks = 56,
 }: {
@@ -52,11 +52,11 @@ export function StationDais({
     <group position={[0, y, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 0]}>
         <circleGeometry args={[radius * 0.78, 64]} />
-        <meshStandardMaterial color="#060a13" metalness={0.85} roughness={0.36} />
+        <meshStandardMaterial color="#030711" metalness={0.85} roughness={0.36} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
         <ringGeometry args={[radius * 0.78, radius * 0.94, 96]} />
-        <meshStandardMaterial color="#172238" metalness={0.95} roughness={0.28} />
+        <meshStandardMaterial color="#0B1E38" metalness={0.95} roughness={0.28} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.045, 0]}>
         <ringGeometry args={[radius * 0.94, radius, 96]} />
@@ -77,7 +77,7 @@ export function StationDais({
         inner={radius * 0.78}
         outer={radius * 0.86}
         color={color}
-        colorB="#F2F4F8"
+        colorB="#F4F8FF"
         opacity={0.55}
         speed={0.05}
         arcs={2}
@@ -94,7 +94,7 @@ export function StationDais({
 export function ShardSwarm({
   count = 26,
   spread = 10,
-  color = '#56E8FF',
+  color = '#43D9FF',
   seed = 3,
   size = 1,
   opacity = 0.85,
@@ -117,7 +117,7 @@ export function ShardSwarm({
   const mat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#0b1626',
+        color: '#071426',
         emissive: new THREE.Color(color),
         emissiveIntensity: 1.15,
         metalness: 0.7,

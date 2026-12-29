@@ -11,10 +11,10 @@ import { EnergyRing, Glow, SignalWaves, TickRing, VolumetricBeam } from '../shar
 import { PulseLight, StationDais, chapterProgress } from './shared';
 
 const MODES = [
-  { a: '#397BFF', b: '#56E8FF', hot: '#F2F4F8', crown: 0.24, pulse: 0.7 },
-  { a: '#7655D9', b: '#397BFF', hot: '#F2F4F8', crown: 0.38, pulse: 0.95 },
-  { a: '#A96C4C', b: '#D5B27A', hot: '#F2F4F8', crown: 0.52, pulse: 1.15 },
-  { a: '#56E8FF', b: '#F2F4F8', hot: '#D5B27A', crown: 0.7, pulse: 1.35 },
+  { a: '#A6E8FF', b: '#43D9FF', hot: '#F4F8FF', crown: 0.24, pulse: 0.7 },
+  { a: '#A6E8FF', b: '#A6E8FF', hot: '#F4F8FF', crown: 0.38, pulse: 0.95 },
+  { a: '#D9B77A', b: '#D9B77A', hot: '#F4F8FF', crown: 0.52, pulse: 1.15 },
+  { a: '#43D9FF', b: '#F4F8FF', hot: '#D9B77A', crown: 0.7, pulse: 1.35 },
 ];
 
 /**
@@ -42,9 +42,9 @@ export function StationIntelligence() {
     () => ({
       uTime: { value: 0 },
       uPower: { value: 1 },
-      uColorA: { value: new THREE.Color('#397BFF') },
-      uColorB: { value: new THREE.Color('#56E8FF') },
-      uColorHot: { value: new THREE.Color('#F2F4F8') },
+      uColorA: { value: new THREE.Color('#A6E8FF') },
+      uColorB: { value: new THREE.Color('#43D9FF') },
+      uColorHot: { value: new THREE.Color('#F4F8FF') },
     }),
     [],
   );
@@ -89,15 +89,15 @@ export function StationIntelligence() {
 
   return (
     <group>
-      <Glow position={[0, 3.4, -10]} scale={[38, 38]} color="#397BFF" opacity={0.14} />
-      <Glow position={[0, 3.4, -8]} scale={[24, 24]} color="#56E8FF" opacity={0.12} />
+      <Glow position={[0, 3.4, -10]} scale={[38, 38]} color="#A6E8FF" opacity={0.14} />
+      <Glow position={[0, 3.4, -8]} scale={[24, 24]} color="#43D9FF" opacity={0.12} />
 
-      <StationDais radius={9.6} color="#56E8FF" y={-0.2} ticks={64} />
-      <TickRing radius={11.4} count={72} length={0.42} width={0.05} color="#D5B27A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 0]} longEvery={6} />
+      <StationDais radius={9.6} color="#43D9FF" y={-0.2} ticks={64} />
+      <TickRing radius={11.4} count={72} length={0.42} width={0.05} color="#D9B77A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 0]} longEvery={6} />
 
       {/* two vertical data conduits root the cortex into the dais */}
-      <VolumetricBeam position={[-4.6, 6.2, -1.5]} args={[0.1, 0.5, 12.4]} color="#56E8FF" opacity={0.18} mode={1} />
-      <VolumetricBeam position={[4.6, 6.2, -1.5]} args={[0.1, 0.5, 12.4]} color="#7655D9" opacity={0.2} mode={1} />
+      <VolumetricBeam position={[-4.6, 6.2, -1.5]} args={[0.1, 0.5, 12.4]} color="#43D9FF" opacity={0.18} mode={1} />
+      <VolumetricBeam position={[4.6, 6.2, -1.5]} args={[0.1, 0.5, 12.4]} color="#A6E8FF" opacity={0.2} mode={1} />
 
       <group ref={group} position={[0, 3.3, 0]}>
         <group scale={1.06}>
@@ -111,22 +111,22 @@ export function StationIntelligence() {
               toneMapped={false}
             />
           </mesh>
-          <EnergyRing inner={2.35} outer={2.62} color="#56E8FF" colorB="#F2F4F8" opacity={0.72} speed={0.14} arcs={3} base={0.12} segments={96} />
-          <EnergyRing rotation={[0.9, 0.2, 0.4]} inner={3.0} outer={3.16} color="#D5B27A" colorB="#56E8FF" opacity={0.46} speed={-0.09} arcs={4} base={0.08} segments={96} />
+          <EnergyRing inner={2.35} outer={2.62} color="#43D9FF" colorB="#F4F8FF" opacity={0.72} speed={0.14} arcs={3} base={0.12} segments={96} />
+          <EnergyRing rotation={[0.9, 0.2, 0.4]} inner={3.0} outer={3.16} color="#D9B77A" colorB="#43D9FF" opacity={0.46} speed={-0.09} arcs={4} base={0.08} segments={96} />
         </group>
-        <Glow scale={[11, 11]} color="#56E8FF" opacity={0.24} />
-        <Glow scale={[5.5, 5.5]} color="#F2F4F8" opacity={0.34} />
+        <Glow scale={[11, 11]} color="#43D9FF" opacity={0.24} />
+        <Glow scale={[5.5, 5.5]} color="#F4F8FF" opacity={0.34} />
       </group>
 
       {/* outward pulse rings — stronger at the Inference concept */}
-      <SignalWaves position={[0, 3.3, 0]} rotation={[0, 0, 0]} size={13} color="#56E8FF" rings={2.4} speed={0.14} opacity={0.2} thickness={0.03} />
+      <SignalWaves position={[0, 3.3, 0]} rotation={[0, 0, 0]} size={13} color="#43D9FF" rings={2.4} speed={0.14} opacity={0.2} thickness={0.03} />
 
-      <DustField count={560} spread={[16, 11, 14]} shape="sphere" color="#56E8FF" colorB="#7655D9" size={3.8} opacity={0.44} speed={0.42} seed={61} twinkle={0.9} />
-      <DustField count={280} spread={[22, 14, 18]} shape="box" color="#F2F4F8" colorB="#397BFF" size={2.4} opacity={0.34} speed={0.3} seed={67} />
+      <DustField count={560} spread={[16, 11, 14]} shape="sphere" color="#43D9FF" colorB="#A6E8FF" size={3.8} opacity={0.44} speed={0.42} seed={61} twinkle={0.9} />
+      <DustField count={280} spread={[22, 14, 18]} shape="box" color="#F4F8FF" colorB="#A6E8FF" size={2.4} opacity={0.34} speed={0.3} seed={67} />
 
-      <PulseLight position={[0, 3.4, 3.8]} color="#56E8FF" intensity={46} distance={38} speed={0.75} />
-      <PulseLight position={[-7, 4.5, 2]} color="#397BFF" intensity={26} distance={30} speed={0.5} min={0.45} />
-      <PulseLight position={[7, 5, -2]} color="#D5B27A" intensity={20} distance={28} speed={0.35} min={0.4} />
+      <PulseLight position={[0, 3.4, 3.8]} color="#43D9FF" intensity={46} distance={38} speed={0.75} />
+      <PulseLight position={[-7, 4.5, 2]} color="#A6E8FF" intensity={26} distance={30} speed={0.5} min={0.45} />
+      <PulseLight position={[7, 5, -2]} color="#D9B77A" intensity={20} distance={28} speed={0.35} min={0.4} />
     </group>
   );
 }

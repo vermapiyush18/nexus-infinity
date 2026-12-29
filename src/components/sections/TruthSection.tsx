@@ -1,175 +1,85 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import clsx from 'clsx';
-import { REVELATION } from '@/data/story';
+import { CHAPTERS } from '@/data/story';
 import { useChapterStage } from '@/hooks/useChapterStage';
 import { useExperience } from '@/lib/store';
-import { Insignia } from '@/components/identity/Insignia';
-import { HumanProfile } from './HumanProfile';
+import { IconArrowRight } from '@/components/ui/Icons';
 
-const B = REVELATION.beats;
+const chapter = CHAPTERS[8];
 
-/**
- * Stage thresholds for the DOM half of the Chapter 09 Creator Reveal. Each
- * stage index equals the number of thresholds passed:
- *  1–4  pre-reveal lines             5  "IDENTITY CONFIRMED"
- *  6    name letters begin lock      7  role
- *  8    disciplines                  9  tagline
- * 10    profile layer opens         11–13 closing lines
- */
-const THRESHOLDS = [
-  B.line1,
-  B.line2,
-  B.line3,
-  B.line4,
-  B.monogramStart,
-  B.nameStart,
-  B.nameLock,
-  B.nameSub,
-  B.nameTagline,
-  B.profileStart,
-  REVELATION.postLines[0].at,
-  REVELATION.postLines[1].at,
-  REVELATION.postLines[2].at,
+/** Convergence status thresholds for the five gathered structures. */
+const CONVERGENCE = [
+  { id: 'engine', label: 'Engine', detail: 'The turning megastructure', at: 0.16 },
+  { id: 'core', label: 'Core', detail: 'The awakened neural cage', at: 0.3 },
+  { id: 'domains', label: 'Domains', detail: 'The seven gateways', at: 0.44 },
+  { id: 'archive', label: 'Archive', detail: 'The Memory Vault', at: 0.58 },
+  { id: 'forge', label: 'Forge', detail: "The Creator's Forge", at: 0.72 },
 ];
 
-const NAME_ROWS = [REVELATION.nameLine1, REVELATION.nameLine2];
-const CHAR_DELAY_MS = 55;
+const METER_THRESHOLDS = CONVERGENCE.map((item) => item.at);
+const CLOSING_THRESHOLD = 0.84;
 
 /**
- * Chapter 09 — CREATOR REVEAL. The DOM half of the identity choreography.
- *
- * Non-negotiable gating: the creator's name does not exist anywhere in the
- * rendered DOM until scroll progress crosses `beats.nameStart` (0.64), at
- * which point the 3D Meridian Seal has crested and the letters lock into
- * place. The full profile mounts only after `beats.profileStart` (0.84) and
- * sits in its own scrollable layer with a path onward to Chapter 10.
+ * Chapter 08 — THE TRUTH. The convergence chapter. Every earlier station is
+ * gathered into one lens; the copy asks who has been witnessing the journey,
+ * without naming or showing the creator. The DOM half of the 3D convergence
+ * is a live meter that follows the same scroll progress as StationTruth.
  */
 export function TruthSection() {
-  const stage = useChapterStage('reveal', THRESHOLDS);
+  const stage = useChapterStage('truth', METER_THRESHOLDS);
+  const closingStage = useChapterStage('truth', [CLOSING_THRESHOLD]);
   const goToChapter = useExperience((s) => s.goToChapter);
-  const showName = stage >= 6;
-  const [armed, setArmed] = useState(false);
-
-  useEffect(() => {
-    if (!showName) {
-      setArmed(false);
-      return;
-    }
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => setArmed(true));
-    });
-    return () => {
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
-  }, [showName]);
-
-  const preIndex = stage >= 1 && stage <= 4 ? stage - 1 : -1;
-  const preLine = preIndex >= 0 ? REVELATION.preLines[preIndex] : null;
-  const monogramLabelOn = stage === 5;
-  const chapterMarkOn = stage >= 1 && stage <= 4;
-  const nameRoleOn = stage >= 7;
-  const nameDiscOn = stage >= 8;
-  const nameTaglineOn = stage >= 9;
-  const profileOn = stage >= 10;
-  const postCount = Math.max(0, Math.min(REVELATION.postLines.length, stage - 10));
-
-  let letterCursor = 0;
+  const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
 
   return (
-    <>
-      <div className="truth-overlay">
-        <div className={clsx('truth-chapter-mark', chapterMarkOn && 'is-on')}>CHAPTER 09 · CREATOR REVEAL</div>
+    <div className="chapter-copy v2-copy truth-copy" style={accent}>
+      <div style={{ maxWidth: '36rem' }}>
+        <p className="eyebrow" style={{ color: chapter.accent[0] }}>
+          CHAPTER {chapter.number} · CONVERGENCE
+        </p>
+        <h2 className="chapter-heading">
+          The <span className="accent">Truth</span>
+        </h2>
+        <p className="chapter-lede">
+          Every station was a question. Every answer pointed to the next. The engine, the mind, the memory, the forge
+          and the seven domains were never separate — watch them gather into one lens.
+        </p>
+      </div>
 
-        <div className={clsx('truth-line', !preLine && 'is-hidden')} aria-live="polite">
-          {preLine ? preLine.text : '\u00A0'}
+      <div className="convergence-meter" aria-label="Convergence status">
+        <div className="convergence-head">
+          <span className="mono-label">CONVERGENCE</span>
+          <span className="mono-label convergence-count">{Math.min(stage, CONVERGENCE.length)} / {CONVERGENCE.length} GATHERED</span>
         </div>
-
-        <div className={clsx('truth-monogram-label', monogramLabelOn && 'is-on')}>{REVELATION.monogramLabel}</div>
-
-        {showName ? (
-          <div
-            className="truth-name"
-            role="heading"
-            aria-level={2}
-            aria-label={`${REVELATION.nameLine1} ${REVELATION.nameLine2}`}
-          >
-            {NAME_ROWS.map((row, rowIndex) => (
-              <div className="name-row" key={rowIndex} aria-hidden="true">
-                {row.split('').map((letter, j) => {
-                  const delay = letterCursor * CHAR_DELAY_MS;
-                  letterCursor += 1;
-                  return (
-                    <span
-                      key={`${rowIndex}-${j}`}
-                      className={clsx('name-letter', armed && 'is-locked')}
-                      style={{ '--char-delay': `${delay}ms` } as CSSProperties}
-                    >
-                      {letter}
-                    </span>
-                  );
-                })}
-              </div>
-            ))}
-
-            <div className={clsx('name-role', nameRoleOn && 'is-on')}>{REVELATION.role}</div>
-            <div className={clsx('name-disciplines', nameDiscOn && 'is-on')}>{REVELATION.disciplines}</div>
-            <div className={clsx('name-tagline', nameTaglineOn && 'is-on')}>{REVELATION.supportingLine}</div>
-          </div>
-        ) : null}
-
-        <div className="truth-post" aria-live="polite">
-          {REVELATION.postLines.map((line, index) => (
-            <p
-              key={line.text}
-              className={clsx(index < postCount && 'is-on', index === REVELATION.postLines.length - 1 && 'is-last')}
-            >
-              {line.text}
-            </p>
-          ))}
+        <ul className="convergence-list">
+          {CONVERGENCE.map((item, index) => {
+            const gathered = index < stage;
+            return (
+              <li key={item.id} className={clsx('convergence-item', gathered && 'is-gathered')}>
+                <span className="convergence-dot" aria-hidden="true" />
+                <span className="convergence-text">
+                  <strong>{item.label}</strong>
+                  <small>{item.detail}</small>
+                </span>
+                <span className="convergence-state">{gathered ? 'GATHERED' : 'DRIFTING'}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="convergence-bar" aria-hidden="true">
+          <span style={{ width: `${(Math.min(stage, CONVERGENCE.length) / CONVERGENCE.length) * 100}%` }} />
         </div>
       </div>
 
-      {profileOn ? (
-        <div className="reveal-profile-layer" aria-label="Piyush Verma — profile after the Creator Reveal">
-          <div className="reveal-profile-scroll">
-            <div className="reveal-profile-badge">
-              <span className="reveal-profile-badge-id">
-                <Insignia size={22} variant="final" />
-                CHAPTER 09 · THE CREATOR REVEALED
-              </span>
-              <button
-                type="button"
-                className="reveal-profile-continue"
-                onClick={() => goToChapter(9)}
-              >
-                Continue to Next Connection
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-
-            <div className="reveal-profile-post" aria-live="polite">
-              {REVELATION.postLines.map((line, index) => (
-                <p
-                  key={line.text}
-                  className={clsx(
-                    'reveal-profile-post-line',
-                    index < postCount && 'is-on',
-                    index === REVELATION.postLines.length - 1 && 'is-last',
-                  )}
-                >
-                  {line.text}
-                </p>
-              ))}
-            </div>
-
-            <HumanProfile />
-          </div>
-        </div>
-      ) : null}
-    </>
+      <div className={clsx('truth-closing', closingStage >= 1 && 'is-on')}>
+        <p>One question remains. The universe is about to answer it.</p>
+        <button type="button" className="btn btn-primary truth-cta" disabled={closingStage < 1} onClick={() => goToChapter(9)}>
+          Descend to the Creator Reveal
+          <IconArrowRight size={13} />
+        </button>
+      </div>
+    </div>
   );
 }

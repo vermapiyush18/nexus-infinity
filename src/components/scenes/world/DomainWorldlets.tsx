@@ -63,8 +63,8 @@ function IntelligenceWorldlet() {
       uTime: { value: 0 },
       uPower: { value: 1 },
       uColorA: { value: new THREE.Color(domain.primary) },
-      uColorB: { value: new THREE.Color('#56E8FF') },
-      uColorHot: { value: new THREE.Color('#F2F4F8') },
+      uColorB: { value: new THREE.Color('#43D9FF') },
+      uColorHot: { value: new THREE.Color('#F4F8FF') },
     }),
     [domain.primary],
   );
@@ -80,25 +80,25 @@ function IntelligenceWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#397BFF" colorB="#56E8FF" />
+      <WorldAura color="#A6E8FF" colorB="#43D9FF" />
       <StationDais radius={8.6} color={domain.primary} y={-4.4} ticks={56} />
       <group position={[0, 2.6, 0]}>
         <mesh ref={lattice}>
           <icosahedronGeometry args={[5.6, 3]} />
-          <meshBasicMaterial color="#56E8FF" wireframe transparent opacity={0.22} toneMapped={false} />
+          <meshBasicMaterial color="#43D9FF" wireframe transparent opacity={0.22} toneMapped={false} />
         </mesh>
         <mesh ref={core}>
           <sphereGeometry args={[1.8, 48, 48]} />
           <shaderMaterial vertexShader={PLASMA_VERTEX} fragmentShader={PLASMA_FRAGMENT} uniforms={uniforms} toneMapped={false} />
         </mesh>
-        <Glow scale={[15, 15]} color="#56E8FF" opacity={0.3} />
-        <EnergyRing inner={3.5} outer={3.8} color="#56E8FF" colorB="#F2F4F8" opacity={0.62} speed={0.1} arcs={4} base={0.12} segments={128} />
-        <EnergyRing rotation={[1.1, 0.3, 0.2]} inner={6.6} outer={6.86} color="#397BFF" colorB="#56E8FF" opacity={0.5} speed={-0.06} arcs={3} base={0.1} segments={128} />
+        <Glow scale={[15, 15]} color="#43D9FF" opacity={0.3} />
+        <EnergyRing inner={3.5} outer={3.8} color="#43D9FF" colorB="#F4F8FF" opacity={0.62} speed={0.1} arcs={4} base={0.12} segments={128} />
+        <EnergyRing rotation={[1.1, 0.3, 0.2]} inner={6.6} outer={6.86} color="#A6E8FF" colorB="#43D9FF" opacity={0.5} speed={-0.06} arcs={3} base={0.1} segments={128} />
         <WorldGate position={[0, 0, -7]} scale={1.05} primary={domain.primary} secondary={domain.secondary} />
       </group>
-      <DustField count={560} spread={[16, 12, 14]} shape="sphere" color="#56E8FF" colorB="#397BFF" size={4.2} opacity={0.52} speed={0.5} seed={101} twinkle={0.9} />
-      <PulseLight position={[0, 3, 5]} color="#56E8FF" intensity={42} distance={36} speed={0.7} />
-      <pointLight position={[-8, 4, -2]} color="#397BFF" intensity={26} distance={30} decay={2} />
+      <DustField count={560} spread={[16, 12, 14]} shape="sphere" color="#43D9FF" colorB="#A6E8FF" size={4.2} opacity={0.52} speed={0.5} seed={101} twinkle={0.9} />
+      <PulseLight position={[0, 3, 5]} color="#43D9FF" intensity={42} distance={36} speed={0.7} />
+      <pointLight position={[-8, 4, -2]} color="#A6E8FF" intensity={26} distance={30} decay={2} />
     </group>
   );
 }
@@ -144,13 +144,13 @@ function DataWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#397BFF" colorB="#56E8FF" />
+      <WorldAura color="#A6E8FF" colorB="#43D9FF" />
       <group position={[0, 2.4, 0]}>
         <instancedMesh ref={bars} args={[undefined, undefined, items.length]}>
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial
-            color="#101B31"
-            emissive="#397BFF"
+            color="#0B1E38"
+            emissive="#A6E8FF"
             emissiveIntensity={1.2}
             metalness={0.7}
             roughness={0.25}
@@ -160,16 +160,16 @@ function DataWorldlet() {
         {/* ocean surface */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.15, 0]}>
           <ringGeometry args={[1, 16, 72, 8]} />
-          <meshStandardMaterial color="#061222" metalness={0.92} roughness={0.18} emissive="#0a2e57" emissiveIntensity={0.35} />
+          <meshStandardMaterial color="#071426" metalness={0.92} roughness={0.18} emissive="#0B1E38" emissiveIntensity={0.35} />
         </mesh>
-        <EnergyRing position={[0, -3.05, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={5.2} outer={5.7} color="#56E8FF" colorB="#F2F4F8" opacity={0.62} speed={0.08} arcs={3} base={0.1} segments={160} />
-        <EnergyRing position={[0, -3.02, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={9.8} outer={10.4} color="#397BFF" colorB="#56E8FF" opacity={0.48} speed={-0.05} arcs={4} base={0.08} segments={160} />
-        <TickRing radius={13.8} count={80} length={0.5} width={0.05} color="#D5B27A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.0, 0]} longEvery={8} />
+        <EnergyRing position={[0, -3.05, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={5.2} outer={5.7} color="#43D9FF" colorB="#F4F8FF" opacity={0.62} speed={0.08} arcs={3} base={0.1} segments={160} />
+        <EnergyRing position={[0, -3.02, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={9.8} outer={10.4} color="#A6E8FF" colorB="#43D9FF" opacity={0.48} speed={-0.05} arcs={4} base={0.08} segments={160} />
+        <TickRing radius={13.8} count={80} length={0.5} width={0.05} color="#D9B77A" opacity={0.3} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.0, 0]} longEvery={8} />
         <WorldGate position={[0, 1.2, -9.5]} scale={1.0} primary={domain.primary} secondary={domain.secondary} />
       </group>
-      <DustField count={460} spread={[18, 4, 16]} shape="box" color="#397BFF" colorB="#56E8FF" size={4} opacity={0.44} speed={0.55} seed={103} twinkle={0.8} />
-      <PulseLight position={[0, 3, 5]} color="#397BFF" intensity={38} distance={36} speed={0.5} />
-      <pointLight position={[8, 2, -4]} color="#56E8FF" intensity={24} distance={30} decay={2} />
+      <DustField count={460} spread={[18, 4, 16]} shape="box" color="#A6E8FF" colorB="#43D9FF" size={4} opacity={0.44} speed={0.55} seed={103} twinkle={0.8} />
+      <PulseLight position={[0, 3, 5]} color="#A6E8FF" intensity={38} distance={36} speed={0.5} />
+      <pointLight position={[8, 2, -4]} color="#43D9FF" intensity={24} distance={30} decay={2} />
     </group>
   );
 }
@@ -206,25 +206,25 @@ function MachineWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#D5B27A" colorB="#A96C4C" />
+      <WorldAura color="#D9B77A" colorB="#D9B77A" />
       <group position={[0, 2.6, 1]}>
         <mesh ref={gearA} geometry={geo.large}>
-          <meshStandardMaterial color="#D5B27A" metalness={0.97} roughness={0.22} emissive="#3b2408" emissiveIntensity={0.4} />
+          <meshStandardMaterial color="#D9B77A" metalness={0.97} roughness={0.22} emissive="#3B2D1A" emissiveIntensity={0.4} />
         </mesh>
         <mesh ref={gearB} geometry={geo.medium} position={[5.3, 2.9, 0.4]}>
-          <meshStandardMaterial color="#A96C4C" metalness={0.95} roughness={0.28} emissive="#2a0d03" emissiveIntensity={0.45} />
+          <meshStandardMaterial color="#D9B77A" metalness={0.95} roughness={0.28} emissive="#3B2D1A" emissiveIntensity={0.45} />
         </mesh>
         <mesh ref={gearC} geometry={geo.small} position={[-3.9, 3.4, 0.8]}>
-          <meshStandardMaterial color="#56E8FF" metalness={0.6} roughness={0.24} emissive="#397BFF" emissiveIntensity={1.4} />
+          <meshStandardMaterial color="#43D9FF" metalness={0.6} roughness={0.24} emissive="#A6E8FF" emissiveIntensity={1.4} />
         </mesh>
-        <EnergyRing inner={5.6} outer={5.88} color="#D5B27A" colorB="#56E8FF" opacity={0.56} speed={0.07} arcs={3} base={0.12} segments={128} />
-        <EnergyRing rotation={[0.7, 0.2, 0.1]} inner={7.4} outer={7.58} color="#A96C4C" colorB="#D5B27A" opacity={0.4} speed={-0.04} arcs={4} base={0.08} segments={128} />
+        <EnergyRing inner={5.6} outer={5.88} color="#D9B77A" colorB="#43D9FF" opacity={0.56} speed={0.07} arcs={3} base={0.12} segments={128} />
+        <EnergyRing rotation={[0.7, 0.2, 0.1]} inner={7.4} outer={7.58} color="#D9B77A" colorB="#D9B77A" opacity={0.4} speed={-0.04} arcs={4} base={0.08} segments={128} />
         <WorldGate position={[0, -0.4, -9]} scale={1.08} primary={domain.primary} secondary={domain.secondary} />
       </group>
-      <StationDais radius={9.4} color="#D5B27A" y={-4.3} ticks={64} />
-      <DustField count={380} spread={[18, 10, 14]} shape="box" color="#D5B27A" colorB="#A96C4C" size={3.4} opacity={0.42} speed={0.35} seed={107} twinkle={0.7} />
-      <PulseLight position={[0, 3, 5]} color="#D5B27A" intensity={42} distance={36} speed={0.45} />
-      <pointLight position={[7, 4, -2]} color="#56E8FF" intensity={26} distance={28} decay={2} />
+      <StationDais radius={9.4} color="#D9B77A" y={-4.3} ticks={64} />
+      <DustField count={380} spread={[18, 10, 14]} shape="box" color="#D9B77A" colorB="#D9B77A" size={3.4} opacity={0.42} speed={0.35} seed={107} twinkle={0.7} />
+      <PulseLight position={[0, 3, 5]} color="#D9B77A" intensity={42} distance={36} speed={0.45} />
+      <pointLight position={[7, 4, -2]} color="#43D9FF" intensity={26} distance={28} decay={2} />
     </group>
   );
 }
@@ -250,17 +250,17 @@ function CosmicWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#7655D9" colorB="#397BFF" />
+      <WorldAura color="#A6E8FF" colorB="#A6E8FF" />
       <group ref={planet} position={[0, 2.8, 0]}>
         <mesh>
           <sphereGeometry args={[4.4, 64, 64]} />
-          <meshStandardMaterial color="#101B31" metalness={0.25} roughness={0.55} emissive="#7655D9" emissiveIntensity={0.32} />
+          <meshStandardMaterial color="#0B1E38" metalness={0.25} roughness={0.55} emissive="#A6E8FF" emissiveIntensity={0.32} />
         </mesh>
         <mesh rotation={[1.28, 0.22, 0.3]}>
           <ringGeometry args={[6.0, 9.4, 96, 6]} />
           <meshStandardMaterial
-            color="#D5B27A"
-            emissive="#D5B27A"
+            color="#D9B77A"
+            emissive="#D9B77A"
             emissiveIntensity={0.55}
             metalness={0.6}
             roughness={0.35}
@@ -271,29 +271,29 @@ function CosmicWorldlet() {
         </mesh>
         <mesh rotation={[1.34, 0.22, 0.3]}>
           <ringGeometry args={[9.9, 10.2, 96]} />
-          <meshBasicMaterial color="#56E8FF" side={THREE.DoubleSide} transparent opacity={0.5} toneMapped={false} />
+          <meshBasicMaterial color="#43D9FF" side={THREE.DoubleSide} transparent opacity={0.5} toneMapped={false} />
         </mesh>
         <mesh rotation={[1.22, 0.22, 0.3]}>
           <ringGeometry args={[5.2, 5.5, 96]} />
-          <meshBasicMaterial color="#D5B27A" side={THREE.DoubleSide} transparent opacity={0.36} toneMapped={false} />
+          <meshBasicMaterial color="#D9B77A" side={THREE.DoubleSide} transparent opacity={0.36} toneMapped={false} />
         </mesh>
-        <Glow scale={[17, 17]} color="#7655D9" opacity={0.28} />
+        <Glow scale={[17, 17]} color="#A6E8FF" opacity={0.28} />
       </group>
       <mesh ref={moonA}>
         <sphereGeometry args={[0.75, 24, 24]} />
-        <meshStandardMaterial color="#A5AFBF" metalness={0.4} roughness={0.6} emissive="#397BFF" emissiveIntensity={0.3} />
+        <meshStandardMaterial color="#B8C7D8" metalness={0.4} roughness={0.6} emissive="#A6E8FF" emissiveIntensity={0.3} />
       </mesh>
       <mesh ref={moonB}>
         <sphereGeometry args={[0.5, 20, 20]} />
-        <meshStandardMaterial color="#D5B27A" metalness={0.45} roughness={0.55} emissive="#A96C4C" emissiveIntensity={0.35} />
+        <meshStandardMaterial color="#D9B77A" metalness={0.45} roughness={0.55} emissive="#D9B77A" emissiveIntensity={0.35} />
       </mesh>
-      <EnergyRing rotation={[1.24, 0.24, 0.28]} position={[0, 2.8, 0]} inner={1.2} outer={1.6} color="#56E8FF" colorB="#F2F4F8" opacity={0.08} speed={0.04} arcs={2} base={0.04} segments={96} />
+      <EnergyRing rotation={[1.24, 0.24, 0.28]} position={[0, 2.8, 0]} inner={1.2} outer={1.6} color="#43D9FF" colorB="#F4F8FF" opacity={0.08} speed={0.04} arcs={2} base={0.04} segments={96} />
       <group position={[0, 0, -12]}>
         <WorldGate position={[0, 4.4, 0]} scale={0.8} primary={domain.primary} secondary={domain.secondary} />
       </group>
-      <DustField count={700} spread={[24, 16, 22]} shape="sphere" color="#D5B27A" colorB="#7655D9" size={3.6} opacity={0.5} speed={0.3} seed={109} twinkle={0.9} />
-      <PulseLight position={[-8, 6, 6]} color="#D5B27A" intensity={46} distance={44} speed={0.4} />
-      <pointLight position={[8, 3, -5]} color="#7655D9" intensity={32} distance={36} decay={2} />
+      <DustField count={700} spread={[24, 16, 22]} shape="sphere" color="#D9B77A" colorB="#A6E8FF" size={3.6} opacity={0.5} speed={0.3} seed={109} twinkle={0.9} />
+      <PulseLight position={[-8, 6, 6]} color="#D9B77A" intensity={46} distance={44} speed={0.4} />
+      <pointLight position={[8, 3, -5]} color="#A6E8FF" intensity={32} distance={36} decay={2} />
     </group>
   );
 }
@@ -329,35 +329,35 @@ function DigitalWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#397BFF" colorB="#56E8FF" />
+      <WorldAura color="#A6E8FF" colorB="#43D9FF" />
       <group position={[0, -3.6, 0]}>
         {/* mirror floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[17, 72]} />
-          <meshStandardMaterial color="#050A14" metalness={0.98} roughness={0.12} envMapIntensity={1.4} />
+          <meshStandardMaterial color="#030711" metalness={0.98} roughness={0.12} envMapIntensity={1.4} />
         </mesh>
-        <gridHelper args={[30, 30, '#397BFF', '#101B31']} position={[0, 0.02, 0]} />
+        <gridHelper args={[30, 30, '#A6E8FF', '#0B1E38']} position={[0, 0.02, 0]} />
         <group ref={city} position={[0, 0.02, -2]}>
           {towers.map((tower, i) => (
             <mesh key={i} position={[tower.x, tower.h / 2, tower.z]}>
               <boxGeometry args={[tower.w, tower.h, tower.d]} />
               <meshStandardMaterial
-                color="#101B31"
+                color="#0B1E38"
                 metalness={0.9}
                 roughness={0.16}
-                emissive={i % 3 === 0 ? '#D5B27A' : i % 3 === 1 ? '#56E8FF' : '#397BFF'}
+                emissive={i % 3 === 0 ? '#D9B77A' : i % 3 === 1 ? '#43D9FF' : '#A6E8FF'}
                 emissiveIntensity={i % 4 === 0 ? 0.75 : 0.24}
               />
             </mesh>
           ))}
         </group>
         <WorldGate position={[0, 6.2, -8.5]} scale={1.12} primary={domain.primary} secondary={domain.secondary} />
-        <EnergyRing position={[0, 0.14, -2]} rotation={[-Math.PI / 2, 0, 0]} inner={11.5} outer={12.0} color="#56E8FF" colorB="#F2F4F8" opacity={0.55} speed={0.07} arcs={4} base={0.1} segments={160} />
-        <TickRing radius={13.4} count={96} length={0.46} width={0.05} color="#D5B27A" opacity={0.32} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, -2]} longEvery={8} />
+        <EnergyRing position={[0, 0.14, -2]} rotation={[-Math.PI / 2, 0, 0]} inner={11.5} outer={12.0} color="#43D9FF" colorB="#F4F8FF" opacity={0.55} speed={0.07} arcs={4} base={0.1} segments={160} />
+        <TickRing radius={13.4} count={96} length={0.46} width={0.05} color="#D9B77A" opacity={0.32} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, -2]} longEvery={8} />
       </group>
-      <DustField count={420} spread={[18, 9, 16]} shape="box" color="#56E8FF" colorB="#7655D9" size={3.6} opacity={0.44} speed={0.42} seed={113} twinkle={0.9} />
-      <PulseLight position={[0, 4, 5]} color="#397BFF" intensity={44} distance={38} speed={0.55} />
-      <pointLight position={[8, 5, -4]} color="#56E8FF" intensity={28} distance={32} decay={2} />
+      <DustField count={420} spread={[18, 9, 16]} shape="box" color="#43D9FF" colorB="#A6E8FF" size={3.6} opacity={0.44} speed={0.42} seed={113} twinkle={0.9} />
+      <PulseLight position={[0, 4, 5]} color="#A6E8FF" intensity={44} distance={38} speed={0.55} />
+      <pointLight position={[8, 5, -4]} color="#43D9FF" intensity={28} distance={32} decay={2} />
     </group>
   );
 }
@@ -373,9 +373,9 @@ function QuantumWorldlet() {
     () => ({
       uTime: { value: 0 },
       uPower: { value: 1 },
-      uColorA: { value: new THREE.Color('#7655D9') },
-      uColorB: { value: new THREE.Color('#56E8FF') },
-      uColorHot: { value: new THREE.Color('#F2F4F8') },
+      uColorA: { value: new THREE.Color('#A6E8FF') },
+      uColorB: { value: new THREE.Color('#43D9FF') },
+      uColorHot: { value: new THREE.Color('#F4F8FF') },
     }),
     [],
   );
@@ -390,28 +390,28 @@ function QuantumWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#7655D9" colorB="#56E8FF" />
+      <WorldAura color="#A6E8FF" colorB="#43D9FF" />
       <group ref={cloud} position={[0, 2.8, 0]}>
         <mesh>
           <sphereGeometry args={[1.9, 48, 48]} />
           <shaderMaterial vertexShader={PLASMA_VERTEX} fragmentShader={PLASMA_FRAGMENT} uniforms={uniforms} toneMapped={false} />
         </mesh>
-        <Glow scale={[16, 16]} color="#7655D9" opacity={0.32} />
-        <EnergyRing rotation={[1.2, 0.3, 0.2]} inner={4.4} outer={4.62} color="#7655D9" colorB="#56E8FF" opacity={0.62} speed={0.11} arcs={3} base={0.12} segments={128} />
-        <EnergyRing rotation={[0.5, 1.1, 0.4]} inner={5.8} outer={5.96} color="#56E8FF" colorB="#F2F4F8" opacity={0.5} speed={-0.08} arcs={4} base={0.1} segments={128} />
-        <EnergyRing rotation={[0.9, 0.2, 1.2]} inner={7.2} outer={7.34} color="#D5B27A" colorB="#397BFF" opacity={0.42} speed={0.06} arcs={5} base={0.08} segments={128} />
+        <Glow scale={[16, 16]} color="#A6E8FF" opacity={0.32} />
+        <EnergyRing rotation={[1.2, 0.3, 0.2]} inner={4.4} outer={4.62} color="#A6E8FF" colorB="#43D9FF" opacity={0.62} speed={0.11} arcs={3} base={0.12} segments={128} />
+        <EnergyRing rotation={[0.5, 1.1, 0.4]} inner={5.8} outer={5.96} color="#43D9FF" colorB="#F4F8FF" opacity={0.5} speed={-0.08} arcs={4} base={0.1} segments={128} />
+        <EnergyRing rotation={[0.9, 0.2, 1.2]} inner={7.2} outer={7.34} color="#D9B77A" colorB="#A6E8FF" opacity={0.42} speed={0.06} arcs={5} base={0.08} segments={128} />
         <mesh rotation={[1.3, 0.2, 0.4]}>
           <torusGeometry args={[8.4, 0.04, 6, 160]} />
-          <meshBasicMaterial color="#56E8FF" transparent opacity={0.35} toneMapped={false} />
+          <meshBasicMaterial color="#43D9FF" transparent opacity={0.35} toneMapped={false} />
         </mesh>
       </group>
       <group position={[0, 0, -10]}>
         <WorldGate position={[0, 5, 0]} scale={0.95} primary={domain.primary} secondary={domain.secondary} />
       </group>
-      <DustField count={900} spread={[14, 12, 14]} shape="sphere" color="#7655D9" colorB="#56E8FF" size={3.8} opacity={0.55} speed={0.65} seed={127} twinkle={1} />
-      <DustField count={300} spread={[9, 8, 9]} shape="sphere" color="#F2F4F8" colorB="#D5B27A" size={2.4} opacity={0.5} speed={0.9} seed={131} twinkle={1} />
-      <PulseLight position={[0, 3, 5]} color="#7655D9" intensity={48} distance={38} speed={0.9} />
-      <pointLight position={[-7, 5, -2]} color="#56E8FF" intensity={30} distance={32} decay={2} />
+      <DustField count={900} spread={[14, 12, 14]} shape="sphere" color="#A6E8FF" colorB="#43D9FF" size={3.8} opacity={0.55} speed={0.65} seed={127} twinkle={1} />
+      <DustField count={300} spread={[9, 8, 9]} shape="sphere" color="#F4F8FF" colorB="#D9B77A" size={2.4} opacity={0.5} speed={0.9} seed={131} twinkle={1} />
+      <PulseLight position={[0, 3, 5]} color="#A6E8FF" intensity={48} distance={38} speed={0.9} />
+      <pointLight position={[-7, 5, -2]} color="#43D9FF" intensity={30} distance={32} decay={2} />
     </group>
   );
 }
@@ -429,21 +429,21 @@ function CreationWorldlet() {
   });
   return (
     <group>
-      <WorldAura color="#A96C4C" colorB="#D5B27A" />
+      <WorldAura color="#D9B77A" colorB="#D9B77A" />
       <group position={[0, -3.4, 0]}>
         <group ref={dais}>
           <group scale={1.18}>{scene ? <primitive object={scene} /> : null}</group>
         </group>
-        <VolumetricBeam position={[0, 6.5, 0]} args={[0.22, 1.6, 13]} color="#D5B27A" opacity={0.16} mode={1} />
-        <EnergyRing position={[0, 1.6, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={6.2} outer={6.6} color="#D5B27A" colorB="#A96C4C" opacity={0.55} speed={0.08} arcs={4} base={0.1} segments={128} />
+        <VolumetricBeam position={[0, 6.5, 0]} args={[0.22, 1.6, 13]} color="#D9B77A" opacity={0.16} mode={1} />
+        <EnergyRing position={[0, 1.6, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={6.2} outer={6.6} color="#D9B77A" colorB="#D9B77A" opacity={0.55} speed={0.08} arcs={4} base={0.1} segments={128} />
         <WorldGate position={[0, 4.6, -9.5]} scale={1.05} primary={domain.primary} secondary={domain.secondary} />
       </group>
       <group position={[0, 1.8, 0]}>
-        <ShardSwarm count={26} spread={[10, 6, 8]} color="#D5B27A" seed={19} size={0.52} opacity={0.8} center={[0, 0, 0]} />
+        <ShardSwarm count={26} spread={[10, 6, 8]} color="#D9B77A" seed={19} size={0.52} opacity={0.8} center={[0, 0, 0]} />
       </group>
-      <DustField count={420} spread={[14, 10, 12]} shape="box" color="#D5B27A" colorB="#A96C4C" size={4.2} opacity={0.52} speed={0.6} seed={137} twinkle={0.85} />
-      <PulseLight position={[0, 3, 5]} color="#A96C4C" intensity={46} distance={38} speed={0.65} />
-      <pointLight position={[5, 3.5, -3]} color="#D5B27A" intensity={28} distance={30} decay={2} />
+      <DustField count={420} spread={[14, 10, 12]} shape="box" color="#D9B77A" colorB="#D9B77A" size={4.2} opacity={0.52} speed={0.6} seed={137} twinkle={0.85} />
+      <PulseLight position={[0, 3, 5]} color="#D9B77A" intensity={46} distance={38} speed={0.65} />
+      <pointLight position={[5, 3.5, -3]} color="#D9B77A" intensity={28} distance={30} decay={2} />
     </group>
   );
 }

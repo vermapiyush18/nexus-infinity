@@ -7,7 +7,7 @@ import { useExperience } from '@/lib/store';
 import { IconArrowUpRight, IconMail } from '@/components/ui/Icons';
 import { ContactForm } from './ContactForm';
 
-const chapter = CHAPTERS[9];
+const chapter = CHAPTERS[10];
 
 const KIND_LABEL: Record<string, string> = {
   email: 'EMAIL',
@@ -25,7 +25,7 @@ export function PortalSection() {
   const revealed = useExperience((s) => s.revealed);
   const chapterIndex = useExperience((s) => s.chapterIndex);
 
-  if (!revealed || chapterIndex < 8) return null;
+  if (!revealed || chapterIndex < 10) return null;
 
   const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
   const year = new Date().getFullYear();

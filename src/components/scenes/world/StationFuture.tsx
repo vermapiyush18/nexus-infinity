@@ -20,7 +20,7 @@ const PORTALS: Array<{ pos: [number, number, number]; r: number }> = [
   { pos: [2.2, 8.4, -21.5], r: 3.5 },
 ];
 
-const PORTAL_COLORS = ['#56E8FF', '#397BFF', '#7655D9', '#D5B27A', '#A96C4C', '#F2F4F8'];
+const PORTAL_COLORS = ['#43D9FF', '#A6E8FF', '#A6E8FF', '#D9B77A', '#D9B77A', '#F4F8FF'];
 
 function LockedPortal({ index }: { index: number }) {
   const spec = PORTALS[index];
@@ -31,8 +31,8 @@ function LockedPortal({ index }: { index: number }) {
       uTime: { value: 0 },
       uPower: { value: 0.35 },
       uColorA: { value: new THREE.Color(color) },
-      uColorB: { value: new THREE.Color('#101B31') },
-      uDeep: { value: new THREE.Color('#03040A') },
+      uColorB: { value: new THREE.Color('#0B1E38') },
+      uDeep: { value: new THREE.Color('#030711') },
     }),
     [color],
   );
@@ -71,7 +71,7 @@ function LockedPortal({ index }: { index: number }) {
         </mesh>
         <mesh rotation={[0, 0, Math.PI / 4]}>
           <torusGeometry args={[spec.r * 1.08, 0.025, 6, 96]} />
-          <meshBasicMaterial color="#D5B27A" transparent opacity={0.5} toneMapped={false} />
+          <meshBasicMaterial color="#D9B77A" transparent opacity={0.5} toneMapped={false} />
         </mesh>
         {/* four lock anchors */}
         {[0, 1, 2, 3].map((k) => {
@@ -122,14 +122,14 @@ export function StationFuture() {
   return (
     <group>
       {/* dawn atmosphere */}
-      <Glow position={[0, 6, -26]} scale={[64, 46]} color="#D5B27A" opacity={0.2} />
-      <Glow position={[-14, 8, -30]} scale={[42, 34]} color="#397BFF" opacity={0.17} />
-      <Glow position={[16, 4, -28]} scale={[36, 28]} color="#7655D9" opacity={0.14} />
-      <Glow position={[0, 3, -16]} scale={[28, 24]} color="#56E8FF" opacity={0.1} />
+      <Glow position={[0, 6, -26]} scale={[64, 46]} color="#D9B77A" opacity={0.2} />
+      <Glow position={[-14, 8, -30]} scale={[42, 34]} color="#A6E8FF" opacity={0.17} />
+      <Glow position={[16, 4, -28]} scale={[36, 28]} color="#A6E8FF" opacity={0.14} />
+      <Glow position={[0, 3, -16]} scale={[28, 24]} color="#43D9FF" opacity={0.1} />
 
       {/* warm-blue horizon seam */}
-      <VolumetricBeam position={[0, 2.2, -30]} rotation={[0, 0, Math.PI / 2]} args={[0.7, 2.8, 52]} color="#D5B27A" opacity={0.12} mode={0} />
-      <VolumetricBeam position={[0, 2.4, -32]} rotation={[0, 0, Math.PI / 2]} args={[0.9, 3.6, 62]} color="#397BFF" opacity={0.1} mode={0} />
+      <VolumetricBeam position={[0, 2.2, -30]} rotation={[0, 0, Math.PI / 2]} args={[0.7, 2.8, 52]} color="#D9B77A" opacity={0.12} mode={0} />
+      <VolumetricBeam position={[0, 2.4, -32]} rotation={[0, 0, Math.PI / 2]} args={[0.9, 3.6, 62]} color="#A6E8FF" opacity={0.1} mode={0} />
 
       {/* authored unfinished arc */}
       <group ref={horizon} position={[0, 0.6, -13]}>
@@ -144,15 +144,15 @@ export function StationFuture() {
       ))}
 
       {/* fragile approach rings under the traveller */}
-      <EnergyRing position={[0, -1.4, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={4.6} outer={4.9} color="#397BFF" colorB="#D5B27A" opacity={0.34} speed={0.05} arcs={3} base={0.08} segments={128} />
-      <SignalWaves position={[0, 8.6, -21.5]} rotation={[0, 0, 0]} size={12} color="#D5B27A" rings={2.2} speed={0.1} opacity={0.12} thickness={0.025} />
+      <EnergyRing position={[0, -1.4, 0]} rotation={[-Math.PI / 2, 0, 0]} inner={4.6} outer={4.9} color="#A6E8FF" colorB="#D9B77A" opacity={0.34} speed={0.05} arcs={3} base={0.08} segments={128} />
+      <SignalWaves position={[0, 8.6, -21.5]} rotation={[0, 0, 0]} size={12} color="#D9B77A" rings={2.2} speed={0.1} opacity={0.12} thickness={0.025} />
 
-      <DustField count={620} spread={[22, 13, 26]} shape="box" color="#397BFF" colorB="#D5B27A" size={4} opacity={0.42} speed={0.25} seed={89} twinkle={0.9} />
-      <DustField count={320} spread={[12, 8, 12]} shape="sphere" color="#F2F4F8" colorB="#56E8FF" size={2.6} opacity={0.38} speed={0.35} seed={91} twinkle={1} />
+      <DustField count={620} spread={[22, 13, 26]} shape="box" color="#A6E8FF" colorB="#D9B77A" size={4} opacity={0.42} speed={0.25} seed={89} twinkle={0.9} />
+      <DustField count={320} spread={[12, 8, 12]} shape="sphere" color="#F4F8FF" colorB="#43D9FF" size={2.6} opacity={0.38} speed={0.35} seed={91} twinkle={1} />
 
-      <PulseLight position={[0, 5, 8]} color="#D5B27A" intensity={34} distance={42} speed={0.35} />
-      <PulseLight position={[-10, 6, -4]} color="#397BFF" intensity={30} distance={40} speed={0.3} min={0.45} />
-      <pointLight position={[10, 7, -12]} color="#56E8FF" intensity={24} distance={36} decay={2} />
+      <PulseLight position={[0, 5, 8]} color="#D9B77A" intensity={34} distance={42} speed={0.35} />
+      <PulseLight position={[-10, 6, -4]} color="#A6E8FF" intensity={30} distance={40} speed={0.3} min={0.45} />
+      <pointLight position={[10, 7, -12]} color="#43D9FF" intensity={24} distance={36} decay={2} />
     </group>
   );
 }

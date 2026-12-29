@@ -79,7 +79,7 @@ const ORBIT_SEEDS = DOMAINS.map((d, i) => {
 
 export function RevelationScene() {
   const cfg = useQualityConfig();
-  const envTex = useMemo(() => makeGradientEnv('#ffd9a6', '#5677b4', '#1a2540'), []);
+  const envTex = useMemo(() => makeGradientEnv('#F4E4C4', '#43D9FF', '#0B1E38'), []);
 
   // ---- geometries / materials ---------------------------------------
   const geos = useMemo(() => createMonogramGeometries(0.38, 0.055), []);
@@ -88,20 +88,20 @@ export function RevelationScene() {
     for (const g of [geos.p, geos.v]) g.translate(0, 0, -0.19);
     return {
       p: new THREE.MeshStandardMaterial({
-        color: '#f8cb92',
+        color: '#D9B77A',
         metalness: 0.5,
         roughness: 0.26,
-        emissive: new THREE.Color('#b96f24'),
+        emissive: new THREE.Color('#D9B77A'),
         emissiveIntensity: 0.42,
         envMapIntensity: 1.15,
         transparent: true,
         opacity: 0,
       }),
       v: new THREE.MeshStandardMaterial({
-        color: '#d2f2ff',
+        color: '#F4F8FF',
         metalness: 0.42,
         roughness: 0.2,
-        emissive: new THREE.Color('#2b8be0'),
+        emissive: new THREE.Color('#43D9FF'),
         emissiveIntensity: 0.36,
         envMapIntensity: 1.15,
         transparent: true,
@@ -135,8 +135,8 @@ export function RevelationScene() {
     () => ({
       uTime: { value: 0 },
       uPower: { value: 1 },
-      uColorA: { value: new THREE.Color('#1c4dff') },
-      uColorB: { value: new THREE.Color('#dff8ff') },
+      uColorA: { value: new THREE.Color('#43D9FF') },
+      uColorB: { value: new THREE.Color('#F4F8FF') },
     }),
     [],
   );
@@ -331,21 +331,21 @@ export function RevelationScene() {
 
   return (
     <>
-      <color attach="background" args={['#020308']} />
+      <color attach="background" args={['#030711']} />
       <primitive object={envTex} attach="environment" />
-      <ambientLight intensity={0.5} color="#6d6486" />
-      <directionalLight ref={keyLight} position={[2, 9, 20]} intensity={2.2} color="#fff1dd" />
-      <directionalLight ref={rimLight} position={[9, 6, -8]} intensity={1.0} color="#6fd6ff" />
-      <pointLight ref={coreLight} position={[0, 5.4, 4]} distance={40} decay={2} color="#7fd9ff" />
+      <ambientLight intensity={0.5} color="#B8C7D8" />
+      <directionalLight ref={keyLight} position={[2, 9, 20]} intensity={2.2} color="#F4E4C4" />
+      <directionalLight ref={rimLight} position={[9, 6, -8]} intensity={1.0} color="#A6E8FF" />
+      <pointLight ref={coreLight} position={[0, 5.4, 4]} distance={40} decay={2} color="#A6E8FF" />
       {/* studio-style fill lights so the PBR monogram reads as polished gold + ice */}
-      <pointLight position={[-7, 2, 11]} intensity={260} distance={34} decay={2} color="#ffd4a0" />
-      <pointLight position={[8, 8, 10]} intensity={180} distance={32} decay={2} color="#9fe6ff" />
-      <pointLight position={[0, -2, 9]} intensity={90} distance={24} decay={2} color="#ffe8cc" />
+      <pointLight position={[-7, 2, 11]} intensity={260} distance={34} decay={2} color="#F4E4C4" />
+      <pointLight position={[8, 8, 10]} intensity={180} distance={32} decay={2} color="#F4F8FF" />
+      <pointLight position={[0, -2, 9]} intensity={90} distance={24} decay={2} color="#F4E4C4" />
 
       {/* ambient backdrop glows */}
       <group position={[0, 5.4, -14]}>
-        <Glow scale={[46, 46]} color="#1b2c6e" opacity={0.34} />
-        <Glow scale={[24, 24]} color="#3c2a6a" opacity={0.24} />
+        <Glow scale={[46, 46]} color="#1E5F86" opacity={0.34} />
+        <Glow scale={[24, 24]} color="#1E5F86" opacity={0.24} />
       </group>
 
       {/* ============ DESTABILISING CORE ============ */}
@@ -359,19 +359,19 @@ export function RevelationScene() {
             <mesh key={i}>
               <torusGeometry args={[r, 0.085 - i * 0.012, 10, 96]} />
               <meshStandardMaterial
-                color={i === 1 ? '#a96c4c' : '#1d2c4d'}
+                color={i === 1 ? '#D9B77A' : '#0B1E38'}
                 metalness={0.96}
                 roughness={0.24}
-                emissive={i === 1 ? '#6a3b1d' : '#1c4f8f'}
+                emissive={i === 1 ? '#8A6A3F' : '#1E5F86'}
                 emissiveIntensity={0.8}
                 envMapIntensity={1.2}
               />
             </mesh>
           ))}
         </group>
-        <TickRing radius={4.4} count={56} length={0.26} width={0.035} color="#8fc8ff" opacity={0.5} longEvery={4} longFactor={2} />
-        <Glow scale={[15, 15]} color="#2f6fff" opacity={0.6} />
-        <Glow scale={[6, 6]} color="#bff3ff" opacity={0.85} />
+        <TickRing radius={4.4} count={56} length={0.26} width={0.035} color="#F4F8FF" opacity={0.5} longEvery={4} longFactor={2} />
+        <Glow scale={[15, 15]} color="#A6E8FF" opacity={0.6} />
+        <Glow scale={[6, 6]} color="#F4F8FF" opacity={0.85} />
       </group>
 
       {/* ============ CONVERGING DOMAIN ENERGIES ============ */}
@@ -396,7 +396,7 @@ export function RevelationScene() {
 
       {/* implosion flash */}
       <sprite ref={flash} position={[0, 5.4, 0]}>
-        <spriteMaterial ref={flashMat} map={getGlow()} color="#fff4e2" transparent opacity={0} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        <spriteMaterial ref={flashMat} map={getGlow()} color="#F4E4C4" transparent opacity={0} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>
 
       {/* ============ PV MONOGRAM ============ */}
@@ -405,7 +405,7 @@ export function RevelationScene() {
           <spriteMaterial
             ref={haloMat}
             map={getGlow()}
-            color="#ffc98f"
+            color="#F4E4C4"
             transparent
             opacity={0}
             depthWrite={false}
@@ -426,7 +426,7 @@ export function RevelationScene() {
         {[0, 1].map((i) => (
           <mesh key={i} rotation={[0, 0, i * 0.6]}>
             <ringGeometry args={[i === 0 ? 5.2 : 6.2, i === 0 ? 5.32 : 6.3, 96]} />
-            <meshBasicMaterial color={i === 0 ? '#ffe2b8' : '#f2f4f8'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial color={i === 0 ? '#F4E4C4' : '#F4F8FF'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -443,7 +443,7 @@ export function RevelationScene() {
           renderOrder={5}
         >
           <ringGeometry args={[0.93, 1, 128]} />
-          <meshBasicMaterial color={i === 0 ? '#fff0d8' : i === 1 ? '#ffcf9a' : '#8fe9ff'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial color={i === 0 ? '#F4E4C4' : i === 1 ? '#F4E4C4' : '#F4F8FF'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       ))}
 
@@ -455,7 +455,7 @@ export function RevelationScene() {
             sparkRefs.current[i] = el;
           }}
         >
-          <spriteMaterial map={getGlow()} color={i % 2 === 0 ? '#ffe2b8' : '#f2f4f8'} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          <spriteMaterial map={getGlow()} color={i % 2 === 0 ? '#F4E4C4' : '#F4F8FF'} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </sprite>
       ))}
 
@@ -464,8 +464,8 @@ export function RevelationScene() {
         count={Math.round(680 * cfg.density)}
         spread={[46, 30, 40]}
         shape="box"
-        color="#c9975f"
-        colorB="#8fe0ff"
+        color="#D9B77A"
+        colorB="#F4F8FF"
         size={4.6}
         opacity={0.5}
         speed={0.35}

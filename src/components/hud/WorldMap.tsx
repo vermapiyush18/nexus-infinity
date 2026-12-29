@@ -24,11 +24,12 @@ export function WorldMap() {
   const close = () => setWorldMap(false);
 
   const jump = (index: number, domainId?: DomainId) => {
+    if (!revealed && index > 9) return;
     const st = useExperience.getState();
     st.goToChapter(index, { smooth: Boolean(domainId) ? false : undefined });
     if (domainId) {
       // goToChapter closes overlays and scrolls on the next tick; enter the
-      // domain right after so its dossier opens over the Chapter 05 hub.
+      // domain right after so its dossier opens over the Chapter 04 hub.
       window.setTimeout(() => {
         useExperience.getState().enterDomain(domainId);
       }, 120);
@@ -59,18 +60,21 @@ export function WorldMap() {
 
         <div className="world-map-body">
           <section className="wm-section">
-            <h3>Ten chapters</h3>
+            <h3>Eleven chapters</h3>
             <div className="wm-chapters">
               {CHAPTERS.map((c, i) => {
                 const active = i === chapterIndex;
+                const locked = !revealed && i > 9;
                 return (
                   <button
                     key={c.id}
                     type="button"
-                    className={clsx('wm-chapter', active && 'is-active')}
+                    className={clsx('wm-chapter', active && 'is-active', locked && 'is-locked')}
                     style={{ '--wm-accent': c.accent[0] } as CSSProperties}
                     onClick={() => jump(i)}
+                    disabled={locked}
                     aria-current={active ? 'step' : undefined}
+                    aria-label={`${c.number === 'PROLOGUE' ? 'Prologue' : `Chapter ${c.number}`}: ${c.title}${locked ? ' (locked until the Creator Reveal)' : ''}`}
                   >
                     <span className="wm-num">{c.number}</span>
                     <span>

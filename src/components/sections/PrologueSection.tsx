@@ -7,35 +7,35 @@ import { Insignia } from '@/components/identity/Insignia';
 const LINE_THRESHOLDS = PROLOGUE.lines.map((line) => line.at);
 
 /**
- * Chapter 01 — First Contact. The opening plate of the Long Meridian: the
- * Meridian Seal, the title, and a three-line signal that resolves as the
- * visitor begins to scroll. No profile details exist here.
+ * PROLOGUE — THE SIGNAL. The opening plate of The Infinite Odyssey: the Nexus
+ * Helm, the title, and a three-line signal that resolves as the visitor begins
+ * to scroll. No profile details exist here.
  */
 export function PrologueSection() {
-  const stage = useChapterStage('first-contact', LINE_THRESHOLDS);
+  const stage = useChapterStage('prologue', LINE_THRESHOLDS);
   const allLines = stage >= PROLOGUE.lines.length;
 
   return (
-    <div className="v2-opening" aria-label="Chapter 01 — First Contact">
+    <div className="v2-opening" aria-label="Prologue — The Signal">
       <div className="v2-opening-seal">
-        <Insignia size={72} variant="primary" title="NEXUS INFINITY — The Meridian Seal" />
+        <Insignia size={72} variant="primary" title="NEXUS INFINITY — The Nexus Helm" />
       </div>
 
-      <p className="v2-opening-sub">CHAPTER 01 · FIRST CONTACT</p>
+      <p className="v2-opening-sub">PROLOGUE · THE SIGNAL</p>
       <h1 className="v2-opening-title">
         NEXUS
         <br />
         INFINITY
       </h1>
       <p className="v2-opening-sub" style={{ color: 'var(--cyan)', letterSpacing: '0.4em' }}>
-        THE LONG MERIDIAN
+        THE INFINITE ODYSSEY
       </p>
 
       <div className="v2-opening-rule" aria-hidden="true" />
 
       <p className="v2-opening-copy">
-        One continuous descent through ten stations of an imagined universe. The NEXUS narrative is fiction — the work
-        it leads toward is real, and every claim about it can be checked.
+        One continuous descent through eleven stations of an imagined universe. The NEXUS narrative is fiction — the
+        work it leads toward is real, and every claim about it can be checked.
       </p>
 
       <div className="v2-opening-lines" aria-live="polite">

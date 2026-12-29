@@ -9,7 +9,7 @@ import { DustField } from '../shared/DustField';
 import { PulseLight, StationDais } from './shared';
 
 /**
- * Chapter 01 — First Contact: a lone derelict listening probe adrift inside a
+ * PROLOGUE — The Signal: a lone derelict listening probe adrift inside a
  * slow field of signal rings. Authored GLB (`listener-probe.glb`) with
  * procedural wavefronts and a dim cyan beacon.
  */
@@ -43,36 +43,36 @@ export function StationFirstContact() {
       <group position={[0, 3.2, -10]}>
         <mesh rotation={[0.18, 0.1, 0.35]}>
           <torusGeometry args={[19, 0.14, 8, 96, Math.PI * 1.15]} />
-          <meshStandardMaterial color="#0d1626" metalness={0.85} roughness={0.42} />
+          <meshStandardMaterial color="#071426" metalness={0.85} roughness={0.42} />
         </mesh>
         <mesh rotation={[0.18, 0.1, 0.35]}>
           <torusGeometry args={[19.4, 0.035, 6, 96, Math.PI * 0.7]} />
-          <meshStandardMaterial color="#D5B27A" metalness={0.95} roughness={0.28} emissive="#3a250d" emissiveIntensity={0.4} />
+          <meshStandardMaterial color="#D9B77A" metalness={0.95} roughness={0.28} emissive="#3B2D1A" emissiveIntensity={0.4} />
         </mesh>
       </group>
 
       {/* far beacon streak */}
-      <VolumetricBeam position={[-17, 8, -22]} rotation={[0, 0, Math.PI / 2.35]} args={[0.1, 2.6, 26]} color="#56E8FF" opacity={0.11} mode={0} />
+      <VolumetricBeam position={[-17, 8, -22]} rotation={[0, 0, Math.PI / 2.35]} args={[0.1, 2.6, 26]} color="#43D9FF" opacity={0.11} mode={0} />
 
-      <StationDais radius={8.4} color="#56E8FF" y={-0.4} ticks={44} />
+      <StationDais radius={8.4} color="#43D9FF" y={-0.4} ticks={44} />
 
       <group ref={root} position={[0, 2.35, 0]} scale={1.04}>
         {scene ? <primitive object={scene} /> : null}
-        <Glow position={[0, 0.3, 2.2]} scale={[7, 7]} color="#56E8FF" opacity={0.2} />
-        <Glow position={[-5.2, 0.1, 0.2]} scale={[4.4, 4.4]} color="#397BFF" opacity={0.24} />
+        <Glow position={[0, 0.3, 2.2]} scale={[7, 7]} color="#43D9FF" opacity={0.2} />
+        <Glow position={[-5.2, 0.1, 0.2]} scale={[4.4, 4.4]} color="#A6E8FF" opacity={0.24} />
       </group>
 
       {/* Four expanding wavefronts emitted by the probe */}
-      <SignalWaves position={[0, 2.7, 1.6]} size={17} color="#56E8FF" rings={3.1} speed={0.16} opacity={0.42} thickness={0.035} />
-      <SignalWaves position={[0, 2.7, -1.2]} size={23} color="#397BFF" rings={2.2} speed={0.1} opacity={0.22} thickness={0.028} />
+      <SignalWaves position={[0, 2.7, 1.6]} size={17} color="#43D9FF" rings={3.1} speed={0.16} opacity={0.42} thickness={0.035} />
+      <SignalWaves position={[0, 2.7, -1.2]} size={23} color="#A6E8FF" rings={2.2} speed={0.1} opacity={0.22} thickness={0.028} />
 
-      <EnergyRing position={[0, 2.4, -2.5]} rotation={[0.12, 0.06, 0.2]} inner={9.2} outer={9.36} color="#56E8FF" colorB="#F2F4F8" opacity={0.5} speed={0.045} arcs={2} base={0.12} />
-      <EnergyRing position={[0, 2.4, -4.5]} rotation={[-0.16, 0.08, -0.3]} inner={13.5} outer={13.62} color="#397BFF" colorB="#56E8FF" opacity={0.38} speed={-0.035} arcs={3} base={0.1} />
+      <EnergyRing position={[0, 2.4, -2.5]} rotation={[0.12, 0.06, 0.2]} inner={9.2} outer={9.36} color="#43D9FF" colorB="#F4F8FF" opacity={0.5} speed={0.045} arcs={2} base={0.12} />
+      <EnergyRing position={[0, 2.4, -4.5]} rotation={[-0.16, 0.08, -0.3]} inner={13.5} outer={13.62} color="#A6E8FF" colorB="#43D9FF" opacity={0.38} speed={-0.035} arcs={3} base={0.1} />
 
-      <DustField count={220} spread={[20, 11, 14]} shape="box" color="#56E8FF" colorB="#F2F4F8" size={3.1} opacity={0.42} speed={0.3} seed={31} />
+      <DustField count={220} spread={[20, 11, 14]} shape="box" color="#43D9FF" colorB="#F4F8FF" size={3.1} opacity={0.42} speed={0.3} seed={31} />
 
-      <PulseLight position={[-1.8, 3.4, 3.2]} color="#56E8FF" intensity={22} distance={26} speed={0.7} />
-      <PulseLight position={[4, 2.5, -2]} color="#397BFF" intensity={16} distance={24} speed={0.4} min={0.4} />
+      <PulseLight position={[-1.8, 3.4, 3.2]} color="#43D9FF" intensity={22} distance={26} speed={0.7} />
+      <PulseLight position={[4, 2.5, -2]} color="#A6E8FF" intensity={16} distance={24} speed={0.4} min={0.4} />
     </group>
   );
 }

@@ -18,7 +18,7 @@ interface GlowProps {
   depthTest?: boolean;
 }
 
-export function Glow({ position = [0, 0, 0], scale = 3, color = '#56e8ff', opacity = 0.7, depthTest = true }: GlowProps) {
+export function Glow({ position = [0, 0, 0], scale = 3, color = '#43D9FF', opacity = 0.7, depthTest = true }: GlowProps) {
   const tex = useMemo(() => getGlowTexture(), []);
   const s: [number, number] = Array.isArray(scale) ? scale : [scale, scale];
   return (
@@ -99,8 +99,8 @@ export function EnergyRing({
   rotation = [0, 0, 0],
   inner = 4,
   outer = 4.25,
-  color = '#56e8ff',
-  colorB = '#F0F5FF',
+  color = '#43D9FF',
+  colorB = '#F4F8FF',
   opacity = 0.9,
   speed = 0.08,
   arcs = 2,
@@ -174,7 +174,7 @@ export function TickRing({
   length = 0.3,
   width = 0.035,
   depth = 0.03,
-  color = '#8fe9ff',
+  color = '#F4F8FF',
   opacity = 0.55,
   longEvery = 6,
   longFactor = 2.1,
@@ -275,7 +275,7 @@ export function VolumetricBeam({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   args = [0.3, 4, 14],
-  color = '#56e8ff',
+  color = '#43D9FF',
   opacity = 0.22,
   mode = 0,
   openEnded = true,
@@ -362,7 +362,7 @@ export function SignalWaves({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   size = 6,
-  color = '#56e8ff',
+  color = '#43D9FF',
   rings = 3.2,
   speed = 0.35,
   opacity = 0.5,

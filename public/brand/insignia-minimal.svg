@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="96" height="96" role="img" aria-label="NEXUS INFINITY minimal insignia">
+  <title>NEXUS INFINITY — minimal insignia</title>
+  <defs>
+    <linearGradient id="nm-cyan" x1="10" y1="18" x2="118" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="0.45" stop-color="#A6E8FF"/>
+      <stop offset="1" stop-color="#43D9FF"/>
+    </linearGradient>
+    <linearGradient id="nm-gold" x1="44" y1="18" x2="84" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4E4C4"/>
+      <stop offset="0.55" stop-color="#D9B77A"/>
+      <stop offset="1" stop-color="#9E7C49"/>
+    </linearGradient>
+  </defs>
+  <!-- minimal nav version: transparent ground, twin gateways + core only -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 64 L48 30 L20 24 L7 64 L20 104 L48 98 Z" stroke="url(#nm-cyan)" stroke-width="6.6"/>
+    <path d="M64 64 L80 30 L108 24 L121 64 L108 104 L80 98 Z" stroke="url(#nm-cyan)" stroke-width="6.6"/>
+    <path d="M64 46 L77 64 L64 82 L51 64 Z" fill="#071426" stroke="url(#nm-gold)" stroke-width="3"/>
+    <path d="M64 55.5 L71 64 L64 72.5 L57 64 Z" fill="url(#nm-gold)" stroke="none"/>
+  </g>
+  <circle cx="64" cy="64" r="2.8" fill="#F4F8FF"/>
+</svg>

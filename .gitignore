@@ -21,3 +21,6 @@ npm-debug.log*
 .DS_Store
 *.local
 /shots
+
+# QA capture artifacts (local only)
+/qa/shots-v3/

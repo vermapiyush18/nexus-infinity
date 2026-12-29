@@ -11,6 +11,7 @@ import { QUALITY_CONFIG } from '@/lib/quality';
 import { DOMAIN_WORLDS, CAMERA_KNOTS, LOOK_KNOTS, cameraKnotAt, fovAt, stationZ } from '@/world/layout';
 
 import { PersistentCosmos } from './scenes/world/PersistentCosmos';
+import { BootScene } from './scenes/world/BootScene';
 import { StationFirstContact } from './scenes/world/StationFirstContact';
 import { StationBirth } from './scenes/world/StationBirth';
 import { StationVoidEngine } from './scenes/world/StationVoidEngine';
@@ -20,14 +21,16 @@ import { DomainWorldlets } from './scenes/world/DomainWorldlets';
 import { StationVault } from './scenes/world/StationVault';
 import { StationForge } from './scenes/world/StationForge';
 import { StationFuture } from './scenes/world/StationFuture';
+import { StationTruth } from './scenes/world/StationTruth';
 import { StationReveal } from './scenes/world/StationReveal';
 import { StationConnection } from './scenes/world/StationConnection';
 import type { QualityTier } from '@/types';
 
 /**
- * The ten stations of the Long Meridian, in chapter order. Every station stays
- * mounted for the lifetime of the experience — the camera travels between
- * them along one spline, so nothing ever remounts or cuts.
+ * The eleven stations of The Infinite Odyssey (PROLOGUE + Chapters 01–10), in
+ * chapter order. Every station stays mounted for the lifetime of the
+ * experience — the camera travels between them along one spline, so nothing
+ * ever remounts or cuts.
  */
 const STATIONS: React.ComponentType[] = [
   StationFirstContact,
@@ -38,9 +41,13 @@ const STATIONS: React.ComponentType[] = [
   StationVault,
   StationForge,
   StationFuture,
+  StationTruth,
   StationReveal,
   StationConnection,
 ];
+
+/** Camera pose the live 3D boot frames before handing off to the Prologue. */
+const BOOT_CAMERA = { pos: [-2.6, 2.5, 10.4] as [number, number, number], look: [-1.4, 2.15, 2.0] as [number, number, number], fov: 42 };
 
 function Stations({ chapterIndex, flying }: { chapterIndex: number; flying: boolean }) {
   return (
@@ -111,6 +118,16 @@ function CameraRig() {
       targetFov = 46;
     }
 
+    // 2b — the live 3D boot frames the forming Nexus Helm. When the loader
+    // begins its exit (`bootLeaving`), the spline target above resumes, so the
+    // camera glides from the boot hero pose straight into the Prologue — no cut.
+    const boot = useExperience.getState();
+    if (boot.bootActive && !boot.bootLeaving && !domain) {
+      desiredPos.current.set(BOOT_CAMERA.pos[0], BOOT_CAMERA.pos[1], BOOT_CAMERA.pos[2]);
+      desiredLook.current.set(BOOT_CAMERA.look[0], BOOT_CAMERA.look[1], BOOT_CAMERA.look[2]);
+      targetFov = BOOT_CAMERA.fov;
+    }
+
     if (!initialized.current) {
       initialized.current = true;
       currentPos.current.copy(desiredPos.current);
@@ -118,7 +135,9 @@ function CameraRig() {
     } else {
       // Long flights to a domain worldlet use a slightly harder pull so the
       // arrival still feels cinematic, while scroll motion stays buttery.
-      const flight = domain ? 2.1 : 3.4;
+      // During the boot handoff a slightly firmer pull eases the camera back
+      // onto the Prologue spline within the loader exit dissolve.
+      const flight = domain ? 2.1 : boot.bootActive && boot.bootLeaving ? 4.6 : 3.4;
       const k = 1 - Math.exp(-flight * dt);
       currentPos.current.lerp(desiredPos.current, k);
       currentLook.current.lerp(desiredLook.current, k);
@@ -181,9 +200,10 @@ function PostFX({ quality }: { quality: QualityTier }) {
 }
 
 /**
- * Persistent single-WebGL-canvas runtime for NEXUS INFINITY 2.0.
- * One <Canvas>, one cosmos, ten stations, one camera. The canvas is never
- * unmounted between chapters.
+ * Persistent single-WebGL-canvas runtime for NEXUS INFINITY 3.0.
+ * One <Canvas>, one cosmos, eleven stations, one camera. The canvas is never
+ * unmounted between chapters, and the 3D boot sequence shares it with the
+ * Prologue so the loader hands off without a cut.
  */
 export default function ExperienceCanvas() {
   const quality = useExperience((s) => s.quality);
@@ -225,7 +245,7 @@ export default function ExperienceCanvas() {
         gl={glSettings}
         camera={{ fov: 46, near: 0.1, far: 520, position: [-3.4, 2.7, 12] }}
         onCreated={({ gl }) => {
-          gl.setClearColor('#03040A', 1);
+          gl.setClearColor('#030711', 1);
           gl.domElement.setAttribute('tabindex', '-1');
         }}
         style={{ width: '100%', height: '100%', display: 'block' }}
@@ -233,6 +253,7 @@ export default function ExperienceCanvas() {
         <PersistentCosmos />
         <CameraRig />
         <Stations chapterIndex={chapterIndex} flying={Boolean(activeDomain)} />
+        <BootScene />
         {activeDomain ? <DomainWorldlets active={activeDomain} /> : null}
         <PostFX quality={quality} />
       </Canvas>
