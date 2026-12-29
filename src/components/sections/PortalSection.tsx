@@ -17,25 +17,25 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 /**
- * Chapter 09 — The Next Signal. Every channel is a real, working link; the
- * composer only prepares a mailto draft. Gated like the human profile so no
- * contact detail enters the DOM before the Chapter 07 reveal.
+ * Chapter 10 — Next Connection. Every channel is a real, working link; the
+ * composer only prepares a mailto draft. Gated so no contact detail enters the
+ * DOM before the Chapter 09 reveal has happened.
  */
 export function PortalSection() {
   const revealed = useExperience((s) => s.revealed);
   const chapterIndex = useExperience((s) => s.chapterIndex);
 
-  if (!revealed || chapterIndex < 7) return null;
+  if (!revealed || chapterIndex < 8) return null;
 
   const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
   const year = new Date().getFullYear();
 
   return (
-    <div className="section-scroll portal-scroll" aria-label="Contact and next signal">
+    <div className="section-scroll portal-scroll" aria-label="Chapter 10 — Next Connection and contact">
       <div className="portal-layout" style={accent}>
         <div>
           <p className="eyebrow" style={{ color: chapter.accent[0] }}>
-            CHAPTER {chapter.number} · THE NEXT SIGNAL
+            CHAPTER {chapter.number} · NEXT CONNECTION
           </p>
           <h2 className="chapter-heading">
             Leave your <span className="accent">signal.</span>

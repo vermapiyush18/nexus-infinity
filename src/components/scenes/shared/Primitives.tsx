@@ -18,7 +18,7 @@ interface GlowProps {
   depthTest?: boolean;
 }
 
-export function Glow({ position = [0, 0, 0], scale = 3, color = '#53E8FF', opacity = 0.7, depthTest = true }: GlowProps) {
+export function Glow({ position = [0, 0, 0], scale = 3, color = '#56e8ff', opacity = 0.7, depthTest = true }: GlowProps) {
   const tex = useMemo(() => getGlowTexture(), []);
   const s: [number, number] = Array.isArray(scale) ? scale : [scale, scale];
   return (
@@ -99,7 +99,7 @@ export function EnergyRing({
   rotation = [0, 0, 0],
   inner = 4,
   outer = 4.25,
-  color = '#53E8FF',
+  color = '#56e8ff',
   colorB = '#F0F5FF',
   opacity = 0.9,
   speed = 0.08,
@@ -275,7 +275,7 @@ export function VolumetricBeam({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   args = [0.3, 4, 14],
-  color = '#53E8FF',
+  color = '#56e8ff',
   opacity = 0.22,
   mode = 0,
   openEnded = true,
@@ -362,7 +362,7 @@ export function SignalWaves({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   size = 6,
-  color = '#53E8FF',
+  color = '#56e8ff',
   rings = 3.2,
   speed = 0.35,
   opacity = 0.5,

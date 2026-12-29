@@ -7,7 +7,7 @@ import type { ProjectStatusKind } from '@/types';
 import { useExperience } from '@/lib/store';
 import { IconArrowRight } from '@/components/ui/Icons';
 
-const chapter = CHAPTERS[5];
+const chapter = CHAPTERS[6];
 
 const STATUS_LABEL: Record<ProjectStatusKind, string> = {
   live: 'LIVE',
@@ -17,7 +17,7 @@ const STATUS_LABEL: Record<ProjectStatusKind, string> = {
 };
 
 /**
- * Chapter 05 — the Creator's Forge. The four real projects appear as 3D
+ * Chapter 07 — the Creator's Forge. The four real projects appear as 3D
  * installations in the scene and as case-file cards here. Every claim in the
  * overlay comes verbatim from the verified project registry.
  */
@@ -26,7 +26,7 @@ export function ForgeSection() {
   const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
 
   return (
-    <div className="chapter-copy chapter-fill forge-copy" style={accent}>
+    <div className="chapter-copy v2-copy chapter-fill forge-copy" style={accent}>
       <div style={{ maxWidth: '36rem' }}>
         <p className="eyebrow" style={{ color: chapter.accent[0] }}>
           CHAPTER {chapter.number} · CREATION

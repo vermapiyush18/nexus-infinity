@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
       'Client names, revenue and business statistics are not shown because none have been verified or published.',
     ],
     installation: 'veyra',
-    accent: '#2FE1C0',
+    accent: '#56e8ff',
     featured: true,
   },
   {
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
       'No device screenshots exist in the supplied assets, so this archive shows an authored schematic instead of a mock screenshot.',
     ],
     installation: 'voxalarm',
-    accent: '#8555FF',
+    accent: '#7655d9',
     featured: true,
   },
   {
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
     ],
     notes: ['Included as an archive installation from a public GitHub profile. Description is taken from the repository README.'],
     installation: 'archive',
-    accent: '#F0C58A',
+    accent: '#d5b27a',
     featured: false,
     glyphSeed: 2,
   },

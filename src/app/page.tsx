@@ -7,7 +7,7 @@ import { PROFILE, SOCIALS, SKILL_GROUPS } from '@/data/profile';
 import { MEMORIES } from '@/data/memories';
 
 export const metadata: Metadata = {
-  title: 'NEXUS INFINITY — A Living Universe',
+  title: 'NEXUS INFINITY — The Long Meridian',
 };
 
 /** Tiny server-rendered fallback for no-JS crawlers and readers. */
@@ -18,15 +18,15 @@ function NoScriptFallback() {
         style={{
           position: 'relative',
           zIndex: 400,
-          background: '#05060A',
-          color: '#F3F5FA',
+          background: '#03040A',
+          color: '#F2F4F8',
           padding: '48px 24px',
           maxWidth: 900,
           margin: '0 auto',
           lineHeight: 1.65,
         }}
       >
-        <p style={{ fontFamily: 'monospace', fontSize: 12, letterSpacing: '0.2em', color: '#53E8FF' }}>
+        <p style={{ fontFamily: 'monospace', fontSize: 12, letterSpacing: '0.2em', color: '#56E8FF' }}>
           NEXUS INFINITY · EDITORIAL EDITION (JAVASCRIPT DISABLED)
         </p>
         <h1 style={{ fontFamily: 'sans-serif', fontSize: 44, lineHeight: 1.05, margin: '16px 0' }}>
@@ -75,14 +75,14 @@ function NoScriptFallback() {
             <li key={p.id}>
               <strong>{p.title}</strong> — {p.summary}{' '}
               {p.links.map((l) => (
-                <a key={l.href} href={l.href} style={{ color: '#53E8FF', marginRight: 10 }}>
+                <a key={l.href} href={l.href} style={{ color: '#56E8FF', marginRight: 10 }}>
                   {l.label}
                 </a>
               ))}
             </li>
           ))}
         </ul>
-        <h2>The Truth — The Creator</h2>
+        <h2>Chapter 09 — Creator Reveal</h2>
         <p>
           <strong>
             {PROFILE.name} — {PROFILE.role}.

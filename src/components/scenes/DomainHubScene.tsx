@@ -225,8 +225,8 @@ export function DomainHubScene() {
       <fog attach="fog" args={['#04040f', 30, 82]} />
       <ambientLight intensity={0.5} color="#3f4d90" />
       <pointLight position={[0, 14, 16]} intensity={900} distance={80} decay={2} color="#8fb4ff" />
-      <pointLight position={[-20, 4, 6]} intensity={450} distance={60} decay={2} color="#8555ff" />
-      <pointLight position={[20, 10, 4]} intensity={450} distance={60} decay={2} color="#53E8FF" />
+      <pointLight position={[-20, 4, 6]} intensity={450} distance={60} decay={2} color="#7655d9" />
+      <pointLight position={[20, 10, 4]} intensity={450} distance={60} decay={2} color="#56e8ff" />
 
       {/* The Nexus hub — a slow gyroscopic arch behind the gates */}
       <group position={[0, 6.2, -9]}>
@@ -237,8 +237,8 @@ export function DomainHubScene() {
           </mesh>
         </group>
         <TickRing radius={13.4} count={110} length={0.4} width={0.045} color="#8f9bff" opacity={0.35} longEvery={10} longFactor={2.2} rotation={[0, 0, 0]} />
-        <EnergyRing inner={17} outer={17.2} color="#8555ff" colorB="#dfe8ff" opacity={0.42} speed={0.06} arcs={2} base={0.1} />
-        <EnergyRing inner={18.2} outer={18.3} color="#53E8FF" colorB="#ffffff" opacity={0.3} speed={-0.04} arcs={3} base={0.08} />
+        <EnergyRing inner={17} outer={17.2} color="#7655d9" colorB="#dfe8ff" opacity={0.42} speed={0.06} arcs={2} base={0.1} />
+        <EnergyRing inner={18.2} outer={18.3} color="#56e8ff" colorB="#ffffff" opacity={0.3} speed={-0.04} arcs={3} base={0.08} />
         <Glow scale={[36, 36]} color="#3c2a9a" opacity={0.42} />
         <Glow scale={[18, 18]} color="#2f6fff" opacity={0.3} />
       </group>

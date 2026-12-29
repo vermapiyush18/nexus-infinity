@@ -654,7 +654,10 @@ export const audio = new AudioEngine();
 /* ------------------------------------------------------------------ */
 
 export const MOODS: Record<string, AudioMood> = {
+  'first-contact': { root: 55, filter: 300, air: 0.08, shimmer: 0.18, mech: 0, sub: 0.3 },
   signal: { root: 55, filter: 300, air: 0.06, shimmer: 0.18, mech: 0, sub: 0.3 },
+  birth: { root: 49, filter: 460, air: 0.12, shimmer: 0.62, mech: 0, sub: 0.34 },
+  connection: { root: 65.41, filter: 760, air: 0.08, shimmer: 0.46, mech: 0.05, sub: 0.2 },
   void: { root: 55, filter: 420, air: 0.06, shimmer: 0.3, mech: 0.08, sub: 0.26 },
   core: { root: 65.41, filter: 640, air: 0.05, shimmer: 0.5, mech: 0.16, sub: 0.22 },
   domains: { root: 73.42, filter: 540, air: 0.07, shimmer: 0.45, mech: 0.06, sub: 0.2 },
@@ -669,12 +672,13 @@ export const MOODS: Record<string, AudioMood> = {
   forge: { root: 55, filter: 380, air: 0.05, shimmer: 0.26, mech: 0.42, sub: 0.28 },
   future: { root: 73.42, filter: 620, air: 0.08, shimmer: 0.5, mech: 0.08, sub: 0.2 },
   truth: { root: 49, filter: 280, air: 0.07, shimmer: 0.22, mech: 0.12, sub: 0.34 },
+  reveal: { root: 55, filter: 320, air: 0.07, shimmer: 0.3, mech: 0.08, sub: 0.3 },
   revelation: { root: 73.42, filter: 1150, air: 0.08, shimmer: 0.85, mech: 0, sub: 0.22 },
   human: { root: 82.41, filter: 950, air: 0.09, shimmer: 0.38, mech: 0, sub: 0.18 },
   portal: { root: 65.41, filter: 720, air: 0.07, shimmer: 0.48, mech: 0.06, sub: 0.2 },
 };
 
 export function moodForScene(scene: string, revealed = false): AudioMood {
-  if (scene === 'revelation' && revealed) return MOODS.revelation;
+  if (scene === 'revelation') return revealed ? MOODS.revelation : MOODS.reveal;
   return MOODS[scene] ?? MOODS.domains;
 }

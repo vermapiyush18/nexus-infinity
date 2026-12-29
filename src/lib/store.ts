@@ -134,7 +134,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
   coreConcept: 0,
   gateActive: false,
   activeFuturePortal: null,
-  warp: { id: 0, color: '#53E8FF', kind: 'chapter' },
+  warp: { id: 0, color: '#56E8FF', kind: 'chapter' },
 
   hydrate: () => {
     const prefs = readPrefs();
@@ -207,23 +207,24 @@ export const useExperience = create<ExperienceState>((set, get) => ({
   enterChapter: (index) => {
     const s = get();
     if (index === s.chapterIndex) return;
-    const chapter = CHAPTERS[index] ?? CHAPTERS[0];
-    // moving through the experience updates world state
+    const clamped = Math.min(Math.max(index, 0), CHAPTERS.length - 1);
+    // Moving through the experience updates world state. There is no warp or
+    // blackout on chapter change: the camera simply keeps flying along the
+    // Meridian spline, so chapters flow into one another physically.
     const next: Partial<ExperienceState> = {
-      chapterIndex: index,
-      gateActive: index === 1 ? s.gateActive : false,
+      chapterIndex: clamped,
+      gateActive: clamped === 4 ? s.gateActive : false,
       activeFuturePortal: null,
-      autopilot: s.autopilot && index >= 0 ? s.autopilot : false,
+      autopilot: s.autopilot && clamped >= 0 ? s.autopilot : false,
     };
-    if (index > 7) {
+    // Chapter 10 (connection) sits after the Creator Reveal; leaping straight
+    // there counts as having crossed the identity threshold.
+    if (clamped >= 9) {
       next.revealed = true;
       next.prologueSkipped = true;
     }
-    if (index > 0) next.prologueSkipped = true;
+    if (clamped > 0) next.prologueSkipped = true;
     set(next);
-    if (!s.activeDomain) {
-      get().triggerWarp(chapter.accent[0], 'chapter');
-    }
   },
 
   goToChapter: (index, opts) => {

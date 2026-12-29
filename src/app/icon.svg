@@ -1,14 +1,14 @@
-<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NEXUS INFINITY origin sigil">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
-      <stop offset="0" stop-color="#101a30"/>
-      <stop offset="1" stop-color="#05060a"/>
-    </radialGradient>
+    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6E6C8"/><stop offset="0.5" stop-color="#D5B27A"/><stop offset="1" stop-color="#A96C4C"/></linearGradient>
+    <linearGradient id="i" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2F4F8"/><stop offset="0.6" stop-color="#D5B27A"/><stop offset="1" stop-color="#56E8FF"/></linearGradient>
+    <radialGradient id="b" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#162642"/><stop offset="0.65" stop-color="#080D19"/><stop offset="1" stop-color="#03040A"/></radialGradient>
   </defs>
-  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
-  <path d="M64 14 L24 34.5 M16 42 V45 M16 83 V90 L42 104.5 M56 112 L64 116 L112 90 V80 M112 42 V37 L94 27.5" fill="none" stroke="#C9D3E6" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.85"/>
-  <rect x="88.5" y="25.5" width="10" height="10" transform="rotate(45 93.5 30.5)" fill="#53E8FF"/>
-  <path d="M64 48 L80 64 L64 80 L48 64 Z" fill="none" stroke="#9fb0cf" stroke-width="1.8"/>
-  <path d="M64 57 L71 64 L64 71 L57 64 Z" fill="#53E8FF"/>
-  <path d="M64 31 V43 M64 85 V97" stroke="#9fb0cf" stroke-width="1.8" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="url(#b)"/>
+  <g transform="translate(6.4 6.4) scale(0.4)">
+    <path d="M64 4 L101 25 L115 64 L101 103 L64 124 L27 103 L13 64 L27 25 Z" fill="none" stroke="url(#g)" stroke-width="5.2" stroke-linejoin="round"/>
+    <path d="M43 94 V35 H65 C81 35 90 42 90 51 C90 60 81 66 65 66 H43" fill="none" stroke="url(#i)" stroke-width="9.4" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M43 66 L64 97 L94 35" fill="none" stroke="url(#g)" stroke-width="9.4" stroke-linecap="square" stroke-linejoin="round"/>
+    <circle cx="25" cy="64" r="3.4" fill="#56E8FF"/><circle cx="103" cy="64" r="3.4" fill="#56E8FF"/>
+  </g>
 </svg>

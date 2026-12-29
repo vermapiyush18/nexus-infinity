@@ -6,7 +6,7 @@ import { PROJECTS, projectIndex } from '@/data/projects';
 import type { Project } from '@/types';
 import { Overlay, CloseButton } from './Overlay';
 import { VoxAlarmSchematic } from './VoxAlarmSchematic';
-import { OriginSigil } from '@/components/identity/Mark';
+import { Insignia } from '@/components/identity/Insignia';
 import { IconArrowUpRight } from '@/components/ui/Icons';
 
 function ProjectMedia({ project }: { project: Project }) {
@@ -66,7 +66,7 @@ function ProjectMedia({ project }: { project: Project }) {
   return (
     <div className="project-media">
       <div className="media-empty">
-        <OriginSigil size={46} className="text-mist" />
+        <Insignia size={46} variant="mono" className="text-mist" />
         <p className="mono-label" style={{ marginTop: '0.9rem' }}>
           Public archive · README-derived record
         </p>

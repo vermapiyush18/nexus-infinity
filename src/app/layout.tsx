@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './v2.css';
 
 const display = localFont({
   src: '../../public/fonts/SpaceGrotesk-Variable.woff2',
@@ -34,11 +35,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexus-infinity.ver
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXUS INFINITY — A Living Universe',
+    default: 'NEXUS INFINITY — The Long Meridian',
     template: '%s · NEXUS INFINITY',
   },
   description:
-    'NEXUS INFINITY is an interactive cinematic experience — a scroll-driven 3D universe of seven domains, real built projects and a story that reveals itself chapter by chapter.',
+    'NEXUS INFINITY — The Long Meridian is an interactive cinematic experience: one continuous 3D descent through ten chapters and seven domains, real built projects and a story that reveals itself chapter by chapter.',
   applicationName: 'NEXUS INFINITY',
   keywords: [
     'NEXUS INFINITY',
@@ -55,20 +56,20 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'NEXUS INFINITY',
-    title: 'NEXUS INFINITY — A Living Universe',
+    title: 'NEXUS INFINITY — The Long Meridian',
     description:
       'An interactive cinematic universe. Scroll through ten chapters, explore seven domains and discover the creator behind the signal.',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'NEXUS INFINITY — A Living Universe' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXUS INFINITY — A Living Universe',
+    title: 'NEXUS INFINITY — The Long Meridian',
     description: 'An interactive cinematic universe — ten chapters, seven domains, one signal.',
     images: ['/og.jpg'],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/brand/origin-sigil.svg' }],
+    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   robots: { index: true, follow: true },
 };
@@ -77,7 +78,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#05060A',
+  themeColor: '#03040A',
   colorScheme: 'dark',
 };
 

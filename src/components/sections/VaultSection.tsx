@@ -5,10 +5,10 @@ import { CHAPTERS } from '@/data/story';
 import { MEMORIES } from '@/data/memories';
 import { useExperience } from '@/lib/store';
 
-const chapter = CHAPTERS[4];
+const chapter = CHAPTERS[5];
 
 /**
- * Chapter 04 — eight memory fragments. The cards and the floating 3D shards
+ * Chapter 06 — eight memory fragments. The cards and the floating 3D shards
  * open the same memory sheet; nothing tells the creator's name.
  */
 export function VaultSection() {
@@ -16,7 +16,7 @@ export function VaultSection() {
   const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
 
   return (
-    <div className="chapter-copy chapter-fill vault-copy" style={accent}>
+    <div className="chapter-copy v2-copy chapter-fill vault-copy" style={accent}>
       <div style={{ maxWidth: '36rem' }}>
         <p className="eyebrow" style={{ color: chapter.accent[0] }}>
           CHAPTER {chapter.number} · MEMORY

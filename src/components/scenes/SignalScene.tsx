@@ -40,7 +40,7 @@ export function SignalScene() {
         opacity: 0,
       }),
       edge: new THREE.MeshBasicMaterial({ color: '#3d6fb8', transparent: true, opacity: 0 }),
-      ember: new THREE.MeshBasicMaterial({ color: '#ff9a52', transparent: true, opacity: 0 }),
+      ember: new THREE.MeshBasicMaterial({ color: '#a96c4c', transparent: true, opacity: 0 }),
     }),
     [],
   );
@@ -120,7 +120,7 @@ export function SignalScene() {
             [-21, -6, 2],
             [4, 22, 2],
           ].map((p, i) => (
-            <Glow key={i} position={p as [number, number, number]} scale={5.5} color="#ff9a52" opacity={0.55} />
+            <Glow key={i} position={p as [number, number, number]} scale={5.5} color="#a96c4c" opacity={0.55} />
           ))}
         </group>
         <group ref={arcsRef}>
@@ -139,7 +139,7 @@ export function SignalScene() {
       <group position={[0, 4.2, -38]}>
         <SignalPulse introRef={introRef} />
         <VolumetricBeam args={[0.12, 0.5, 46]} position={[0, 6, -2]} color="#6fc8ff" opacity={0.34} mode={1} />
-        <Glow scale={[10, 10]} color="#53E8FF" opacity={0.55} />
+        <Glow scale={[10, 10]} color="#56e8ff" opacity={0.55} />
         <Glow scale={[26, 26]} color="#2a5fd0" opacity={0.28} />
         <mesh>
           <sphereGeometry args={[0.32, 16, 16]} />
@@ -172,7 +172,7 @@ export function SignalScene() {
         <TickRing radius={4.2} count={48} length={0.14} width={0.03} color="#7fd3ff" opacity={0.3} longEvery={4} />
       </group>
       <group position={[0, 5, -38]}>
-        <EnergyRing inner={5.2} outer={5.26} color="#53E8FF" colorB="#ffffff" opacity={0.22} speed={0.05} arcs={1} base={0.1} />
+        <EnergyRing inner={5.2} outer={5.26} color="#56e8ff" colorB="#ffffff" opacity={0.22} speed={0.05} arcs={1} base={0.1} />
       </group>
     </>
   );

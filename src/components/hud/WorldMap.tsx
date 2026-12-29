@@ -28,7 +28,7 @@ export function WorldMap() {
     st.goToChapter(index, { smooth: Boolean(domainId) ? false : undefined });
     if (domainId) {
       // goToChapter closes overlays and scrolls on the next tick; enter the
-      // domain right after so its dossier opens over the Chapter 03 hub.
+      // domain right after so its dossier opens over the Chapter 05 hub.
       window.setTimeout(() => {
         useExperience.getState().enterDomain(domainId);
       }, 120);
@@ -87,7 +87,7 @@ export function WorldMap() {
             <h3>Seven domains · jump straight in</h3>
             <div className="wm-domains">
               {DOMAINS.map((d) => (
-                <button key={d.id} type="button" className="wm-domain" onClick={() => jump(3, d.id)}>
+                <button key={d.id} type="button" className="wm-domain" onClick={() => jump(4, d.id)}>
                   {d.index} · {d.name.replace(/^The\s/, '')}
                 </button>
               ))}
@@ -113,8 +113,8 @@ export function WorldMap() {
               </div>
             ) : (
               <p className="fine-note" style={{ marginTop: 0 }}>
-                The direct contact channels unlock at the end of the story — reach Chapter 09 · The Next Signal, or ask
-                NEXUS to reveal its creator first.
+                The direct contact channels unlock after the Creator Reveal — reach Chapter 10 · Next Connection
+                once Chapter 09 has revealed its creator.
               </p>
             )}
           </section>

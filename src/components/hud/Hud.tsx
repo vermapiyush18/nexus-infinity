@@ -5,15 +5,15 @@ import clsx from 'clsx';
 import { useExperience, selectScrollLocked } from '@/lib/store';
 import { CHAPTERS } from '@/data/story';
 import { DOMAIN_BY_ID } from '@/data/domains';
-import { OriginSigil, PVMonogram } from '@/components/identity/Mark';
+import { Insignia } from '@/components/identity/Insignia';
 import { ChapterRail, MobileRail } from './ChapterRail';
 import { ControlDock } from './ControlDock';
 import { NexusDialogue } from './NexusDialogue';
 
 /**
- * Discreet fixed HUD. Pre-reveal the brand shows a letter-less origin sigil
- * and the neutral wordmark; the PV monogram and creator name only mount once
- * Chapter 07 reveals them.
+ * Discreet fixed HUD. Pre-reveal the brand shows the Meridian Seal and the
+ * neutral wordmark; the ceremonial final seal and creator name only mount
+ * once Chapter 09 reveals them.
  */
 export function Hud() {
   const chapterIndex = useExperience((s) => s.chapterIndex);
@@ -54,9 +54,9 @@ export function Hud() {
         type="button"
         className={clsx('hud-brand', revealed && 'is-revealed')}
         onClick={() => goToChapter(0)}
-        aria-label={revealed ? 'PIYUSH VERMA — return to the Prologue' : 'NEXUS INFINITY — return to the Prologue'}
+        aria-label={revealed ? 'PIYUSH VERMA — return to First Contact' : 'NEXUS INFINITY — return to First Contact'}
       >
-        {revealed ? <PVMonogram size={30} variant="gold" /> : <OriginSigil size={30} />}
+        {revealed ? <Insignia size={30} variant="final" /> : <Insignia size={30} variant="primary" />}
         <span className="hud-brand-name">
           {revealed ? (
             <>
@@ -66,7 +66,7 @@ export function Hud() {
           ) : (
             <>
               <strong>NEXUS INFINITY</strong>
-              <span>A LIVING UNIVERSE</span>
+              <span>THE LONG MERIDIAN</span>
             </>
           )}
         </span>

@@ -13,19 +13,20 @@ import {
 } from '@/data/profile';
 import { IconArrowUpRight, IconMail } from '@/components/ui/Icons';
 
-const CARD_ACCENTS = ['#F0C58A', '#8555FF', '#397BFF', '#53E8FF'];
+const CARD_ACCENTS = ['#D5B27A', '#7655D9', '#397BFF', '#56E8FF'];
 
 const GITHUB = SOCIALS.find((s) => s.id === 'github');
 const LINKEDIN = SOCIALS.find((s) => s.id === 'linkedin');
 const MAILTO = `mailto:${PROFILE.email}`;
 
 /**
- * The full real-person profile. Rendered in the scrollable Chapter 08 panel
- * only after the reveal, and reused verbatim in the editorial edition.
+ * The full real-person profile. Rendered in the Chapter 09 reveal panel only
+ * after the profile layer opens, and reused verbatim in the editorial edition.
+ * Only the single selected archival portrait appears — the other photographs
+ * stay archived on disk and are never rendered.
  */
 export function HumanProfile({ flush = false }: { flush?: boolean }) {
-  const portrait = PROFILE.photos.primary;
-  const stripPhotos = [PROFILE.photos.full, PROFILE.photos.alt, PROFILE.photos.primary];
+  const portrait = PROFILE.photos.selected;
 
   return (
     <div className="human-wrap" style={flush ? { padding: 0 } : undefined}>
@@ -155,35 +156,10 @@ export function HumanProfile({ flush = false }: { flush?: boolean }) {
         </div>
       </section>
 
-      {/* ---------- portraits ---------- */}
-      <section className="human-block" aria-labelledby="human-portraits">
-        <div className="block-head">
-          <span className="num">04</span>
-          <h3 id="human-portraits">Portraits</h3>
-          <span className="line" aria-hidden="true" />
-        </div>
-        <div className="photo-strip">
-          {stripPhotos.map((photo) => (
-            <figure key={photo.src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>{photo.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
       {/* ---------- journey ---------- */}
       <section className="human-block" aria-labelledby="human-journey">
         <div className="block-head">
-          <span className="num">05</span>
+          <span className="num">04</span>
           <h3 id="human-journey">Journey so far</h3>
           <span className="line" aria-hidden="true" />
         </div>
@@ -201,7 +177,7 @@ export function HumanProfile({ flush = false }: { flush?: boolean }) {
       {/* ---------- interests ---------- */}
       <section className="human-block" aria-labelledby="human-interests">
         <div className="block-head">
-          <span className="num">06</span>
+          <span className="num">05</span>
           <h3 id="human-interests">Interests</h3>
           <span className="line" aria-hidden="true" />
         </div>
@@ -215,7 +191,7 @@ export function HumanProfile({ flush = false }: { flush?: boolean }) {
       {/* ---------- goals ---------- */}
       <section className="human-block" aria-labelledby="human-goals">
         <div className="block-head">
-          <span className="num">07</span>
+          <span className="num">06</span>
           <h3 id="human-goals">Building toward</h3>
           <span className="line" aria-hidden="true" />
         </div>

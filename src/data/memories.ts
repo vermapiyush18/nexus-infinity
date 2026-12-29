@@ -19,7 +19,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Fuel', value: 'Curiosity' },
       { label: 'Direction', value: 'Artificial Intelligence & Machine Learning' },
     ],
-    accent: '#F0C58A',
+    accent: '#d5b27a',
     glyph: 'spark',
   },
   {
@@ -37,7 +37,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Institution', value: 'JCDM College of Engineering, Sirsa' },
       { label: 'Status', value: 'Undergraduate' },
     ],
-    accent: '#53E8FF',
+    accent: '#56e8ff',
     glyph: 'path',
   },
   {
@@ -54,7 +54,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Focus', value: 'Machine Learning · Neural Networks' },
       { label: 'Stage', value: 'Foundations in progress' },
     ],
-    accent: '#6E7BFF',
+    accent: '#397bff',
     glyph: 'neural',
   },
   {
@@ -71,7 +71,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Tools', value: 'Python · SQL' },
       { label: 'Interest', value: 'Data Science & Analytics' },
     ],
-    accent: '#39D8FF',
+    accent: '#56e8ff',
     glyph: 'data',
   },
   {
@@ -106,7 +106,7 @@ export const MEMORIES: Memory[] = [
       { label: 'With', value: 'Jashan' },
       { label: 'Status', value: 'Live' },
     ],
-    accent: '#2FE1C0',
+    accent: '#56e8ff',
     glyph: 'studio',
   },
   {
@@ -124,7 +124,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Build', value: 'v1.0 release APK signed' },
       { label: 'Tests', value: '63 JVM tests passing' },
     ],
-    accent: '#8555FF',
+    accent: '#7655d9',
     glyph: 'device',
   },
   {
@@ -141,7 +141,7 @@ export const MEMORIES: Memory[] = [
       { label: 'Driven by', value: 'Curiosity' },
       { label: 'Building toward', value: 'AI · Data · Products · Studio' },
     ],
-    accent: '#F0C58A',
+    accent: '#d5b27a',
     glyph: 'compass',
   },
 ];

@@ -2,12 +2,12 @@
 
 import type { CSSProperties } from 'react';
 import { DOMAINS } from '@/data/domains';
-import { DOMAINS_HUB } from '@/data/story';
+import { CHAPTERS, DOMAINS_HUB } from '@/data/story';
 import { useExperience } from '@/lib/store';
 import { IconArrowRight } from '@/components/ui/Icons';
 
 /**
- * Chapter 03 — the hub. Seven compact "docking" cards mirror the seven
+ * Chapter 05 — the hub. Seven compact "docking" cards mirror the seven
  * clickable 3D gates floating in the centre of the scene; selecting either
  * route opens the domain dossier and swaps the live canvas to that world.
  * Copy stays at the top and the cards dock at the bottom so the gate ring
@@ -15,12 +15,13 @@ import { IconArrowRight } from '@/components/ui/Icons';
  */
 export function DomainsSection() {
   const enterDomain = useExperience((s) => s.enterDomain);
-  const accent = { '--accent-a': '#b08cff', '--accent-b': '#53e8ff' } as CSSProperties;
+  const chapter = CHAPTERS[4];
+  const accent = { '--accent-a': chapter.accent[0], '--accent-b': chapter.accent[1] } as CSSProperties;
 
   return (
-    <div className="chapter-copy chapter-fill domains-copy" style={accent}>
+    <div className="chapter-copy v2-copy chapter-fill domains-copy" style={accent}>
       <div style={{ maxWidth: '46rem' }}>
-        <p className="eyebrow" style={{ color: '#b79bff' }}>
+        <p className="eyebrow" style={{ color: chapter.accent[0] }}>
           {DOMAINS_HUB.kicker}
         </p>
         <h2 className="chapter-heading domains-heading">

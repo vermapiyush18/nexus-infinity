@@ -155,11 +155,11 @@ export function ControlDock() {
             type="button"
             className="dock-btn"
             onClick={skipPrologue}
-            aria-label="Skip prologue and go to Chapter 01"
+            aria-label="Skip First Contact and go to Chapter 02 — Birth of the Universe"
           >
             <IconSkip size={15} />
             <span className="dock-tip" aria-hidden="true">
-              Skip prologue
+              Skip to Chapter 02
             </span>
           </button>
         </>

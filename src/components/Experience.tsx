@@ -13,6 +13,7 @@ import { ProjectOverlay } from './overlays/ProjectOverlay';
 import { MemoryOverlay } from './overlays/MemoryOverlay';
 import { CanvasBoundary } from './CanvasBoundary';
 import { PrologueSection } from './sections/PrologueSection';
+import { BirthSection } from './sections/BirthSection';
 import { VoidSection } from './sections/VoidSection';
 import { CoreSection } from './sections/CoreSection';
 import { DomainsSection } from './sections/DomainsSection';
@@ -20,7 +21,6 @@ import { VaultSection } from './sections/VaultSection';
 import { ForgeSection } from './sections/ForgeSection';
 import { FutureSection } from './sections/FutureSection';
 import { TruthSection } from './sections/TruthSection';
-import { HumanSection } from './sections/HumanSection';
 import { PortalSection } from './sections/PortalSection';
 
 const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), {
@@ -30,11 +30,13 @@ const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), {
 
 function ChapterContent({ id }: { id: string }) {
   switch (id) {
-    case 'prologue':
+    case 'first-contact':
       return <PrologueSection />;
-    case 'void':
+    case 'birth':
+      return <BirthSection />;
+    case 'void-engine':
       return <VoidSection />;
-    case 'core':
+    case 'intelligence':
       return <CoreSection />;
     case 'domains':
       return <DomainsSection />;
@@ -44,11 +46,9 @@ function ChapterContent({ id }: { id: string }) {
       return <ForgeSection />;
     case 'future':
       return <FutureSection />;
-    case 'truth':
+    case 'reveal':
       return <TruthSection />;
-    case 'human':
-      return <HumanSection />;
-    case 'next-signal':
+    case 'connection':
       return <PortalSection />;
     default:
       return null;
@@ -56,11 +56,10 @@ function ChapterContent({ id }: { id: string }) {
 }
 
 /**
- * Chapters with dense control panels (Core, Vault, Forge, Future) pin their
- * copy to the top on phones so the floating caption and bottom controls never
- * cover interactive content.
+ * Chapters with dense control panels pin their copy to the top on phones so
+ * the floating caption and bottom controls never cover interactive content.
  */
-const MOBILE_TOP_ALIGN = new Set(['core', 'vault', 'forge', 'future']);
+const MOBILE_TOP_ALIGN = new Set(['birth', 'intelligence', 'vault', 'forge', 'future']);
 
 /**
  * The immersive experience shell:

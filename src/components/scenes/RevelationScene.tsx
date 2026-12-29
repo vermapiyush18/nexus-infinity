@@ -359,7 +359,7 @@ export function RevelationScene() {
             <mesh key={i}>
               <torusGeometry args={[r, 0.085 - i * 0.012, 10, 96]} />
               <meshStandardMaterial
-                color={i === 1 ? '#e2a36b' : '#1d2c4d'}
+                color={i === 1 ? '#a96c4c' : '#1d2c4d'}
                 metalness={0.96}
                 roughness={0.24}
                 emissive={i === 1 ? '#6a3b1d' : '#1c4f8f'}
@@ -426,7 +426,7 @@ export function RevelationScene() {
         {[0, 1].map((i) => (
           <mesh key={i} rotation={[0, 0, i * 0.6]}>
             <ringGeometry args={[i === 0 ? 5.2 : 6.2, i === 0 ? 5.32 : 6.3, 96]} />
-            <meshBasicMaterial color={i === 0 ? '#ffe2b8' : '#9fefff'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial color={i === 0 ? '#ffe2b8' : '#f2f4f8'} transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -455,7 +455,7 @@ export function RevelationScene() {
             sparkRefs.current[i] = el;
           }}
         >
-          <spriteMaterial map={getGlow()} color={i % 2 === 0 ? '#ffe2b8' : '#9fefff'} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          <spriteMaterial map={getGlow()} color={i % 2 === 0 ? '#ffe2b8' : '#f2f4f8'} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </sprite>
       ))}
 

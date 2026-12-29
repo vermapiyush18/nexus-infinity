@@ -5,18 +5,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: '#05060A',
-        abyss: '#080B14',
-        surface: '#0D1220',
-        deepblue: '#111D38',
+        void: '#03040A',
+        abyss: '#080D19',
+        surface: '#101B31',
+        deepblue: '#101B31',
         electric: '#397BFF',
-        cyanenergy: '#53E8FF',
-        purpleenergy: '#8555FF',
+        cyanenergy: '#56E8FF',
+        purpleenergy: '#7655D9',
         violetatmo: '#4D2C91',
-        copper: '#D78A55',
-        gold: '#F0C58A',
-        ink: '#F3F5FA',
-        mist: '#A4ADC0',
+        copper: '#A96C4C',
+        gold: '#D5B27A',
+        ink: '#F2F4F8',
+        mist: '#A5AFBF',
         muted: '#6D778B',
       },
       fontFamily: {

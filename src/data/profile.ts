@@ -25,7 +25,20 @@ export const PROFILE = {
     'He co-founded VEYRA STUDIO, a creative technology studio designing and building websites, applications and AI-enabled digital products. He also built VoxAlarm, a native Android alarm that speaks your own reminder aloud.',
     'His interests sit across AI & ML, data science, software development and technology entrepreneurship. NEXUS INFINITY is his most personal build yet — a universe imagined in code, designed and engineered from first principles.',
   ],
+  /**
+   * The single photograph selected for cinematic integration (Chapter 09).
+   * The original file is untouched and is the only portrait referenced by the
+   * 2.0 experience. The other files remain archived on disk but unused.
+   */
   photos: {
+    selected: {
+      src: '/images/piyush/avatar-square.webp',
+      alt: 'Piyush Verma, close portrait in a dark suit and white shirt, looking at the camera',
+      caption: 'Piyush Verma · the selected portrait, unaltered',
+      width: 720,
+      height: 720,
+    },
+    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
     primary: {
       src: '/images/piyush/portrait-primary.webp',
       alt: 'Piyush Verma in a dark suit and white shirt, looking at the camera',
@@ -33,6 +46,7 @@ export const PROFILE = {
       width: 960,
       height: 1200,
     },
+    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
     full: {
       src: '/images/piyush/portrait-full.webp',
       alt: 'Piyush Verma standing full length in a dark suit',
@@ -40,6 +54,7 @@ export const PROFILE = {
       width: 900,
       height: 1200,
     },
+    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
     alt: {
       src: '/images/piyush/portrait-alt.webp',
       alt: 'Piyush Verma looking away, thoughtful, in a dark suit',
@@ -47,6 +62,7 @@ export const PROFILE = {
       width: 900,
       height: 1200,
     },
+    /** @deprecated 1.0 archive only — not rendered in NEXUS INFINITY 2.0. */
     avatar: {
       src: '/images/piyush/avatar-square.webp',
       alt: 'Piyush Verma',
@@ -96,7 +112,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'intelligence',
     title: 'Intelligence & Data',
     note: 'Foundations built through B.Tech AI & ML coursework, self-study and practice. No production ML systems are claimed yet.',
-    accent: '#53E8FF',
+    accent: '#56e8ff',
     skills: ['Python', 'SQL', 'Machine Learning fundamentals', 'Data analysis', 'Data visualisation', 'Neural network concepts'],
   },
   {
@@ -110,28 +126,28 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'platforms',
     title: 'Backend & Platforms',
     note: 'Applied in production-style projects: authentication, row-level security, data modelling and deployment.',
-    accent: '#8555FF',
+    accent: '#7655d9',
     skills: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'REST APIs', 'Zod validation', 'Vercel'],
   },
   {
     id: 'android',
     title: 'Android & Native',
     note: 'Evidenced by VoxAlarm: a native Kotlin application with a signed release build and 63 passing JVM tests.',
-    accent: '#D78A55',
+    accent: '#a96c4c',
     skills: ['Kotlin', 'Jetpack Compose', 'Android SDK', 'Room', 'AlarmManager', 'TextToSpeech', 'MediaPlayer', 'Foreground services', 'Gradle'],
   },
   {
     id: 'product',
     title: 'Design & Product',
     note: 'The studio and interface craft behind the products — from brand systems to motion.',
-    accent: '#F0C58A',
+    accent: '#d5b27a',
     skills: ['UI/UX design', 'Design systems', 'Brand identity', 'Motion design', '3D interfaces', 'Technical documentation'],
   },
   {
     id: 'practice',
     title: 'Practice',
     note: 'How the work gets made, checked and shipped.',
-    accent: '#A4ADC0',
+    accent: '#a5afbf',
     skills: ['Git & GitHub', 'Testing & QA', 'Performance thinking', 'Accessibility', 'Product research', 'Problem decomposition'],
   },
 ];

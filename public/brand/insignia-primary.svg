@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="NEXUS INFINITY — Meridian Seal">
+  <title>NEXUS INFINITY — Meridian Seal</title>
+  <defs>
+    <linearGradient id="gold" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6E6C8"/><stop offset="0.45" stop-color="#D5B27A"/><stop offset="1" stop-color="#A96C4C"/></linearGradient>
+    <linearGradient id="ice" x1="32" y1="30" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2F4F8"/><stop offset="0.55" stop-color="#D5B27A"/><stop offset="1" stop-color="#56E8FF"/></linearGradient>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#101B31"/><stop offset="0.68" stop-color="#080D19"/><stop offset="1" stop-color="#03040A"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#56E8FF" stop-opacity="0.28"/><stop offset="1" stop-color="#56E8FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="46" fill="url(#glow)"/>
+  <path d="M64 4 L101 25 L115 64 L101 103 L64 124 L27 103 L13 64 L27 25 Z" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M64 13 L94 30 L106 64 L94 98 L64 115 L34 98 L22 64 L34 30 Z" fill="none" stroke="#56E8FF" stroke-opacity="0.3" stroke-width="1"/>
+  <path d="M43 94 V35 H65 C81 35 90 42 90 51 C90 60 81 66 65 66 H43" fill="none" stroke="url(#ice)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M43 66 L64 97 L94 35" fill="none" stroke="url(#gold)" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="round"/>
+  <g fill="#D5B27A"><circle cx="64" cy="22" r="1.8"/><circle cx="64" cy="106" r="1.8"/></g>
+  <g fill="#56E8FF"><circle cx="25" cy="64" r="1.8"/><circle cx="103" cy="64" r="1.8"/></g>
+</svg>

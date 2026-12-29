@@ -67,13 +67,13 @@ export function PortalScene() {
   // message shards orbiting the beacon
   const shardSeeds = useMemo(
     () => [
-      { a: 0.2, r: 7.4, y: 1.4, s: [0.9, 0.22, 0.9], c: '#53E8FF' },
-      { a: 1.15, r: 8.6, y: -1.8, s: [0.7, 0.3, 1.2], c: '#f0c58a' },
+      { a: 0.2, r: 7.4, y: 1.4, s: [0.9, 0.22, 0.9], c: '#56e8ff' },
+      { a: 1.15, r: 8.6, y: -1.8, s: [0.7, 0.3, 1.2], c: '#d5b27a' },
       { a: 2.0, r: 6.8, y: 2.3, s: [1.1, 0.18, 0.7], c: '#8fb4ff' },
-      { a: 2.85, r: 9.2, y: 0.4, s: [0.65, 0.26, 0.65], c: '#53E8FF' },
+      { a: 2.85, r: 9.2, y: 0.4, s: [0.65, 0.26, 0.65], c: '#56e8ff' },
       { a: 3.7, r: 7.9, y: -2.4, s: [0.95, 0.2, 1.0], c: '#ffd9a8' },
-      { a: 4.55, r: 8.8, y: 1.8, s: [0.8, 0.16, 1.25], c: '#8555FF' },
-      { a: 5.4, r: 6.9, y: -0.6, s: [0.72, 0.28, 0.72], c: '#53E8FF' },
+      { a: 4.55, r: 8.8, y: 1.8, s: [0.8, 0.16, 1.25], c: '#7655d9' },
+      { a: 5.4, r: 6.9, y: -0.6, s: [0.72, 0.28, 0.72], c: '#56e8ff' },
     ] as { a: number; r: number; y: number; s: [number, number, number]; c: string }[],
     [],
   );
@@ -130,7 +130,7 @@ export function PortalScene() {
           <mesh>
             <torusGeometry args={[4.7, 0.11, 12, 128]} />
             <meshStandardMaterial
-              color="#f0c58a"
+              color="#d5b27a"
               metalness={1}
               roughness={0.22}
               emissive="#8a5426"
@@ -156,21 +156,21 @@ export function PortalScene() {
             color="#dff8ff"
             metalness={0.7}
             roughness={0.12}
-            emissive="#53e8ff"
+            emissive="#56e8ff"
             emissiveIntensity={2.6}
             toneMapped={false}
           />
         </mesh>
-        <Glow scale={[13, 13]} color="#53e8ff" opacity={0.75} />
+        <Glow scale={[13, 13]} color="#56e8ff" opacity={0.75} />
         <Glow scale={[5, 5]} color="#fff4e2" opacity={0.95} />
 
         {/* horizontal transmission disc */}
         <mesh rotation={[Math.PI / 2.1, 0, 0]}>
           <ringGeometry args={[1.6, 6.0, 96, 1]} />
-          <meshBasicMaterial color="#53e8ff" transparent opacity={0.09} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#56e8ff" transparent opacity={0.09} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
         <SignalWaves position={[0, 0, 0.4]} size={22} color="#6fe4ff" rings={3.6} speed={0.24} opacity={0.5} thickness={0.035} intensity={wavesRef} />
-        <VolumetricBeam position={[0, -7.5, 0]} args={[0.35, 1.6, 15]} color="#53e8ff" opacity={0.14} mode={1} />
+        <VolumetricBeam position={[0, -7.5, 0]} args={[0.35, 1.6, 15]} color="#56e8ff" opacity={0.14} mode={1} />
       </group>
 
       {/* ============ MESSAGE SHARDS ============ */}
@@ -210,7 +210,7 @@ export function PortalScene() {
         spread={[52, 28, 46]}
         shape="box"
         color="#7fdcff"
-        colorB="#f0c58a"
+        colorB="#d5b27a"
         size={4.6}
         opacity={0.56}
         speed={0.5}

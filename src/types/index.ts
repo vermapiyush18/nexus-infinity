@@ -8,17 +8,17 @@ export type DomainId =
   | 'creation';
 
 export type SceneId =
-  | 'signal'
+  | 'first-contact'
+  | 'birth'
   | 'void'
-  | 'core'
+  | 'intelligence'
   | 'domains'
   | DomainId
   | 'vault'
   | 'forge'
   | 'future'
   | 'revelation'
-  | 'human'
-  | 'portal';
+  | 'connection';
 
 export type ChapterScene = SceneId;
 

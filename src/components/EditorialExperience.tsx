@@ -7,7 +7,7 @@ import { MEMORIES } from '@/data/memories';
 import { PROJECTS } from '@/data/projects';
 import { PROFILE, SOCIALS } from '@/data/profile';
 import { useExperience } from '@/lib/store';
-import { PVMonogram } from '@/components/identity/Mark';
+import { Insignia } from '@/components/identity/Insignia';
 import { IconArrowUpRight, IconMail, IconPlay } from '@/components/ui/Icons';
 import { VoxAlarmSchematic } from '@/components/overlays/VoxAlarmSchematic';
 import { ContactForm } from '@/components/sections/ContactForm';
@@ -29,34 +29,34 @@ function OrbitArt() {
     <svg className="ed-orbit-art" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="ed-core" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#53E8FF" stopOpacity="0.5" />
+          <stop offset="0%" stopColor="#56E8FF" stopOpacity="0.5" />
           <stop offset="45%" stopColor="#397BFF" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#05060A" stopOpacity="0" />
+          <stop offset="100%" stopColor="#03040A" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="ed-ring" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#53E8FF" />
-          <stop offset="100%" stopColor="#F0C58A" />
+          <stop offset="0%" stopColor="#56E8FF" />
+          <stop offset="100%" stopColor="#D5B27A" />
         </linearGradient>
       </defs>
       <circle cx="400" cy="400" r="300" fill="url(#ed-core)" />
       <circle cx="400" cy="400" r="286" fill="none" stroke="rgba(201,211,230,0.22)" strokeWidth="1" strokeDasharray="2 10" />
       <circle cx="400" cy="400" r="218" fill="none" stroke="url(#ed-ring)" strokeOpacity="0.55" strokeWidth="1.2" />
-      <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(83,232,255,0.28)" strokeWidth="1" />
-      <ellipse cx="400" cy="400" rx="350" ry="112" fill="none" stroke="rgba(240,197,138,0.42)" strokeWidth="1.2" transform="rotate(-24 400 400)" />
-      <ellipse cx="400" cy="400" rx="300" ry="92" fill="none" stroke="rgba(133,85,255,0.5)" strokeWidth="1.2" strokeDasharray="6 9" transform="rotate(36 400 400)" />
-      <ellipse cx="400" cy="400" rx="252" ry="78" fill="none" stroke="rgba(83,232,255,0.32)" strokeWidth="1" transform="rotate(98 400 400)" />
+      <circle cx="400" cy="400" r="150" fill="none" stroke="rgba(86,232,255,0.28)" strokeWidth="1" />
+      <ellipse cx="400" cy="400" rx="350" ry="112" fill="none" stroke="rgba(213,178,122,0.42)" strokeWidth="1.2" transform="rotate(-24 400 400)" />
+      <ellipse cx="400" cy="400" rx="300" ry="92" fill="none" stroke="rgba(118,85,217,0.5)" strokeWidth="1.2" strokeDasharray="6 9" transform="rotate(36 400 400)" />
+      <ellipse cx="400" cy="400" rx="252" ry="78" fill="none" stroke="rgba(86,232,255,0.32)" strokeWidth="1" transform="rotate(98 400 400)" />
       {/* core */}
-      <rect x="352" y="352" width="96" height="96" rx="10" transform="rotate(45 400 400)" fill="#070b16" stroke="#F0C58A" strokeOpacity="0.65" strokeWidth="1.5" />
-      <rect x="378" y="378" width="44" height="44" rx="6" transform="rotate(45 400 400)" fill="#53E8FF" fillOpacity="0.16" stroke="#53E8FF" strokeWidth="1.4" />
+      <rect x="352" y="352" width="96" height="96" rx="10" transform="rotate(45 400 400)" fill="#070b16" stroke="#D5B27A" strokeOpacity="0.65" strokeWidth="1.5" />
+      <rect x="378" y="378" width="44" height="44" rx="6" transform="rotate(45 400 400)" fill="#56E8FF" fillOpacity="0.16" stroke="#56E8FF" strokeWidth="1.4" />
       <circle cx="400" cy="400" r="7" fill="#F6FCFF" />
       {/* orbit nodes */}
       {[
-        [640, 236, 7, '#53E8FF'],
-        [188, 548, 6, '#F0C58A'],
-        [566, 612, 5, '#8555FF'],
+        [640, 236, 7, '#56E8FF'],
+        [188, 548, 6, '#D5B27A'],
+        [566, 612, 5, '#7655D9'],
         [250, 212, 5, '#6FA8FF'],
-        [704, 430, 4, '#F0C58A'],
-        [120, 380, 4, '#53E8FF'],
+        [704, 430, 4, '#D5B27A'],
+        [120, 380, 4, '#56E8FF'],
         [486, 132, 4, '#FFFFFF'],
       ].map(([cx, cy, r, fill], index) => (
         <g key={index}>
@@ -126,7 +126,7 @@ export default function EditorialExperience() {
     <div className="editorial" id="top">
       <header className="ed-topbar">
         <a className="ed-brand" href="#top" aria-label="NEXUS INFINITY editorial edition — back to top">
-          <PVMonogram size={30} variant="gold" />
+          <Insignia size={30} variant="final" />
           <span className="ed-brand-text">
             <strong>PIYUSH VERMA</strong>
             <span>NEXUS INFINITY · EDITORIAL EDITION</span>
@@ -192,7 +192,7 @@ export default function EditorialExperience() {
             </div>
             <p className="fine-note" style={{ marginTop: '1.2rem' }}>
               The immersive edition adds a scroll-driven WebGL universe, procedural sound and a staged identity
-              reveal at Chapter 07. NEXUS is a fictional narrative guide — every project, link and detail here is real.
+              reveal at Chapter 09. NEXUS is a fictional narrative guide — every project, link and detail here is real.
             </p>
           </div>
         </section>
@@ -220,7 +220,7 @@ export default function EditorialExperience() {
                   style={{ '--d-accent': chapter.accent[0] } as CSSProperties}
                 >
                   <span className="mono-label" style={{ color: chapter.accent[0] }}>
-                    {chapter.number === 'PROLOGUE' ? 'PROLOGUE' : `CHAPTER ${chapter.number}`}
+                    CHAPTER {chapter.number}
                   </span>
                   <h3>{chapter.title}</h3>
                   <p>{chapter.worldMapLine}</p>
@@ -236,18 +236,18 @@ export default function EditorialExperience() {
             <div className="ed-section-head">
               <div>
                 <p className="eyebrow" style={{ color: 'var(--gold)' }}>
-                  02 · CHAPTER 07 — THE TRUTH
+                  02 · CHAPTER 09 — CREATOR REVEAL
                 </p>
                 <h2 id="ed-creator-title">The reveal.</h2>
               </div>
               <p>
                 In the immersive edition, the creator’s name never appears in the interface, the page or the metadata
-                until the climax of Chapter 07. This edition presents the full portfolio at once.
+                until the climax of Chapter 09. This edition presents the full portfolio at once.
               </p>
             </div>
 
             <div className="ed-reveal-still">
-              <PVMonogram size={92} variant="gold" />
+              <Insignia size={92} variant="final" />
               <div className="name-role is-on" style={{ marginTop: '1.1rem' }}>
                 {REVELATION.role}
               </div>
@@ -259,9 +259,9 @@ export default function EditorialExperience() {
             </div>
 
             <p className="fine-note" style={{ marginTop: '1rem' }}>
-              The 3D reveal — a collapsing core, seven converging domain energies, an extruded P/V monogram and a
-              staggered name lock — lives in the immersive edition. NEXUS is a fictional narrative guide; the person
-              behind it is real.
+              The 3D reveal — a ringed aperture, seven converging domain energies, the authored Meridian Seal relief,
+              the single selected portrait and a staggered name lock — lives in the immersive edition. NEXUS is a
+              fictional narrative guide; the person behind it is real.
             </p>
           </div>
         </section>
@@ -506,8 +506,8 @@ export default function EditorialExperience() {
                 <h2 id="ed-about-title">The person behind the signal.</h2>
               </div>
               <p>
-                Verified details, education, toolkit, portraits and directions in progress — the same profile shown in
-                Chapter 08 of the immersive edition.
+                Verified details, education, toolkit, the single selected portrait and directions in progress — the same
+                profile shown in the Chapter 09 reveal panel of the immersive edition.
               </p>
             </div>
             <HumanProfile flush />
@@ -520,7 +520,7 @@ export default function EditorialExperience() {
             <div className="ed-section-head">
               <div>
                 <p className="eyebrow" style={{ color: 'var(--cyan)' }}>
-                  07 · THE NEXT SIGNAL
+                  07 · NEXT CONNECTION
                 </p>
                 <h2 id="ed-contact-title">Leave your signal.</h2>
               </div>

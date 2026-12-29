@@ -96,10 +96,14 @@ export function useScrollDirector(): void {
       const params = new URLSearchParams(window.location.search);
       const raw = params.get('chapter');
       if (!raw) return;
-      let index = chapterIndexById(raw);
-      if (!Number.isNaN(Number(raw)) && raw.trim() !== '') {
-        const n = Number(raw);
-        index = raw.toLowerCase().includes('next') ? CHAPTERS.length - 1 : n === 9 ? 9 : raw === '09' ? 9 : Math.floor(n);
+      let index: number;
+      if (/^\d+$/.test(raw.trim())) {
+        // Numeric deep links are 1-based chapter numbers (1..10); 0 is the opener.
+        const n = Number(raw.trim());
+        index = n === 0 ? 0 : n - 1;
+      } else {
+        // Chapter ids plus legacy aliases (prologue, core, truth, human, next-signal).
+        index = chapterIndexById(raw);
       }
       index = Math.min(Math.max(index, 0), CHAPTERS.length - 1);
       const chapter = CHAPTERS[index];
@@ -170,8 +174,8 @@ export function useScrollDirector(): void {
         if (res.chapterIndex === 0) scrollRuntime.warpSuppressed = false;
       }
 
-      // Truth choreography cues
-      const truth = clamp01(scrollState.byId.truth ?? 0);
+      // Chapter 09 — Creator Reveal choreography cues
+      const truth = clamp01(scrollState.byId.reveal ?? scrollState.reveal ?? 0);
       if (truth >= REVELATION.beats.nameStart && !state().revealed) {
         state().markRevealed();
       }
@@ -197,7 +201,7 @@ export function useScrollDirector(): void {
       // Audio mood + ducking
       const cur = state();
       if (cur.soundOn) {
-        const chapterScene = CHAPTERS[Math.min(Math.max(cur.chapterIndex, 0), CHAPTERS.length - 1)]?.scene ?? 'signal';
+        const chapterScene = CHAPTERS[Math.min(Math.max(cur.chapterIndex, 0), CHAPTERS.length - 1)]?.scene ?? 'first-contact';
         const scene = cur.activeDomain ?? chapterScene;
         const moodKey = `${scene}:${cur.revealed ? 'r' : 'n'}`;
         if (moodKey !== lastMoodKey) {

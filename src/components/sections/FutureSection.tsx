@@ -6,10 +6,10 @@ import { CHAPTERS, FUTURE_AMBITIONS } from '@/data/story';
 import { useExperience } from '@/lib/store';
 import { IconLock } from '@/components/ui/Icons';
 
-const chapter = CHAPTERS[6];
+const chapter = CHAPTERS[7];
 
 /**
- * Chapter 06 — the Unwritten Future. Six ambitions are shown as deliberately
+ * Chapter 08 — the Unwritten Future. Six ambitions are shown as deliberately
  * locked portals. Selecting one (in 3D or here) opens an honest note about
  * what it is: a direction, not an achievement.
  */
@@ -20,7 +20,7 @@ export function FutureSection() {
   const active = FUTURE_AMBITIONS.find((item) => item.id === activePortal) ?? null;
 
   return (
-    <div className="chapter-copy chapter-fill future-copy" style={accent}>
+    <div className="chapter-copy v2-copy chapter-fill future-copy" style={accent}>
       <div style={{ maxWidth: '36rem' }}>
         <p className="eyebrow" style={{ color: chapter.accent[0] }}>
           CHAPTER {chapter.number} · TOMORROW

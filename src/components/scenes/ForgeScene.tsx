@@ -68,7 +68,7 @@ function Installation({ project, index, position }: { project: Project; index: n
             <>
               <mesh>
                 <torusGeometry args={[1.75, 0.14, 14, 72]} />
-                <meshStandardMaterial color="#0f3b33" metalness={0.95} roughness={0.22} emissive="#2FE1C0" emissiveIntensity={0.45} envMapIntensity={1.3} />
+                <meshStandardMaterial color="#0f3b33" metalness={0.95} roughness={0.22} emissive="#56e8ff" emissiveIntensity={0.45} envMapIntensity={1.3} />
               </mesh>
               <mesh position={[0, 0, -0.4]}>
                 <cylinderGeometry args={[1.5, 1.5, 0.12, 48]} />
@@ -77,15 +77,15 @@ function Installation({ project, index, position }: { project: Project; index: n
               {/* V emblem */}
               <mesh position={[-0.42, 0.05, 0.08]} rotation={[0, 0, -0.5]}>
                 <boxGeometry args={[0.3, 1.75, 0.22]} />
-                <meshStandardMaterial color="#cdfff2" metalness={0.85} roughness={0.18} emissive="#2FE1C0" emissiveIntensity={0.95} />
+                <meshStandardMaterial color="#cdfff2" metalness={0.85} roughness={0.18} emissive="#56e8ff" emissiveIntensity={0.95} />
               </mesh>
               <mesh position={[0.42, 0.05, 0.08]} rotation={[0, 0, 0.5]}>
                 <boxGeometry args={[0.3, 1.75, 0.22]} />
-                <meshStandardMaterial color="#cdfff2" metalness={0.85} roughness={0.18} emissive="#2FE1C0" emissiveIntensity={0.95} />
+                <meshStandardMaterial color="#cdfff2" metalness={0.85} roughness={0.18} emissive="#56e8ff" emissiveIntensity={0.95} />
               </mesh>
               <mesh position={[0, -0.62, 0.1]} rotation={[0, 0, Math.PI / 4]}>
                 <boxGeometry args={[0.5, 0.5, 0.2]} />
-                <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.5} />
+                <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.5} />
               </mesh>
             </>
           )}
@@ -98,24 +98,24 @@ function Installation({ project, index, position }: { project: Project; index: n
               </mesh>
               <mesh position={[0, 0.55, 0.13]}>
                 <planeGeometry args={[0.75, 0.75]} />
-                <meshBasicMaterial color="#8555FF" toneMapped={false} transparent opacity={0.9} />
+                <meshBasicMaterial color="#7655d9" toneMapped={false} transparent opacity={0.9} />
               </mesh>
               {/* sound waves */}
               {[0.95, 1.25, 1.55].map((r, i) => (
                 <mesh key={i} position={[0, 0.55, 0.02]} rotation={[0, 0, -Math.PI / 4]}>
                   <torusGeometry args={[r, 0.035, 6, 32, Math.PI / 2]} />
-                  <meshBasicMaterial color="#c9b8ff" toneMapped={false} transparent opacity={0.8 - i * 0.2} blending={THREE.AdditiveBlending} depthWrite={false} />
+                  <meshBasicMaterial color="#7655d9" toneMapped={false} transparent opacity={0.8 - i * 0.2} blending={THREE.AdditiveBlending} depthWrite={false} />
                 </mesh>
               ))}
               {[-0.45, -0.85].map((y, i) => (
                 <mesh key={i} position={[0, y, 0.13]}>
                   <planeGeometry args={[0.95 - i * 0.2, 0.07]} />
-                  <meshBasicMaterial color="#f0c58a" toneMapped={false} transparent opacity={0.75} />
+                  <meshBasicMaterial color="#d5b27a" toneMapped={false} transparent opacity={0.75} />
                 </mesh>
               ))}
               <mesh position={[0, -1.05, 0.13]}>
                 <circleGeometry args={[0.16, 24]} />
-                <meshBasicMaterial color="#f0c58a" toneMapped={false} />
+                <meshBasicMaterial color="#d5b27a" toneMapped={false} />
               </mesh>
             </>
           )}
@@ -189,7 +189,7 @@ function Installation({ project, index, position }: { project: Project; index: n
 
 export function ForgeScene() {
   const cfg = useQualityConfig();
-  const envTex = useMemo(() => makeGradientEnv('#3c2b1c', '#12131f', '#05060a'), []);
+  const envTex = useMemo(() => makeGradientEnv('#3c2b1c', '#12131f', '#03040a'), []);
   const coreRef = useRef<THREE.Group>(null);
   const layout = useMemo(() => {
     const n = PROJECTS.length;
@@ -231,7 +231,7 @@ export function ForgeScene() {
       <ambientLight intensity={0.4} color="#5c4d7a" />
       <directionalLight position={[-12, 20, 14]} intensity={1.6} color="#ffd6a4" />
       <directionalLight position={[14, 8, 10]} intensity={0.7} color="#86c8ff" />
-      <pointLight position={[2, 8, 8]} intensity={480} distance={50} decay={2} color="#ffb36b" />
+      <pointLight position={[2, 8, 8]} intensity={480} distance={50} decay={2} color="#d5b27a" />
 
       {/* ============ FORGE HALL ============ */}
       {/* great arch */}
@@ -242,16 +242,16 @@ export function ForgeScene() {
         </mesh>
         <mesh position={[0, -0.2, 0.5]}>
           <torusGeometry args={[9.4, 0.06, 8, 96, Math.PI]} />
-          <meshBasicMaterial color="#f0c58a" toneMapped={false} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#d5b27a" toneMapped={false} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
         <group ref={coreRef} position={[0, 5.6, -1]}>
           <mesh>
             <torusGeometry args={[1.9, 0.12, 10, 64]} />
-            <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.22} emissive="#7a431f" emissiveIntensity={0.8} envMapIntensity={1.4} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.22} emissive="#7a431f" emissiveIntensity={0.8} envMapIntensity={1.4} />
           </mesh>
           <mesh rotation={[0, 0, Math.PI / 3]}>
             <torusGeometry args={[2.5, 0.05, 8, 72]} />
-            <meshBasicMaterial color="#53E8FF" toneMapped={false} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
           <Glow scale={[10, 10]} color="#ff9a4d" opacity={0.7} />
           <Glow scale={[4, 4]} color="#fff1dc" opacity={0.95} />
@@ -267,7 +267,7 @@ export function ForgeScene() {
           </mesh>
           <mesh position={[x < 0 ? 0.78 : -0.78, 11, 0]}>
             <boxGeometry args={[0.06, 18, 0.4]} />
-            <meshBasicMaterial color={i % 2 === 0 ? '#f0c58a' : '#53E8FF'} toneMapped={false} transparent opacity={0.75} />
+            <meshBasicMaterial color={i % 2 === 0 ? '#d5b27a' : '#56e8ff'} toneMapped={false} transparent opacity={0.75} />
           </mesh>
           <mesh position={[0, 22, 0]}>
             <boxGeometry args={[2.4, 0.7, 2.4]} />
@@ -287,13 +287,13 @@ export function ForgeScene() {
             <octahedronGeometry args={[0.24, 0]} />
             <meshBasicMaterial color="#ffe6c2" toneMapped={false} />
           </mesh>
-          <Glow position={[0, -5.2, 0]} scale={[4.5, 4.5]} color="#ffb36b" opacity={0.6} />
+          <Glow position={[0, -5.2, 0]} scale={[4.5, 4.5]} color="#d5b27a" opacity={0.6} />
         </group>
       ))}
 
-      <VolumetricBeam args={[1.4, 7, 34]} position={[-8.5, 18, -2]} color="#f0c58a" opacity={0.13} />
-      <VolumetricBeam args={[1.4, 7, 34]} position={[9.5, 18, -2]} color="#53E8FF" opacity={0.1} />
-      <VolumetricBeam args={[0.8, 4, 30]} position={[2.2, 18, 2]} color="#ffb36b" opacity={0.12} />
+      <VolumetricBeam args={[1.4, 7, 34]} position={[-8.5, 18, -2]} color="#d5b27a" opacity={0.13} />
+      <VolumetricBeam args={[1.4, 7, 34]} position={[9.5, 18, -2]} color="#56e8ff" opacity={0.1} />
+      <VolumetricBeam args={[0.8, 4, 30]} position={[2.2, 18, 2]} color="#d5b27a" opacity={0.12} />
 
       {/* forge floor */}
       <mesh position={[0, -2.6, -6]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -302,10 +302,10 @@ export function ForgeScene() {
       </mesh>
       <mesh position={[2.2, -2.55, -2]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[7.2, 7.45, 96]} />
-        <meshBasicMaterial color="#f0c58a" transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#d5b27a" transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
       <TickRing radius={9} count={72} length={0.5} width={0.05} color="#ffd3a1" opacity={0.35} longEvery={6} position={[2.2, -2.54, -2]} rotation={[-Math.PI / 2, 0, 0]} />
-      <EnergyRing inner={10.5} outer={10.75} color="#F0C58A" colorB="#ffffff" opacity={0.3} speed={0.05} arcs={2} position={[2.2, -2.5, -2]} rotation={[-Math.PI / 2, 0, 0]} />
+      <EnergyRing inner={10.5} outer={10.75} color="#d5b27a" colorB="#ffffff" opacity={0.3} speed={0.05} arcs={2} position={[2.2, -2.5, -2]} rotation={[-Math.PI / 2, 0, 0]} />
       <Glow position={[2, -2.4, -4]} scale={[80, 24]} color="#6b3f22" opacity={0.42} />
 
       {/* ============ INSTALLATIONS ============ */}
@@ -317,7 +317,7 @@ export function ForgeScene() {
         count={Math.round(680 * cfg.density)}
         spread={[36, 20, 32]}
         shape="box"
-        color="#ff9a52"
+        color="#a96c4c"
         colorB="#ffe6c2"
         size={4.6}
         opacity={0.62}
@@ -328,8 +328,8 @@ export function ForgeScene() {
         count={Math.round(260 * cfg.density)}
         spread={[40, 22, 26]}
         shape="box"
-        color="#53E8FF"
-        colorB="#9fefff"
+        color="#56e8ff"
+        colorB="#f2f4f8"
         size={3.6}
         opacity={0.4}
         speed={0.5}

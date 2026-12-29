@@ -1,22 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import clsx from 'clsx';
 import { useExperience, PREFS_KEY } from '@/lib/store';
 import { detectQuality, detectWebGL, prefersReducedMotion, QUALITY_CONFIG } from '@/lib/quality';
-import { OriginSigil } from '@/components/identity/Mark';
+import { NexusLoader } from '@/components/loading/NexusLoader';
 import Experience from './Experience';
 import EditorialExperience from './EditorialExperience';
 
 /**
- * Top-level runtime switch.
- *  - hydrates persisted preferences,
- *  - reads URL overrides (`?quality=`, `?editorial=1`, `?webgl=off`, `?chapter=`, `?p=`),
- *  - detects WebGL and reduced-motion preferences,
- *  - hides the neutral boot veil (no text spoilers),
- *  - swaps the favicon from the letter-less origin sigil to the PV monogram
- *    only after the Chapter 07 reveal,
- *  - chooses between the immersive 3D experience and the editorial edition.
+ * Top-level runtime switch for NEXUS INFINITY 2.0.
+ *
+ *  - hydrates persisted preferences and URL overrides (`?quality=`,
+ *    `?editorial=1`, `?webgl=off`, `?chapter=`, `?p=`, `?skipLoader=1`),
+ *  - runs the five-stage cinematic loader for every normal visit (unless a
+ *    deep link, skip flag, reduced-motion preference or editorial/webgl
+ *    fallback bypasses it),
+ *  - renders the immersive Experience behind the loader once layout settles,
+ *    then dissolves the loader on Entry / Skip,
+ *  - falls back to the editorial edition when WebGL is unavailable, motion is
+ *    reduced, or the GPU context is lost,
+ *  - swaps the favicon to the final Meridian Seal only after the reveal
+ *    (or immediately in the editorial edition, which is inherently revealed).
  */
 export default function ExperienceRoot() {
   const hydrated = useExperience((s) => s.hydrated);
@@ -25,7 +29,10 @@ export default function ExperienceRoot() {
   const reducedMotion = useExperience((s) => s.reducedMotion);
   const revealed = useExperience((s) => s.revealed);
   const quality = useExperience((s) => s.quality);
-  const [bootDone, setBootDone] = useState(false);
+
+  const [bypassLoader, setBypassLoader] = useState(false);
+  const [loaderMounted, setLoaderMounted] = useState(true);
+  const [loaderLeaving, setLoaderLeaving] = useState(false);
 
   /* ---- one-time init after mount ---------------------------------- */
   useEffect(() => {
@@ -33,7 +40,20 @@ export default function ExperienceRoot() {
     st.hydrate();
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('editorial') === '1') st.setForceEditorial(true);
+    // URL editorial override is session-only; it must not rewrite stored prefs.
+    if (params.get('editorial') === '1') {
+      useExperience.setState({ forceEditorial: true });
+    }
+
+    // Deep links (?chapter= / ?p=) and ?skipLoader=1 bypass the loader.
+    if (
+      params.has('chapter') ||
+      params.has('p') ||
+      params.get('skipLoader') === '1' ||
+      params.get('editorial') === '1'
+    ) {
+      setBypassLoader(true);
+    }
 
     let stored: string | null = null;
     try {
@@ -65,46 +85,88 @@ export default function ExperienceRoot() {
     return () => mq?.removeEventListener?.('change', onChange);
   }, []);
 
-  /* ---- retire the boot veil --------------------------------------- */
-  useEffect(() => {
-    if (!hydrated || webglOk === null) return;
-    const timer = window.setTimeout(() => setBootDone(true), 480);
-    return () => window.clearTimeout(timer);
-  }, [hydrated, webglOk]);
-
   /* ---- favicon swap after the reveal ------------------------------ */
+  const showEditorial = hydrated && webglOk !== null && (forceEditorial || reducedMotion || webglOk === false);
   useEffect(() => {
     if (!hydrated) return;
-    const href = revealed ? '/brand/pv-monogram.svg' : '/icon.svg';
+    const finalBrand = revealed || showEditorial;
+    const href = finalBrand ? '/brand/insignia-final.svg' : '/icon.svg';
     document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]').forEach((link) => {
       if (!link.href.endsWith(href)) link.href = href;
       if (!link.type) link.type = 'image/svg+xml';
     });
-  }, [hydrated, revealed]);
+  }, [hydrated, revealed, showEditorial]);
 
-  const showEditorial = hydrated && webglOk !== null && (forceEditorial || reducedMotion || webglOk === false);
   const ready = hydrated && webglOk !== null;
+  const showLoader = ready && !showEditorial && !bypassLoader && loaderMounted;
+
+  /* ---- lock page scroll while the loading theatre is on screen ---- */
+  useEffect(() => {
+    if (!showLoader) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+  }, [showLoader]);
+
+  const focusMain = () => {
+    requestAnimationFrame(() => {
+      const main = document.getElementById('main-content');
+      if (main) {
+        main.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    });
+  };
+
+  const handleEnter = ({ sound }: { sound: boolean }) => {
+    if (loaderLeaving) return;
+    const st = useExperience.getState();
+    if (sound) st.establishUplink();
+    else st.setSoundOn(false);
+    setLoaderLeaving(true);
+    window.setTimeout(() => {
+      setLoaderMounted(false);
+      focusMain();
+    }, 760);
+  };
+
+  const handleSkip = () => {
+    const st = useExperience.getState();
+    st.setSoundOn(false);
+    setLoaderLeaving(false);
+    setLoaderMounted(false);
+    focusMain();
+  };
+
+  const handleOpenEditorial = () => {
+    setLoaderMounted(false);
+    useExperience.getState().setForceEditorial(true);
+  };
+
   const cfg = QUALITY_CONFIG[quality];
 
   return (
     <>
-      {ready ? (
-        showEditorial ? (
-          <EditorialExperience />
-        ) : (
-          <Experience />
-        )
-      ) : null}
+      {ready ? showEditorial ? <EditorialExperience /> : <Experience /> : null}
 
       {/* CSS film grain only on tiers without the GPU noise pass */}
       {ready && !showEditorial && cfg.grainOverlay ? <div className="grain-overlay" aria-hidden="true" /> : null}
 
-      <div className={clsx('boot-veil', bootDone && 'is-done')} aria-hidden="true">
-        <div className="boot-mark">
-          <OriginSigil size={46} />
-          <div className="boot-bar" />
-        </div>
-      </div>
+      {showLoader ? (
+        <NexusLoader
+          onEnter={handleEnter}
+          onSkip={handleSkip}
+          onOpenEditorial={handleOpenEditorial}
+          leaving={loaderLeaving}
+        />
+      ) : null}
     </>
   );
 }

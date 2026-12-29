@@ -114,7 +114,7 @@ export function HumanScene() {
             opacity={0.62}
           />
         </mesh>
-        <TickRing radius={13.6} count={64} length={0.3} width={0.035} color="#f0c58a" opacity={0.38} longEvery={8} longFactor={2.2} />
+        <TickRing radius={13.6} count={64} length={0.3} width={0.035} color="#d5b27a" opacity={0.38} longEvery={8} longFactor={2.2} />
         <TickRing radius={17.5} count={40} length={0.22} width={0.03} color="#8fb0e8" opacity={0.24} longEvery={5} longFactor={2} />
       </group>
 

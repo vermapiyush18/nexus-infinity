@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "generator": "scripts/build-assets.mjs",
+  "models": [
+    {
+      "key": "void-engine",
+      "url": "/models/void-engine.glb",
+      "bytes": 1943252
+    },
+    {
+      "key": "intelligence-core",
+      "url": "/models/intelligence-core.glb",
+      "bytes": 671072
+    },
+    {
+      "key": "domain-gate",
+      "url": "/models/domain-gate.glb",
+      "bytes": 529068
+    },
+    {
+      "key": "vault-tablet",
+      "url": "/models/vault-tablet.glb",
+      "bytes": 74024
+    },
+    {
+      "key": "forge-dais",
+      "url": "/models/forge-dais.glb",
+      "bytes": 151036
+    },
+    {
+      "key": "relic-veyra",
+      "url": "/models/relic-veyra.glb",
+      "bytes": 91220
+    },
+    {
+      "key": "relic-voxalarm",
+      "url": "/models/relic-voxalarm.glb",
+      "bytes": 188416
+    },
+    {
+      "key": "relic-archive",
+      "url": "/models/relic-archive.glb",
+      "bytes": 59028
+    },
+    {
+      "key": "signal-gate",
+      "url": "/models/signal-gate.glb",
+      "bytes": 582360
+    },
+    {
+      "key": "origin-insignia",
+      "url": "/models/origin-insignia.glb",
+      "bytes": 278916
+    },
+    {
+      "key": "listener-probe",
+      "url": "/models/listener-probe.glb",
+      "bytes": 191660
+    },
+    {
+      "key": "future-horizon",
+      "url": "/models/future-horizon.glb",
+      "bytes": 186012
+    }
+  ],
+  "textures": [
+    {
+      "url": "/public/textures/hull-normal.png",
+      "bytes": 460346
+    },
+    {
+      "url": "/public/textures/hull-roughness.png",
+      "bytes": 187246
+    }
+  ]
+}

@@ -21,7 +21,9 @@ export interface ScrollSnapshot {
   pointerY: number;
   /** Per-chapter progress keyed by chapter id. */
   byId: Record<string, number>;
-  /** Progress through the revelation chapter specifically. */
+  /** Progress through Chapter 09 (reveal) specifically. */
+  reveal: number;
+  /** Legacy alias of `reveal` kept for compatibility with older scene files. */
   truth: number;
   /** True once the layout has been measured. */
   ready: boolean;
@@ -36,6 +38,7 @@ export const scrollState: ScrollSnapshot = {
   pointerX: 0,
   pointerY: 0,
   byId: Object.fromEntries(CHAPTER_IDS.map((id) => [id, 0])),
+  reveal: 0,
   truth: 0,
   ready: false,
 };
@@ -128,10 +131,63 @@ export function computeScroll(
   scrollState.velocity = velocity;
   scrollState.pointerX = pointerX;
   scrollState.pointerY = pointerY;
-  scrollState.truth = scrollState.byId.truth ?? 0;
+  scrollState.reveal = scrollState.byId.reveal ?? 0;
+  scrollState.truth = scrollState.reveal;
   scrollState.ready = true;
 
   return { chapterIndex, changed, progress, global, sectionHeight };
+}
+
+/**
+ * Cross-browser window scroll. Native `behavior: 'smooth'` proved unreliable
+ * when the WebGL canvas is saturating the compositor (notably on software GL),
+ * so smooth chapter travel uses a short rAF tween that any manual input
+ * cancels immediately. Reduced motion always passes `smooth = false`.
+ */
+let activeScrollRaf = 0;
+let cancelActiveScroll: (() => void) | null = null;
+
+export function scrollWindowTo(top: number, smooth = false): void {
+  const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+  const target = Math.min(Math.max(top, 0), max);
+  if (cancelActiveScroll) cancelActiveScroll();
+  if (!smooth) {
+    window.scrollTo({ top: target, behavior: 'auto' });
+    return;
+  }
+  const startY = window.scrollY;
+  const delta = target - startY;
+  if (Math.abs(delta) < 2) return;
+  const duration = Math.min(1600, Math.max(560, Math.abs(delta) * 0.22));
+  const start = performance.now();
+
+  const cleanup = () => {
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', cancel);
+    window.removeEventListener('pointerdown', cancel);
+    activeScrollRaf = 0;
+    cancelActiveScroll = null;
+  };
+  function cancel() {
+    if (activeScrollRaf) cancelAnimationFrame(activeScrollRaf);
+    cleanup();
+  }
+  cancelActiveScroll = cancel;
+  window.addEventListener('wheel', cancel, { passive: true });
+  window.addEventListener('touchstart', cancel, { passive: true });
+  window.addEventListener('keydown', cancel);
+  window.addEventListener('pointerdown', cancel);
+
+  const step = (now: number) => {
+    if (!cancelActiveScroll) return;
+    const t = Math.min(1, (now - start) / duration);
+    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    window.scrollTo({ top: startY + delta * eased, behavior: 'auto' });
+    if (t < 1) activeScrollRaf = requestAnimationFrame(step);
+    else cleanup();
+  };
+  activeScrollRaf = requestAnimationFrame(step);
 }
 
 /** Scroll a chapter's top to the viewport top. */
@@ -141,7 +197,7 @@ export function scrollToChapter(chapterIndex: number, smooth = true): boolean {
   const node = document.querySelector<HTMLElement>(`[data-chapter="${id}"]`);
   if (!node) return false;
   const top = node.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top: top + 2, behavior: smooth ? 'smooth' : 'auto' });
+  scrollWindowTo(top + 2, smooth);
   return true;
 }
 
@@ -154,7 +210,7 @@ export function scrollToChapterProgress(chapterId: string, progress: number, smo
   const clamped = Math.min(1, Math.max(0, progress));
   // keep the viewport centre inside the chapter even for very short sections
   const target = top + span * clamped + (clamped === 0 ? 1 : 0);
-  window.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'auto' });
+  scrollWindowTo(target, smooth);
   return true;
 }
 

@@ -128,7 +128,7 @@ export function IntelligenceCoreScene() {
   );
   const auraUniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color('#53E8FF') },
+      uColor: { value: new THREE.Color('#56e8ff') },
       uOpacity: { value: 0.5 },
     }),
     [],
@@ -246,7 +246,7 @@ export function IntelligenceCoreScene() {
     if (auraMat.current) {
       const warm = mode > 1.5 && mode < 2.5;
       const gold = mode >= 2.5;
-      auraMat.current.uniforms.uColor.value.set(warm ? '#FFB36B' : gold ? '#FFE2B0' : '#53E8FF');
+      auraMat.current.uniforms.uColor.value.set(warm ? '#d5b27a' : gold ? '#FFE2B0' : '#56e8ff');
       auraMat.current.uniforms.uOpacity.value = 0.32 + wake * 0.45 + Math.sin(t * 1.2) * 0.06;
     }
     if (group.current) {
@@ -326,7 +326,7 @@ export function IntelligenceCoreScene() {
       <color attach="background" args={['#030712']} />
       <fog attach="fog" args={['#030712', 24, 84]} />
       <ambientLight intensity={0.55} color="#3c5592" />
-      <pointLight position={[CORE_X, CORE_Y, 6]} intensity={650} distance={50} decay={2} color="#53E8FF" />
+      <pointLight position={[CORE_X, CORE_Y, 6]} intensity={650} distance={50} decay={2} color="#56e8ff" />
       <pointLight position={[CORE_X - 12, CORE_Y + 8, 8]} intensity={300} distance={60} decay={2} color="#ffb070" />
 
       {/* ============ THE CORE ASSEMBLY ============ */}
@@ -371,20 +371,20 @@ export function IntelligenceCoreScene() {
             </mesh>
             <mesh rotation={[0, 0, 0]}>
               <torusGeometry args={[3.5, 0.028, 8, 128]} />
-              <meshBasicMaterial color="#7fe9ff" toneMapped={false} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
+              <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
             </mesh>
           </group>
           <group ref={ringB}>
             <mesh rotation={[Math.PI / 2.4, 0.3, 0]}>
               <torusGeometry args={[4.15, 0.075, 10, 128]} />
-              <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.2} />
+              <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.2} />
             </mesh>
             {[0, 1, 2].map((i) => {
               const a = (i / 3) * Math.PI * 2;
               return (
                 <mesh key={i} position={[Math.cos(a) * 4.15, Math.sin(a) * 4.15, 0]} rotation={[0, 0, a]}>
                   <boxGeometry args={[0.62, 0.36, 0.5]} />
-                  <meshStandardMaterial color="#f0c58a" metalness={1} roughness={0.25} envMapIntensity={1.2} />
+                  <meshStandardMaterial color="#d5b27a" metalness={1} roughness={0.25} envMapIntensity={1.2} />
                 </mesh>
               );
             })}
@@ -392,16 +392,16 @@ export function IntelligenceCoreScene() {
           <group ref={ringC}>
             <mesh rotation={[1.2, 0.2, 0.4]}>
               <torusGeometry args={[5.0, 0.045, 8, 128]} />
-              <meshBasicMaterial color="#b08cff" toneMapped={false} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
+              <meshBasicMaterial color="#7655d9" toneMapped={false} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} />
             </mesh>
           </group>
 
           <TickRing radius={5.9} count={72} length={0.28} width={0.035} color="#8fe0ff" opacity={0.4} longEvery={6} longFactor={2.2} />
-          <EnergyRing inner={6.4} outer={6.56} color="#53E8FF" colorB="#ffffff" opacity={0.5} speed={0.1} arcs={2} base={0.1} />
+          <EnergyRing inner={6.4} outer={6.56} color="#56e8ff" colorB="#ffffff" opacity={0.5} speed={0.1} arcs={2} base={0.1} />
           <EnergyRing inner={7.1} outer={7.16} color="#6f6bff" colorB="#dfe8ff" opacity={0.28} speed={-0.06} arcs={1} base={0.06} />
 
           <Glow scale={[22, 22]} color="#2f6fff" opacity={0.32} />
-          <Glow scale={[9, 9]} color="#7fe9ff" opacity={0.42} />
+          <Glow scale={[9, 9]} color="#56e8ff" opacity={0.42} />
 
           {/* output beams for inference mode */}
           <group ref={beams} visible={false}>

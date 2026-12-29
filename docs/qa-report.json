@@ -1,0 +1,743 @@
+{
+  "base": "http://localhost:3100",
+  "when": "2026-12-28T16:17:04.177Z",
+  "total": 147,
+  "failed": 0,
+  "results": [
+    {
+      "ok": true,
+      "label": "Loader: Skip is available on the first frame",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Loader: reaches ready via real tasks",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Loader: progress is monotonic",
+      "detail": "samples=2, min=46, max=100"
+    },
+    {
+      "ok": true,
+      "label": "Loader: exactly 5 stages rendered",
+      "detail": "count=5"
+    },
+    {
+      "ok": true,
+      "label": "Loader: Intelligence Core / Entry stage exercised",
+      "detail": "seen=awakening,entry"
+    },
+    {
+      "ok": true,
+      "label": "Loader: 100% + entry choices",
+      "detail": "{\"pct\":\"100\",\"count\":\"13 / 13 tasks\",\"entry\":true,\"progressRole\":\"progressbar\"}"
+    },
+    {
+      "ok": true,
+      "label": "Loader: all real tasks counted",
+      "detail": "13 / 13 tasks"
+    },
+    {
+      "ok": true,
+      "label": "Entry: loader unmounts after sound entry",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Entry: immersive experience mounted",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Entry: single persistent WebGL canvas",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "Entry: reveal state false at Chapter 01",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Entry: focus moved to main content",
+      "detail": "focus=main-content"
+    },
+    {
+      "ok": true,
+      "label": "Entry: visit session committed",
+      "detail": "{\"visits\":1,\"lastVisit\":\"2026-12-28T16:08:57.757Z\",\"version\":2}"
+    },
+    {
+      "ok": true,
+      "label": "Entry: sound enabled by explicit choice",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Loader: returning visit reuses session/cache",
+      "detail": "Welcome back — cached resources were reused."
+    },
+    {
+      "ok": true,
+      "label": "Loader flow: zero console/page errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Skip: exits loading theatre immediately",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Skip: immersive experience available",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Skip: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Deep link: loader bypassed for ?chapter=&p=",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Deep link: ?chapter=void-engine lands on Ch03",
+      "detail": "{\"loader\":0,\"tag\":\"03\",\"title\":\"Void Engine\"}"
+    },
+    {
+      "ok": true,
+      "label": "Deep link: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Deep link: numeric ?chapter=4 maps 1-based to Ch04",
+      "detail": "{\"loader\":0,\"tag\":\"04\",\"title\":\"Intelligence Awakening\"}"
+    },
+    {
+      "ok": true,
+      "label": "ch01-first-contact: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch01-first-contact: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch01-first-contact: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch01-first-contact: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch01-first-contact: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch01-lines: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch01-lines: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch01-lines: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch01-lines: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch01-lines: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch02-birth: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch02-birth: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch02-birth: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch02-birth: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch02-birth: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch03-void-engine: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch03-void-engine: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch03-void-engine: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch03-void-engine: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch03-void-engine: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch04-intelligence: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch04-intelligence: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch04-intelligence: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch04-intelligence: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch04-intelligence: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch05-seven-domains: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch05-seven-domains: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch05-seven-domains: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch05-seven-domains: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch05-seven-domains: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch06-memory-vault: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch06-memory-vault: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch06-memory-vault: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch06-memory-vault: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch06-memory-vault: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch07-creators-forge: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch07-creators-forge: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch07-creators-forge: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch07-creators-forge: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch07-creators-forge: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch08-unwritten-future: identity withheld",
+      "detail": "name=false imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch08-unwritten-future: no portrait network requests",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch08-unwritten-future: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch08-unwritten-future: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch08-unwritten-future: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: no name/photo in visible DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-a-preline: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: no name/photo in visible DOM",
+      "detail": "name=false imgs=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-b-confirmed: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: identity revealed",
+      "detail": "imgs="
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-c-name: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: identity revealed",
+      "detail": "imgs=/images/piyush/avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: only selected photograph rendered",
+      "detail": "/images/piyush/avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: only selected portrait requested",
+      "detail": "avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch09-reveal-d-profile: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: identity revealed",
+      "detail": "imgs=/images/piyush/avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: only selected photograph rendered",
+      "detail": "/images/piyush/avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: only selected portrait requested",
+      "detail": "avatar-square.webp"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: single canvas, no loader",
+      "detail": "canvas=1"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "ch10-next-connection: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Domain: dossier opens over hub",
+      "detail": "{\"dossier\":true,\"dossierTitle\":\"The Intelligence Realm\",\"canvasSame\":true,\"canvasCount\":1}"
+    },
+    {
+      "ok": true,
+      "label": "Domain: same single canvas survives worldlet flight",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Domain: switcher moves to another worldlet",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Domain: dossier closes / returns to hub",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Persistent canvas: rail jump to Ch06 keeps identical canvas",
+      "detail": "{\"canvasSame\":true,\"tag\":\"06\",\"title\":\"Memory Vault\"}"
+    },
+    {
+      "ok": true,
+      "label": "Domain flow: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Gating: Chapter 10 rail item locked before reveal",
+      "detail": "{\"count\":10,\"lastDisabled\":true,\"lastLabel\":\"Chapter 10: Next Connection (locked until the Creator Reveal)\"}"
+    },
+    {
+      "ok": true,
+      "label": "Gating: locked Ch10 cannot be opened",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reveal: profile layer CTA present at p=0.90",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reveal CTA: moves to Chapter 10 Next Connection",
+      "detail": "{\"tag\":\"10\",\"title\":\"Next Connection\",\"contact\":true,\"revealed\":\"true\",\"lastRailDisabled\":false}"
+    },
+    {
+      "ok": true,
+      "label": "Reveal: HUD + Ch10 unlock after nameStart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reveal flow: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Mobile loader: skip + entry visible, no overflow",
+      "detail": "{\"skip\":true,\"entry\":true,\"hOverflow\":0}"
+    },
+    {
+      "ok": true,
+      "label": "Mobile loader: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch01: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch02: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch03: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch04: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch05: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch06: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch07: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch08: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-name: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-name: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-profile: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch09-profile: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "mobile-ch10: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: no loader, no WebGL canvas",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: Ch09 Creator Reveal language present",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: no stale Chapter 07 reveal copy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: editorial is revealed (name + selected photo path)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "Editorial: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Editorial mobile: no horizontal overflow",
+      "detail": "overflow=0"
+    },
+    {
+      "ok": true,
+      "label": "Editorial mobile: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reduced motion: loader skipped, editorial edition shown directly",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reduced motion: no WebGL canvas mounted",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Reduced motion: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "WebGL fallback: editorial edition explains WebGL unavailable",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "WebGL fallback: zero errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "404: correct HTTP status",
+      "detail": "status=404"
+    },
+    {
+      "ok": true,
+      "label": "404: new copy + return link",
+      "detail": "\"Return to First Contact\""
+    },
+    {
+      "ok": true,
+      "label": "404: no unexpected console errors",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Degraded loader: failures surfaced without dead end",
+      "detail": "Some optional resources were skipped.Fetching and parsing authored 3D assets: Failed to fetchRetry loadingOpen calm edition"
+    },
+    {
+      "ok": true,
+      "label": "Degraded loader: Retry + calm edition escape hatch available",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "Degraded loader: calm editorial opens",
+      "detail": ""
+    }
+  ]
+}

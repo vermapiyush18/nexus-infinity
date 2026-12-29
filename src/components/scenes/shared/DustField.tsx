@@ -40,9 +40,12 @@ const vertex = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     float tw = mix(1.0, 0.6 + 0.4 * sin(uTime * (0.35 + aPhase * 1.4) + ph * 3.1), uTwinkle);
-    vAlpha = tw;
+    // Fade and size-clamp particles that drift close to the lens: a single
+    // near-camera additive point can otherwise cover the whole frame.
+    float dist = -mv.z;
+    vAlpha = tw * smoothstep(1.4, 6.5, dist);
     vMix = aPhase;
-    gl_PointSize = uSize * aScale * uPixelRatio * (260.0 / max(-mv.z, 0.6));
+    gl_PointSize = min(uSize * aScale * uPixelRatio * (260.0 / max(dist, 0.6)), 48.0 * uPixelRatio);
   }
 `;
 

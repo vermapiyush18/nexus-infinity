@@ -56,13 +56,13 @@ function Crane({ position, height, span, rotation }: { position: [number, number
         </mesh>
         <mesh position={[span * 0.74, -1.6, 0]}>
           <boxGeometry args={[0.05, 3.2, 0.05]} />
-          <meshBasicMaterial color="#f0c58a" toneMapped={false} transparent opacity={0.8} />
+          <meshBasicMaterial color="#d5b27a" toneMapped={false} transparent opacity={0.8} />
         </mesh>
         <mesh position={[span * 0.74, -3.3, 0]} rotation={[0, 0, Math.PI / 4]}>
           <boxGeometry args={[0.34, 0.34, 0.34]} />
           <meshBasicMaterial color="#ffd9a8" toneMapped={false} />
         </mesh>
-        <Glow position={[span * 0.74, -3.3, 0]} scale={[2.6, 2.6]} color="#ffb36b" opacity={0.85} />
+        <Glow position={[span * 0.74, -3.3, 0]} scale={[2.6, 2.6]} color="#d5b27a" opacity={0.85} />
         <mesh position={[span * 0.74, 0.16, 0]}>
           <sphereGeometry args={[0.16, 12, 12]} />
           <meshBasicMaterial color="#ff5a4a" toneMapped={false} />
@@ -77,7 +77,7 @@ function LockedPortal({ index, position }: { index: number; position: [number, n
   const arc = useRef<THREE.Mesh>(null);
   const target = useRef({ hover: 0, on: false });
   const group = useRef<THREE.Group>(null);
-  const accent = index === 0 ? '#53E8FF' : index === 1 ? '#f0c58a' : '#8555FF';
+  const accent = index === 0 ? '#56e8ff' : index === 1 ? '#d5b27a' : '#7655d9';
 
   useFrame((s, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -195,7 +195,7 @@ export function FutureScene() {
           <circleGeometry args={[11, 64]} />
           <meshBasicMaterial color="#ffd3a0" toneMapped={false} />
         </mesh>
-        <Glow scale={[88, 88]} color="#ff9a52" opacity={0.52} />
+        <Glow scale={[88, 88]} color="#a96c4c" opacity={0.52} />
         <Glow scale={[34, 34]} color="#fff0d8" opacity={0.9} />
       </group>
       <Glow position={[-6, 3, -84]} scale={[190, 44]} color="#ff8f45" opacity={0.32} />
@@ -292,7 +292,7 @@ export function FutureScene() {
       ].map((b, i) => (
         <mesh key={i} position={b.p} rotation={b.r} scale={b.s}>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="#2b3858" metalness={0.9} roughness={0.3} emissive="#f0c58a" emissiveIntensity={0.25} transparent opacity={0.8} />
+          <meshStandardMaterial color="#2b3858" metalness={0.9} roughness={0.3} emissive="#d5b27a" emissiveIntensity={0.25} transparent opacity={0.8} />
         </mesh>
       ))}
 
@@ -300,7 +300,7 @@ export function FutureScene() {
         count={Math.round(680 * cfg.density)}
         spread={[48, 22, 46]}
         shape="box"
-        color="#ffb36b"
+        color="#d5b27a"
         colorB="#8fb4ff"
         size={4.8}
         opacity={0.55}

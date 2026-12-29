@@ -5,11 +5,11 @@ import clsx from 'clsx';
 import { CHAPTERS, CORE_CONCEPTS, CORE_NOTE } from '@/data/story';
 import { useExperience } from '@/lib/store';
 
-const chapter = CHAPTERS[2];
+const chapter = CHAPTERS[3];
 
 /**
- * Chapter 02 — four real machine-learning ideas. Selecting a concept
- * reconfigures the live 3D core (see IntelligenceCoreScene).
+ * Chapter 04 — Intelligence Awakening. Four real machine-learning ideas.
+ * Selecting a concept reconfigures the live 3D core (see StationIntelligence).
  */
 export function CoreSection() {
   const active = useExperience((s) => s.coreConcept);
@@ -30,10 +30,10 @@ export function CoreSection() {
   };
 
   return (
-    <div className="chapter-copy chapter-fill core-copy" style={accent}>
+    <div className="chapter-copy v2-copy chapter-fill core-copy" style={accent}>
       <div style={{ maxWidth: '34rem' }}>
         <p className="eyebrow" style={{ color: chapter.accent[0] }}>
-          CHAPTER {chapter.number} · INTELLIGENCE
+          CHAPTER {chapter.number} · INTELLIGENCE AWAKENING
         </p>
         <h2 className="chapter-heading">
           The Intelligence <span className="accent">Awakening</span>

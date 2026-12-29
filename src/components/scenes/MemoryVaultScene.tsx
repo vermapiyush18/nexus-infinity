@@ -129,7 +129,7 @@ export function MemoryVaultScene() {
           w: 2.1 + rand() * 0.9,
           h,
           tilt: (rand() - 0.5) * 0.14,
-          accent: rand() > 0.72 ? '#f0c58a' : rand() > 0.4 ? '#7fb6ff' : '#53E8FF',
+          accent: rand() > 0.72 ? '#d5b27a' : rand() > 0.4 ? '#7fb6ff' : '#56e8ff',
           rotY: side * -0.42 + (rand() - 0.5) * 0.2,
         });
       }
@@ -170,7 +170,7 @@ export function MemoryVaultScene() {
       <ambientLight intensity={0.55} color="#3c5288" />
       <directionalLight position={[-10, 20, 8]} intensity={1.3} color="#a9c8ff" />
       <pointLight position={[0, 8, 0]} intensity={500} distance={48} decay={2} color="#7fb6ff" />
-      <pointLight position={[0, 4, -16]} intensity={700} distance={60} decay={2} color="#F0C58A" />
+      <pointLight position={[0, 4, -16]} intensity={700} distance={60} decay={2} color="#d5b27a" />
 
       {/* archive canyon tablets */}
       {tablets.map((tb, i) => (
@@ -210,7 +210,7 @@ export function MemoryVaultScene() {
       {[-3.4, 0, 3.4].map((x) => (
         <mesh key={x} position={[x, -1.18, -14]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[0.05, 70]} />
-          <meshBasicMaterial color="#53E8FF" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial color="#56e8ff" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       ))}
 
@@ -226,7 +226,7 @@ export function MemoryVaultScene() {
         <group ref={coreRef}>
           <mesh>
             <torusGeometry args={[4.6, 0.12, 10, 96]} />
-            <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.24} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.3} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.24} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.3} />
           </mesh>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <torusGeometry args={[3.6, 0.07, 8, 96]} />
@@ -240,7 +240,7 @@ export function MemoryVaultScene() {
           <meshBasicMaterial color="#fff4e2" toneMapped={false} />
         </mesh>
         <TickRing radius={6.2} count={60} length={0.32} width={0.04} color="#9fc8ff" opacity={0.4} longEvery={5} />
-        <EnergyRing inner={7.4} outer={7.56} color="#F0C58A" colorB="#ffffff" opacity={0.45} speed={0.07} arcs={2} />
+        <EnergyRing inner={7.4} outer={7.56} color="#d5b27a" colorB="#ffffff" opacity={0.45} speed={0.07} arcs={2} />
       </group>
 
       <DustField

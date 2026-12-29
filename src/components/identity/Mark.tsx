@@ -29,9 +29,9 @@ export function OriginSigil({ size = 32, className, title = 'NEXUS origin sigil'
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <rect x="93.5" y="19.5" width="9" height="9" transform="rotate(45 98 24)" fill="#53E8FF" />
+      <rect x="93.5" y="19.5" width="9" height="9" transform="rotate(45 98 24)" fill="#56e8ff" />
       <path d="M64 46 L82 64 L64 82 L46 64 Z" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.4" />
-      <path d="M64 56 L72 64 L64 72 L56 64 Z" fill="#53E8FF" fillOpacity="0.9" />
+      <path d="M64 56 L72 64 L64 72 L56 64 Z" fill="#56e8ff" fillOpacity="0.9" />
       <path d="M64 26 V42 M64 86 V102" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
@@ -70,7 +70,7 @@ export function PVMonogram({ size = 32, className, title = 'PV monogram', varian
         <path
           d="M54 62 H64 L86 99 L108 62 H118 L86 114 Z"
           fill="currentColor"
-          stroke="#05060A"
+          stroke="#03040a"
           strokeWidth="5"
           paintOrder="stroke"
           strokeLinejoin="round"
@@ -84,13 +84,13 @@ export function PVMonogram({ size = 32, className, title = 'PV monogram', varian
       <defs>
         <linearGradient id={gold} x1="0" y1="0" x2="0.9" y2="1">
           <stop offset="0" stopColor={variant === 'gold' ? '#FFEBCB' : '#FBE6C4'} />
-          <stop offset="0.5" stopColor={variant === 'gold' ? '#F0C58A' : '#E2A36B'} />
+          <stop offset="0.5" stopColor={variant === 'gold' ? '#d5b27a' : '#a96c4c'} />
           <stop offset="1" stopColor={variant === 'gold' ? '#C08B54' : '#A56A3E'} />
         </linearGradient>
         <linearGradient id={ice} x1="0.1" y1="0" x2="0.6" y2="1">
           <stop offset="0" stopColor="#F4FCFF" />
-          <stop offset="0.5" stopColor={variant === 'gold' ? '#FFE3B8' : '#9FEFFF'} />
-          <stop offset="1" stopColor={variant === 'gold' ? '#F0C58A' : '#4FC4FF'} />
+          <stop offset="0.5" stopColor={variant === 'gold' ? '#FFE3B8' : '#f2f4f8'} />
+          <stop offset="1" stopColor={variant === 'gold' ? '#d5b27a' : '#4FC4FF'} />
         </linearGradient>
         <linearGradient id={frame} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#C9D3E6" />
@@ -104,7 +104,7 @@ export function PVMonogram({ size = 32, className, title = 'PV monogram', varian
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <rect x="93.5" y="19.5" width="9" height="9" transform="rotate(45 98 24)" fill={variant === 'gold' ? '#F0C58A' : '#53E8FF'} />
+      <rect x="93.5" y="19.5" width="9" height="9" transform="rotate(45 98 24)" fill={variant === 'gold' ? '#d5b27a' : '#56e8ff'} />
       <path
         d="M32 22 H58 L78 39 V53 L58 70 H32 Z M38 32 V60 H55 L71 48 V44 L55 32 Z"
         fill={`url(#${gold})`}
@@ -113,7 +113,7 @@ export function PVMonogram({ size = 32, className, title = 'PV monogram', varian
       <path
         d="M54 62 H64 L86 99 L108 62 H118 L86 114 Z"
         fill={`url(#${ice})`}
-        stroke="#05060A"
+        stroke="#03040a"
         strokeWidth="5"
         paintOrder="stroke"
         strokeLinejoin="round"

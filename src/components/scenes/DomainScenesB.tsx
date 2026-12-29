@@ -60,8 +60,8 @@ export function DigitalWorld() {
   const gridUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color('#8555FF') },
-      uColorB: { value: new THREE.Color('#53E8FF') },
+      uColor: { value: new THREE.Color('#7655d9') },
+      uColorB: { value: new THREE.Color('#56e8ff') },
     }),
     [],
   );
@@ -87,9 +87,9 @@ export function DigitalWorld() {
     const down: number[] = [];
     const upCol: number[] = [];
     const downCol: number[] = [];
-    const cA = new THREE.Color('#53E8FF');
-    const cB = new THREE.Color('#8555FF');
-    const cC = new THREE.Color('#c9b8ff');
+    const cA = new THREE.Color('#56e8ff');
+    const cB = new THREE.Color('#7655d9');
+    const cC = new THREE.Color('#7655d9');
     const col = new THREE.Color();
     for (const b of boxes) {
       col.copy(b.hue > 0.72 ? cB : cA).lerp(cC, b.hue * 0.45);
@@ -157,9 +157,9 @@ export function DigitalWorld() {
       <fog attach="fog" args={['#050418', 26, 84]} />
       <primitive object={envTex} attach="environment" />
       <ambientLight intensity={0.5} color="#5a4bb0" />
-      <directionalLight position={[-8, 20, 10]} intensity={1.3} color="#b9a6ff" />
-      <pointLight position={[0, 10, -14]} intensity={700} distance={70} decay={2} color="#53E8FF" />
-      <pointLight position={[0, -8, -6]} intensity={500} distance={60} decay={2} color="#8555FF" />
+      <directionalLight position={[-8, 20, 10]} intensity={1.3} color="#7655d9" />
+      <pointLight position={[0, 10, -14]} intensity={700} distance={70} decay={2} color="#56e8ff" />
+      <pointLight position={[0, -8, -6]} intensity={500} distance={60} decay={2} color="#7655d9" />
 
       {/* city above */}
       <instancedMesh ref={(m) => { upperRef.current = m; setupInstances(false)(m); }} args={[undefined, undefined, city.boxes.length]} frustumCulled={false}>
@@ -190,22 +190,22 @@ export function DigitalWorld() {
       {/* scanning data plane moving through the city */}
       <mesh ref={scanRef} position={[0, 0.02, 8]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[60, 0.1]} />
-        <meshBasicMaterial color="#9fefff" transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#f2f4f8" transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
 
       {/* horizon beacon */}
       <group position={[0, 6, -62]}>
-        <Glow scale={[46, 46]} color="#8555FF" opacity={0.5} />
-        <Glow scale={[14, 14]} color="#9fefff" opacity={0.8} />
-        <EnergyRing inner={7} outer={7.2} color="#53E8FF" colorB="#ffffff" opacity={0.55} speed={0.08} arcs={2} />
+        <Glow scale={[46, 46]} color="#7655d9" opacity={0.5} />
+        <Glow scale={[14, 14]} color="#f2f4f8" opacity={0.8} />
+        <EnergyRing inner={7} outer={7.2} color="#56e8ff" colorB="#ffffff" opacity={0.55} speed={0.08} arcs={2} />
       </group>
 
       <DustField
         count={Math.round(600 * cfg.density)}
         spread={[34, 20, 40]}
         shape="box"
-        color="#8555FF"
-        colorB="#53E8FF"
+        color="#7655d9"
+        colorB="#56e8ff"
         size={5}
         opacity={0.6}
         speed={0.5}
@@ -266,8 +266,8 @@ export function QuantumWorld() {
   const waveUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uColorA: { value: new THREE.Color('#B08CFF') },
-      uColorB: { value: new THREE.Color('#53E8FF') },
+      uColorA: { value: new THREE.Color('#7655d9') },
+      uColorB: { value: new THREE.Color('#56e8ff') },
     }),
     [],
   );
@@ -315,8 +315,8 @@ export function QuantumWorld() {
       <color attach="background" args={['#070418']} />
       <fog attach="fog" args={['#070418', 24, 80]} />
       <ambientLight intensity={0.5} color="#5b4ab5" />
-      <pointLight position={[2.5, 7, 7]} intensity={700} distance={46} decay={2} color="#B08CFF" />
-      <pointLight position={[-8, 4, 5]} intensity={380} distance={50} decay={2} color="#53E8FF" />
+      <pointLight position={[2.5, 7, 7]} intensity={700} distance={46} decay={2} color="#7655d9" />
+      <pointLight position={[-8, 4, 5]} intensity={380} distance={50} decay={2} color="#56e8ff" />
 
       <group position={[2.8, 6.4, 0]}>
         <group ref={orbGroup}>
@@ -327,22 +327,22 @@ export function QuantumWorld() {
           </mesh>
           <mesh ref={lobeB} position={[1.2, 0, 0]} scale={[1.9, 1.0, 1.0]} rotation={[0, 0, 0.7]}>
             <sphereGeometry args={[1.4, 36, 36]} />
-            <meshStandardMaterial color="#12435e" metalness={0.7} roughness={0.2} emissive="#53E8FF" emissiveIntensity={0.5} transparent opacity={0.7} envMapIntensity={1.1} />
+            <meshStandardMaterial color="#12435e" metalness={0.7} roughness={0.2} emissive="#56e8ff" emissiveIntensity={0.5} transparent opacity={0.7} envMapIntensity={1.1} />
           </mesh>
           {/* gyro rings */}
           <group ref={ring1}>
             <mesh>
               <torusGeometry args={[3.4, 0.07, 10, 128]} />
-              <meshBasicMaterial color="#53E8FF" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
+              <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
             </mesh>
           </group>
           <mesh rotation={[1.3, 0.4, 0]}>
             <torusGeometry args={[4.1, 0.06, 10, 128]} />
-            <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.25} emissive="#5a3320" emissiveIntensity={0.5} envMapIntensity={1.2} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.25} emissive="#5a3320" emissiveIntensity={0.5} envMapIntensity={1.2} />
           </mesh>
           <mesh rotation={[0.4, 0, 1.1]}>
             <torusGeometry args={[4.9, 0.03, 8, 128]} />
-            <meshBasicMaterial color="#c9b8ff" toneMapped={false} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#7655d9" toneMapped={false} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
         <Glow scale={[22, 22]} color="#6a3cff" opacity={0.45} />
@@ -350,7 +350,7 @@ export function QuantumWorld() {
         <lineSegments ref={cage} geometry={cageGeo}>
           <lineBasicMaterial color="#9f87ff" transparent opacity={0.26} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </lineSegments>
-        <TickRing radius={5.9} count={64} length={0.3} width={0.035} color="#b9a6ff" opacity={0.42} longEvery={4} longFactor={2} />
+        <TickRing radius={5.9} count={64} length={0.3} width={0.035} color="#7655d9" opacity={0.42} longEvery={4} longFactor={2} />
       </group>
 
       {/* interference floor */}
@@ -368,8 +368,8 @@ export function QuantumWorld() {
         count={Math.round(900 * cfg.density)}
         spread={[11, 9, 11]}
         shape="sphere"
-        color="#8555FF"
-        colorB="#9fefff"
+        color="#7655d9"
+        colorB="#f2f4f8"
         size={6.5}
         opacity={0.65}
         speed={0.9}
@@ -380,7 +380,7 @@ export function QuantumWorld() {
         spread={[44, 26, 36]}
         shape="box"
         color="#5b4ad6"
-        colorB="#b9a6ff"
+        colorB="#7655d9"
         size={4.4}
         opacity={0.5}
         speed={0.4}
@@ -436,8 +436,8 @@ export function CreationWorld() {
       <primitive object={envTex} attach="environment" />
       <ambientLight intensity={0.45} color="#6a5a8a" />
       <directionalLight position={[-10, 16, 12]} intensity={1.8} color="#ffd9a8" />
-      <directionalLight position={[12, 6, 8]} intensity={0.9} color="#7fe9ff" />
-      <pointLight position={[2.4, 6.5, 4]} intensity={520} distance={44} decay={2} color="#ffb36b" />
+      <directionalLight position={[12, 6, 8]} intensity={0.9} color="#56e8ff" />
+      <pointLight position={[2.4, 6.5, 4]} intensity={520} distance={44} decay={2} color="#d5b27a" />
 
       {/* ============ THE CREATION ENGINE ============ */}
       <group position={[2.6, 6.4, -3]}>
@@ -457,7 +457,7 @@ export function CreationWorld() {
           })}
           <mesh>
             <torusGeometry args={[9.4, 0.04, 8, 128]} />
-            <meshBasicMaterial color="#f0c58a" toneMapped={false} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#d5b27a" toneMapped={false} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
 
@@ -476,20 +476,20 @@ export function CreationWorld() {
                 </mesh>
                 <mesh position={[6.6, 0, 0]}>
                   <sphereGeometry args={[0.42, 20, 20]} />
-                  <meshBasicMaterial color="#9fefff" toneMapped={false} />
+                  <meshBasicMaterial color="#f2f4f8" toneMapped={false} />
                 </mesh>
               </group>
             );
           })}
           <mesh position={[0, 0, 0]}>
             <torusGeometry args={[1.4, 0.22, 12, 48]} />
-            <meshStandardMaterial color="#f0c58a" metalness={1} roughness={0.2} envMapIntensity={1.4} />
+            <meshStandardMaterial color="#d5b27a" metalness={1} roughness={0.2} envMapIntensity={1.4} />
           </mesh>
         </group>
         <Glow scale={[30, 30]} color="#ff9a4d" opacity={0.36} />
         <Glow scale={[12, 12]} color="#ffe2b8" opacity={0.5} />
         <TickRing radius={11} count={84} length={0.36} width={0.04} color="#ffd8a8" opacity={0.4} longEvery={7} longFactor={2.1} />
-        <EnergyRing inner={12.2} outer={12.36} color="#f0c58a" colorB="#ffffff" opacity={0.42} speed={0.07} arcs={2} base={0.1} />
+        <EnergyRing inner={12.2} outer={12.36} color="#d5b27a" colorB="#ffffff" opacity={0.42} speed={0.07} arcs={2} base={0.1} />
       </group>
 
       {/* ============ PRODUCT INSTALLATIONS ============ */}
@@ -506,17 +506,17 @@ export function CreationWorld() {
         </mesh>
         <mesh position={[0, 0, 0.18]}>
           <planeGeometry args={[2.3, 0.045]} />
-          <meshBasicMaterial color="#2FE1C0" toneMapped={false} />
+          <meshBasicMaterial color="#56e8ff" toneMapped={false} />
         </mesh>
         <mesh position={[0, 1.55, 0.18]}>
           <planeGeometry args={[2.3, 0.045]} />
-          <meshBasicMaterial color="#2FE1C0" toneMapped={false} transparent opacity={0.6} />
+          <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.6} />
         </mesh>
         <mesh position={[0, -1.55, 0.18]}>
           <planeGeometry args={[2.3, 0.045]} />
-          <meshBasicMaterial color="#2FE1C0" toneMapped={false} transparent opacity={0.6} />
+          <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.6} />
         </mesh>
-        <Glow scale={[8, 9]} color="#2FE1C0" opacity={0.35} />
+        <Glow scale={[8, 9]} color="#56e8ff" opacity={0.35} />
         <mesh position={[0, -2.6, 0]} rotation={[-0.25, 0, 0]}>
           <cylinderGeometry args={[1.5, 2.0, 0.5, 6]} />
           <meshStandardMaterial color="#0c1420" metalness={0.9} roughness={0.3} />
@@ -537,16 +537,16 @@ export function CreationWorld() {
         {[0.9, 0.45, 0, -0.45, -0.9].map((y, i) => (
           <mesh key={i} position={[0, y, 0.16]}>
             <planeGeometry args={[i === 0 ? 0.7 : 1.35, 0.1]} />
-            <meshBasicMaterial color={i === 0 ? '#f0c58a' : '#9f7bff'} toneMapped={false} transparent opacity={0.85} />
+            <meshBasicMaterial color={i === 0 ? '#d5b27a' : '#9f7bff'} toneMapped={false} transparent opacity={0.85} />
           </mesh>
         ))}
-        <Glow scale={[7, 8]} color="#8555FF" opacity={0.4} />
+        <Glow scale={[7, 8]} color="#7655d9" opacity={0.4} />
       </group>
 
       {/* archive pedestals */}
       {[
         { pos: [-8.2, 3.2, 0.5] as [number, number, number], color: '#397BFF', seed: 2 },
-        { pos: [1.6, 2.8, 6.5] as [number, number, number], color: '#F0C58A', seed: 3 },
+        { pos: [1.6, 2.8, 6.5] as [number, number, number], color: '#d5b27a', seed: 3 },
       ].map((a, i) => (
         <group
           key={i}
@@ -573,7 +573,7 @@ export function CreationWorld() {
         count={Math.round(620 * cfg.density)}
         spread={[36, 22, 34]}
         shape="box"
-        color="#ffb36b"
+        color="#d5b27a"
         colorB="#8fe9ff"
         size={5}
         opacity={0.6}

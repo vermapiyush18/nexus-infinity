@@ -61,7 +61,7 @@ function PortalMembrane({ activeRef }: { activeRef: React.RefObject<number> }) {
       uTime: { value: 0 },
       uActive: { value: 0 },
       uColorA: { value: new THREE.Color('#1c3f9c') },
-      uColorB: { value: new THREE.Color('#53E8FF') },
+      uColorB: { value: new THREE.Color('#56e8ff') },
       uColorC: { value: new THREE.Color('#8f6bff') },
     }),
     [],
@@ -192,7 +192,7 @@ export function VoidEngineScene() {
       <primitive object={envTex} attach="environment" />
       <ambientLight intensity={0.55} color="#35487a" />
       <directionalLight position={[-14, 26, 16]} intensity={1.5} color="#8fb4ff" />
-      <pointLight ref={coreLight} position={[0, 6.5, 7]} intensity={900} distance={70} decay={2} color="#53E8FF" />
+      <pointLight ref={coreLight} position={[0, 6.5, 7]} intensity={900} distance={70} decay={2} color="#56e8ff" />
       <pointLight position={[18, 12, 14]} intensity={420} distance={55} decay={2} color="#ffb070" />
 
       {/* ============ THE GATE ============ */}
@@ -223,14 +223,14 @@ export function VoidEngineScene() {
                 </mesh>
                 <mesh position={[8.2, 0, 0.8]}>
                   <boxGeometry args={[0.16, 1.1, 0.06]} />
-                  <meshBasicMaterial color="#7fe9ff" toneMapped={false} />
+                  <meshBasicMaterial color="#56e8ff" toneMapped={false} />
                 </mesh>
               </group>
             );
           })}
           <mesh rotation={[0, 0, 0.3]}>
             <torusGeometry args={[7.45, 0.07, 8, 128]} />
-            <meshBasicMaterial color="#7fe9ff" toneMapped={false} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
           <mesh rotation={[0, 0, -0.5]}>
             <torusGeometry args={[9.15, 0.05, 8, 128]} />
@@ -238,21 +238,21 @@ export function VoidEngineScene() {
           </mesh>
         </group>
         <TickRing radius={10.4} count={96} length={0.5} width={0.055} color="#8fdcff" opacity={0.42} longEvery={8} longFactor={2.2} />
-        <EnergyRing inner={11.4} outer={11.62} color="#53E8FF" colorB="#ffffff" opacity={0.55} speed={0.07} arcs={3} base={0.12} pulse={activeRef} />
+        <EnergyRing inner={11.4} outer={11.62} color="#56e8ff" colorB="#ffffff" opacity={0.55} speed={0.07} arcs={3} base={0.12} pulse={activeRef} />
         <EnergyRing inner={12.3} outer={12.42} color="#6f6bff" colorB="#c8d6ff" opacity={0.35} speed={-0.045} arcs={2} base={0.08} />
 
         <group ref={outerRingRef}>
           <mesh>
             <torusGeometry args={[13.6, 0.11, 8, 128]} />
-            <meshStandardMaterial color="#d78a55" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.3} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.22} emissive="#5a3320" emissiveIntensity={0.6} envMapIntensity={1.3} />
           </mesh>
           <mesh rotation={[0, 0, Math.PI / 2]} position={[0, 0, 0.5]}>
             <boxGeometry args={[1.7, 0.42, 0.42]} />
-            <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.24} envMapIntensity={1.3} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.24} envMapIntensity={1.3} />
           </mesh>
           <mesh rotation={[0, 0, -Math.PI / 2]} position={[0, 0, 0.5]}>
             <boxGeometry args={[1.7, 0.42, 0.42]} />
-            <meshStandardMaterial color="#e2a36b" metalness={1} roughness={0.24} envMapIntensity={1.3} />
+            <meshStandardMaterial color="#a96c4c" metalness={1} roughness={0.24} envMapIntensity={1.3} />
           </mesh>
         </group>
       </group>
@@ -274,7 +274,7 @@ export function VoidEngineScene() {
         {[-2.1, 2.1].map((x) => (
           <mesh key={x} position={[x, 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[0.1, 44]} />
-            <meshBasicMaterial color="#53E8FF" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         ))}
         {Array.from({ length: 9 }).map((_, i) => (
@@ -317,9 +317,9 @@ export function VoidEngineScene() {
           {/* inner slit glow */}
           <mesh position={[-side * 3.56, 8, 0.2]}>
             <boxGeometry args={[0.08, 23, 0.5]} />
-            <meshBasicMaterial color="#53E8FF" toneMapped={false} transparent opacity={0.85} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.85} />
           </mesh>
-          <Glow position={[0, 45.5, 0]} scale={9} color="#53E8FF" opacity={0.6} />
+          <Glow position={[0, 45.5, 0]} scale={9} color="#56e8ff" opacity={0.6} />
           {/* fins */}
           {Array.from({ length: 6 }).map((_, i) => (
             <mesh key={i} position={[-side * 3.7, -6 + i * 5, 0]}>
@@ -333,7 +333,7 @@ export function VoidEngineScene() {
       {/* ============ VOLUMETRIC LIGHT ============ */}
       <VolumetricBeam args={[1.2, 6.5, 30]} position={[-7.5, 24, 2]} rotation={[0.12, 0, 0.24]} color="#4f8fff" opacity={0.14} />
       <VolumetricBeam args={[1.2, 6.5, 30]} position={[7.5, 24, 2]} rotation={[0.12, 0, -0.24]} color="#6a6bff" opacity={0.12} />
-      <VolumetricBeam args={[0.7, 4.5, 46]} position={[0, 30, -8]} color="#53E8FF" opacity={0.12} />
+      <VolumetricBeam args={[0.7, 4.5, 46]} position={[0, 30, -8]} color="#56e8ff" opacity={0.12} />
 
       {/* ============ FLOATING ARCHITECTURE ============ */}
       <FloatingSlabs slabs={slabs} />
@@ -344,7 +344,7 @@ export function VoidEngineScene() {
         <Glow scale={[7, 7]} color="#ffd7ad" opacity={0.85} />
         <mesh rotation={[0.6, 0.2, 0.4]}>
           <torusGeometry args={[4.2, 0.14, 8, 64]} />
-          <meshBasicMaterial color="#ff9a52" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#a96c4c" toneMapped={false} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
       </group>
 

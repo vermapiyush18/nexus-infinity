@@ -22,7 +22,7 @@ export const DOMAINS: Domain[] = [
     nexusLine: 'This is where I began — with a signal, and a question.',
     honesty:
       'These are conceptual visualisations of real machine-learning ideas. No production AI system is claimed by the portfolio.',
-    palette: { primary: '#53E8FF', secondary: '#397BFF', background: '#050A16' },
+    palette: { primary: '#56e8ff', secondary: '#397BFF', background: '#050A16' },
   },
   {
     id: 'data',
@@ -40,7 +40,7 @@ export const DOMAINS: Domain[] = [
     ],
     nexusLine: 'I read the currents. You ask the questions that give them direction.',
     honesty: 'No data-science benchmarks or dataset results are claimed here — this is a study direction in active progress.',
-    palette: { primary: '#39D8FF', secondary: '#2FE1C0', background: '#040B12' },
+    palette: { primary: '#56e8ff', secondary: '#56e8ff', background: '#040B12' },
   },
   {
     id: 'machine',
@@ -57,7 +57,7 @@ export const DOMAINS: Domain[] = [
       { label: 'Also built', items: ['Skillora marketplace', 'QERIS Technologies platform'] },
     ],
     nexusLine: 'A machine is an argument made of motion. These ones hold.',
-    palette: { primary: '#F0C58A', secondary: '#53E8FF', background: '#0A0B10' },
+    palette: { primary: '#d5b27a', secondary: '#56e8ff', background: '#0A0B10' },
   },
   {
     id: 'cosmic',
@@ -75,7 +75,7 @@ export const DOMAINS: Domain[] = [
     ],
     nexusLine: 'I was not built to reach these distances yet. I was built to imagine them.',
     honesty: 'The Cosmic Frontier is explicitly fictional — visual worldbuilding, not a claim of engineering capability.',
-    palette: { primary: '#F0C58A', secondary: '#6E7BFF', background: '#050714' },
+    palette: { primary: '#d5b27a', secondary: '#397bff', background: '#050714' },
   },
   {
     id: 'digital',
@@ -92,7 +92,7 @@ export const DOMAINS: Domain[] = [
       { label: 'In study', items: ['Simulation thinking', 'Interactive experience design'] },
     ],
     nexusLine: 'A twin is not a copy. It is a way of understanding the original.',
-    palette: { primary: '#8555FF', secondary: '#53E8FF', background: '#07061A' },
+    palette: { primary: '#7655d9', secondary: '#56e8ff', background: '#07061A' },
   },
   {
     id: 'quantum',
@@ -110,7 +110,7 @@ export const DOMAINS: Domain[] = [
     ],
     nexusLine: 'Some questions are more honest when they remain open.',
     honesty: 'This dimension is an artistic interpretation inspired by quantum ideas — not a scientific simulation or claim.',
-    palette: { primary: '#B08CFF', secondary: '#53E8FF', background: '#08051A' },
+    palette: { primary: '#7655d9', secondary: '#56e8ff', background: '#08051A' },
   },
   {
     id: 'creation',
@@ -128,7 +128,7 @@ export const DOMAINS: Domain[] = [
     ],
     nexusLine: 'Everything you have explored so far began as something someone chose to make.',
     relatedProjectIds: ['veyra', 'voxalarm'],
-    palette: { primary: '#F0C58A', secondary: '#53E8FF', background: '#0A0912' },
+    palette: { primary: '#d5b27a', secondary: '#56e8ff', background: '#0A0912' },
   },
 ];
 

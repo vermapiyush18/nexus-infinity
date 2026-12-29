@@ -46,7 +46,7 @@ function Node({ x, y, w, h, title, lines, accent }: NodeProps) {
   );
 }
 
-function Arrow({ d, color = '#53E8FF', dashed = false, markerId = 'arrow-cyan' }: { d: string; color?: string; dashed?: boolean; markerId?: string }) {
+function Arrow({ d, color = '#56e8ff', dashed = false, markerId = 'arrow-cyan' }: { d: string; color?: string; dashed?: boolean; markerId?: string }) {
   return (
     <path
       d={d}
@@ -80,13 +80,13 @@ export function VoxAlarmSchematic({ className }: { className?: string }) {
     <svg viewBox="0 0 820 470" className={className} role="img" aria-label="VoxAlarm system schematic: Compose UI creates an alarm stored in Room, scheduled with AlarmManager setAlarmClock, fired through a broadcast receiver into a mediaPlayback foreground service that drives TextToSpeech and MediaPlayer, shows the ringing UI, logs the outcome and re-arms. Offline by design with no internet permission.">
       <defs>
         <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 1 L8 5 L0 9 z" fill="#53E8FF" />
+          <path d="M0 1 L8 5 L0 9 z" fill="#56e8ff" />
         </marker>
         <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 1 L8 5 L0 9 z" fill="#F0C58A" />
+          <path d="M0 1 L8 5 L0 9 z" fill="#d5b27a" />
         </marker>
         <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 1 L8 5 L0 9 z" fill="#B08CFF" />
+          <path d="M0 1 L8 5 L0 9 z" fill="#7655d9" />
         </marker>
         <linearGradient id="vox-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#0d1226" />
@@ -104,27 +104,27 @@ export function VoxAlarmSchematic({ className }: { className?: string }) {
       <text x="18" y="24" fontFamily={MONO} fontSize="8.6" letterSpacing="2" fill="#8f9bb5">
         VOXALARM v1.0 · SYSTEM FLOW · AUTHORED SCHEMATIC
       </text>
-      <text x="802" y="24" textAnchor="end" fontFamily={MONO} fontSize="8.6" letterSpacing="1.6" fill="#F0C58A">
+      <text x="802" y="24" textAnchor="end" fontFamily={MONO} fontSize="8.6" letterSpacing="1.6" fill="#d5b27a">
         KOTLIN · JETPACK COMPOSE · ANDROID
       </text>
 
       {/* row 1 */}
-      <Node x={c0} y={y1} w={w} h={h1} title="COMPOSE UI" lines={['Create / edit alarm', 'one-time · weekdays']} accent="#F0C58A" />
-      <Node x={c1} y={y1} w={w} h={h1} title="ROOM DB" lines={['Alarm rules +', 'occurrence history']} accent="#53E8FF" />
-      <Node x={c2} y={y1} w={w} h={h1} title="ALARMMANAGER" lines={['setAlarmClock()', 'exact-alarm check ·', 'inexact fallback']} accent="#53E8FF" />
-      <Node x={c3} y={y1} w={w} h={h1} title="RECEIVER" lines={['Alarm fires on', 'schedule · duplicate', 'triggers guarded']} accent="#F0C58A" />
-      <Node x={c4} y={y1} w={w} h={h1} title="FOREGROUND SERVICE" lines={['typed mediaPlayback', 'foreground service', 'owns playback']} accent="#B08CFF" />
+      <Node x={c0} y={y1} w={w} h={h1} title="COMPOSE UI" lines={['Create / edit alarm', 'one-time · weekdays']} accent="#d5b27a" />
+      <Node x={c1} y={y1} w={w} h={h1} title="ROOM DB" lines={['Alarm rules +', 'occurrence history']} accent="#56e8ff" />
+      <Node x={c2} y={y1} w={w} h={h1} title="ALARMMANAGER" lines={['setAlarmClock()', 'exact-alarm check ·', 'inexact fallback']} accent="#56e8ff" />
+      <Node x={c3} y={y1} w={w} h={h1} title="RECEIVER" lines={['Alarm fires on', 'schedule · duplicate', 'triggers guarded']} accent="#d5b27a" />
+      <Node x={c4} y={y1} w={w} h={h1} title="FOREGROUND SERVICE" lines={['typed mediaPlayback', 'foreground service', 'owns playback']} accent="#7655d9" />
 
       {/* row 2 */}
-      <Node x={c4} y={y2} w={w} h={h2} title="AUDIO ENGINES" lines={['TextToSpeech — speaks', 'the exact reminder', 'MediaPlayer — tone']} accent="#B08CFF" />
-      <Node x={c3} y={y2} w={w} h={h2} title="RINGING UI" lines={['Full screen over', 'the lock screen', 'Stop · Snooze']} accent="#F0C58A" />
-      <Node x={c2} y={y2} w={w} h={h2} title="OUTCOME LOG" lines={['Room history:', 'rung · snoozed', 'stopped']} accent="#53E8FF" />
-      <Node x={c1} y={y2} w={w} h={h2} title="RESCHEDULE" lines={['Next occurrence', 'or snooze re-arm']} accent="#53E8FF" />
+      <Node x={c4} y={y2} w={w} h={h2} title="AUDIO ENGINES" lines={['TextToSpeech — speaks', 'the exact reminder', 'MediaPlayer — tone']} accent="#7655d9" />
+      <Node x={c3} y={y2} w={w} h={h2} title="RINGING UI" lines={['Full screen over', 'the lock screen', 'Stop · Snooze']} accent="#d5b27a" />
+      <Node x={c2} y={y2} w={w} h={h2} title="OUTCOME LOG" lines={['Room history:', 'rung · snoozed', 'stopped']} accent="#56e8ff" />
+      <Node x={c1} y={y2} w={w} h={h2} title="RESCHEDULE" lines={['Next occurrence', 'or snooze re-arm']} accent="#56e8ff" />
       <Node x={c0} y={y2} w={w} h={h2} title="DATASTORE" lines={['Voice · language', 'speed · pitch', 'sound mode · limits']} accent="#8f9bb5" />
 
       {/* row 3 */}
-      <Node x={12} y={y3} w={304} h={h3} title="OFFLINE BY DESIGN" lines={['No account · no backend · no analytics', 'No INTERNET permission declared']} accent="#F0C58A" />
-      <Node x={340} y={y3} w={304} h={h3} title="RE-ARM HOOKS" lines={['BOOT_COMPLETED · APP_UPDATED', 'TIMEZONE_CHANGED · TIME_SET']} accent="#53E8FF" />
+      <Node x={12} y={y3} w={304} h={h3} title="OFFLINE BY DESIGN" lines={['No account · no backend · no analytics', 'No INTERNET permission declared']} accent="#d5b27a" />
+      <Node x={340} y={y3} w={304} h={h3} title="RE-ARM HOOKS" lines={['BOOT_COMPLETED · APP_UPDATED', 'TIMEZONE_CHANGED · TIME_SET']} accent="#56e8ff" />
 
       {/* arrows: pipeline */}
       <Arrow d="M152 86 H170" />
@@ -132,8 +132,8 @@ export function VoxAlarmSchematic({ className }: { className?: string }) {
       <Arrow d="M480 86 H498" />
       <Arrow d="M644 86 H662" />
       <Arrow d="M738 134 V204" />
-      <Arrow d="M668 258 H650" color="#B08CFF" markerId="arrow-violet" />
-      <Arrow d="M504 258 H486" color="#F0C58A" markerId="arrow-gold" />
+      <Arrow d="M668 258 H650" color="#7655d9" markerId="arrow-violet" />
+      <Arrow d="M504 258 H486" color="#d5b27a" markerId="arrow-gold" />
       <Arrow d="M340 258 H322" />
       <Arrow d="M176 258 H158" />
       <Arrow d="M82 210 V140" color="#8f9bb5" dashed markerId="arrow-cyan" />
@@ -142,8 +142,8 @@ export function VoxAlarmSchematic({ className }: { className?: string }) {
       </text>
 
       {/* re-arm path up the gap to AlarmManager */}
-      <Arrow d="M486 378 V150 L464 140" color="#F0C58A" dashed markerId="arrow-gold" />
-      <text x="492" y="368" fontFamily={MONO} fontSize="7.4" letterSpacing="1.2" fill="#F0C58A">
+      <Arrow d="M486 378 V150 L464 140" color="#d5b27a" dashed markerId="arrow-gold" />
+      <text x="492" y="368" fontFamily={MONO} fontSize="7.4" letterSpacing="1.2" fill="#d5b27a">
         re-arm
       </text>
 

@@ -48,7 +48,7 @@ export function NexusDialogue() {
   const line = chapter && lineIndex >= 0 ? chapter.dialogue[lineIndex] : undefined;
   // NEXUS steps back once the real person and real contact take the stage —
   // the floating caption would otherwise sit on top of readable content.
-  const dialogueRetired = chapter?.id === 'human' || chapter?.id === 'next-signal';
+  const dialogueRetired = chapter?.id === 'reveal' || chapter?.id === 'connection';
   const hidden = !line || dialogueRetired;
 
   return (

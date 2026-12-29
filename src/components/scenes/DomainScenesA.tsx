@@ -155,7 +155,7 @@ export function IntelligenceWorld() {
         {Array.from({ length: 6 }).map((_, l) => (
           <mesh key={l} position={[0, 0, 10 - l * 8.02]} renderOrder={1}>
             <torusGeometry args={[3.72 + Math.sin(l * 1.8) * 0.62, 0.028, 6, 96]} />
-            <meshBasicMaterial color="#53E8FF" transparent opacity={0.32} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial color="#56e8ff" transparent opacity={0.32} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -164,7 +164,7 @@ export function IntelligenceWorld() {
         <Glow scale={[26, 26]} color="#2f6fff" opacity={0.6} />
         <Glow scale={[10, 10]} color="#8fefff" opacity={0.8} />
         <TickRing radius={5} count={40} length={0.5} width={0.05} color="#7fe0ff" opacity={0.4} longEvery={5} />
-        <EnergyRing inner={6} outer={6.25} color="#53E8FF" colorB="#ffffff" opacity={0.6} speed={0.09} arcs={2} />
+        <EnergyRing inner={6} outer={6.25} color="#56e8ff" colorB="#ffffff" opacity={0.6} speed={0.09} arcs={2} />
       </group>
       <DustField
         count={Math.round(520 * cfg.density)}
@@ -308,7 +308,7 @@ export function DataWorld() {
       <fog attach="fog" args={['#030a12', 24, 100]} />
       <ambientLight intensity={0.6} color="#2b7d94" />
       <directionalLight position={[-10, 16, 8]} intensity={1.1} color="#9fe9ff" />
-      <pointLight position={[8, 6, -4]} intensity={300} distance={40} decay={2} color="#39D8FF" />
+      <pointLight position={[8, 6, -4]} intensity={300} distance={40} decay={2} color="#56e8ff" />
 
       {/* ocean */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.8, -38]} renderOrder={0}>
@@ -318,7 +318,7 @@ export function DataWorld() {
 
       {/* horizon glow */}
       <group position={[0, 4, -98]}>
-        <Glow scale={[140, 34]} color="#39D8FF" opacity={0.32} />
+        <Glow scale={[140, 34]} color="#56e8ff" opacity={0.32} />
         <Glow scale={[60, 14]} color="#9ff4ff" opacity={0.4} />
       </group>
 
@@ -340,9 +340,9 @@ export function DataWorld() {
             </mesh>
             <mesh position={[0, b.h + 0.04, 0]}>
               <boxGeometry args={[0.46, 0.09, 0.46]} />
-              <meshBasicMaterial color={i % 3 === 0 ? '#d9fbff' : '#39D8FF'} toneMapped={false} />
+              <meshBasicMaterial color={i % 3 === 0 ? '#d9fbff' : '#56e8ff'} toneMapped={false} />
             </mesh>
-            <Glow position={[0, b.h, 0]} scale={[2.2, 2.2]} color="#39D8FF" opacity={0.5} />
+            <Glow position={[0, b.h, 0]} scale={[2.2, 2.2]} color="#56e8ff" opacity={0.5} />
           </group>
         ))}
       </group>
@@ -359,20 +359,20 @@ export function DataWorld() {
           </mesh>
           <lineSegments>
             <edgesGeometry args={[new THREE.PlaneGeometry(pane.size[0], pane.size[1])]} />
-            <lineBasicMaterial color="#7fe9ff" transparent opacity={0.75} toneMapped={false} />
+            <lineBasicMaterial color="#56e8ff" transparent opacity={0.75} toneMapped={false} />
           </lineSegments>
           {/* mini line chart */}
           <mesh position={[0, 0.1, 0.01]}>
             <planeGeometry args={[pane.size[0] * 0.72, 0.035]} />
-            <meshBasicMaterial color="#2FE1C0" toneMapped={false} transparent opacity={0.8} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.8} />
           </mesh>
           <mesh position={[-pane.size[0] * 0.12, 0.1, 0.008]} rotation={[0, 0, 0.32]}>
             <planeGeometry args={[pane.size[0] * 0.36, 0.035]} />
-            <meshBasicMaterial color="#7fe9ff" toneMapped={false} transparent opacity={0.8} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.8} />
           </mesh>
           <mesh position={[pane.size[0] * 0.18, 0.16, 0.006]} rotation={[0, 0, -0.38]}>
             <planeGeometry args={[pane.size[0] * 0.3, 0.035]} />
-            <meshBasicMaterial color="#7fe9ff" toneMapped={false} transparent opacity={0.65} />
+            <meshBasicMaterial color="#56e8ff" toneMapped={false} transparent opacity={0.65} />
           </mesh>
         </group>
       ))}
@@ -381,7 +381,7 @@ export function DataWorld() {
       <group ref={streamRef}>
         {streams.map((s, i) => (
           <mesh key={i} geometry={s.geo}>
-            <meshBasicMaterial color={i % 2 === 0 ? '#39D8FF' : '#2FE1C0'} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial color={i % 2 === 0 ? '#56e8ff' : '#56e8ff'} transparent opacity={0.55} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -455,7 +455,7 @@ export function MachineWorld() {
       <ambientLight intensity={0.42} color="#4a5678" />
       <directionalLight position={[-12, 18, 14]} intensity={2.1} color="#ffd9a8" />
       <directionalLight position={[14, 6, 8]} intensity={1.0} color="#7fc8ff" />
-      <pointLight position={[0, 4, 8]} intensity={300} distance={36} decay={2} color="#ff9a52" />
+      <pointLight position={[0, 4, 8]} intensity={300} distance={36} decay={2} color="#a96c4c" />
 
       {/* main gear train */}
       <group position={[0, 6.0, 0]}>
@@ -483,10 +483,10 @@ export function MachineWorld() {
         </mesh>
         {/* energy glow behind gears */}
         <Glow position={[0, 0, -2]} scale={[26, 26]} color="#ff8a3c" opacity={0.32} />
-        <Glow position={[7, 3.5, 0]} scale={[12, 12]} color="#53E8FF" opacity={0.28} />
+        <Glow position={[7, 3.5, 0]} scale={[12, 12]} color="#56e8ff" opacity={0.28} />
         <mesh position={[0, 0, -2.2]}>
           <torusGeometry args={[9.6, 0.09, 8, 128]} />
-          <meshBasicMaterial color="#f0c58a" transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial color="#d5b27a" transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
 
@@ -521,7 +521,7 @@ export function MachineWorld() {
             </mesh>
             <mesh position={[0, 2.9, 0]}>
               <torusGeometry args={[0.75, 0.12, 8, 32]} />
-              <meshBasicMaterial color="#ffb36b" toneMapped={false} transparent opacity={0.65} />
+              <meshBasicMaterial color="#d5b27a" toneMapped={false} transparent opacity={0.65} />
             </mesh>
           </group>
         ))}
@@ -535,7 +535,7 @@ export function MachineWorld() {
       {Array.from({ length: 9 }).map((_, i) => (
         <mesh key={i} position={[-32 + i * 8, -2.35, -14]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[0.1, 50]} />
-          <meshBasicMaterial color="#ffb36b" transparent opacity={0.22} toneMapped={false} />
+          <meshBasicMaterial color="#d5b27a" transparent opacity={0.22} toneMapped={false} />
         </mesh>
       ))}
       <Glow position={[0, -2.2, -6]} scale={[80, 22]} color="#7a4a26" opacity={0.35} />
@@ -544,7 +544,7 @@ export function MachineWorld() {
         count={Math.round(380 * cfg.density)}
         spread={[34, 20, 30]}
         shape="box"
-        color="#ffb36b"
+        color="#d5b27a"
         colorB="#7fd9ff"
         size={4.2}
         opacity={0.5}
@@ -653,16 +653,16 @@ export function CosmicWorld() {
         {/* atmosphere halo */}
         <mesh scale={1.045}>
           <sphereGeometry args={[8.2, 48, 48]} />
-          <meshBasicMaterial color="#ffb36b" transparent opacity={0.07} side={THREE.BackSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#d5b27a" transparent opacity={0.07} side={THREE.BackSide} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
         {/* rings */}
         <group rotation={ringTilt}>
           {[
-            { i: 11.2, o: 11.5, c: '#f0c58a', op: 0.5 },
-            { i: 11.9, o: 13.4, c: '#e2a36b', op: 0.36 },
-            { i: 13.8, o: 14.05, c: '#9fefff', op: 0.42 },
-            { i: 14.5, o: 16.2, c: '#b08cff', op: 0.22 },
-            { i: 16.9, o: 17.05, c: '#f0c58a', op: 0.3 },
+            { i: 11.2, o: 11.5, c: '#d5b27a', op: 0.5 },
+            { i: 11.9, o: 13.4, c: '#a96c4c', op: 0.36 },
+            { i: 13.8, o: 14.05, c: '#f2f4f8', op: 0.42 },
+            { i: 14.5, o: 16.2, c: '#7655d9', op: 0.22 },
+            { i: 16.9, o: 17.05, c: '#d5b27a', op: 0.3 },
           ].map((r, i) => (
             <mesh key={i} rotation={[Math.PI / 2, 0, 0]}>
               <ringGeometry args={[r.i, r.o, 160]} />
@@ -700,12 +700,12 @@ export function CosmicWorld() {
           <boxGeometry args={[1.4, 1.1, 0.7]} />
           <meshStandardMaterial color="#1a2338" metalness={0.9} roughness={0.3} emissive="#0f2c4a" emissiveIntensity={0.6} />
         </mesh>
-        <Glow position={[4.2, 0, 0]} scale={[3.2, 3.2]} color="#53E8FF" opacity={0.65} />
+        <Glow position={[4.2, 0, 0]} scale={[3.2, 3.2]} color="#56e8ff" opacity={0.65} />
       </group>
       <group position={[-15, 2.5, -8]} rotation={[0.2, -0.5, 1.0]}>
         <mesh>
           <torusGeometry args={[2.6, 0.11, 8, 64]} />
-          <meshStandardMaterial color="#d78a55" metalness={0.95} roughness={0.3} emissive="#4a2a15" emissiveIntensity={0.4} />
+          <meshStandardMaterial color="#a96c4c" metalness={0.95} roughness={0.3} emissive="#4a2a15" emissiveIntensity={0.4} />
         </mesh>
         <mesh position={[2.6, 0, 0]}>
           <sphereGeometry args={[0.34, 16, 16]} />
@@ -729,7 +729,7 @@ export function CosmicWorld() {
         spread={[40, 26, 40]}
         shape="box"
         color="#ffffff"
-        colorB="#9fefff"
+        colorB="#f2f4f8"
         size={7}
         opacity={0.8}
         speed={0.2}
